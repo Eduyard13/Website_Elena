@@ -8,10 +8,15 @@
   </div>
   <figure class="hero-photo">{{heroPhoto}}<figcaption>Пространство студии · Химки</figcaption></figure>
 </section>
-<section class="section white" id="about">
-  <div class="frame editorial">
-    <div><p class="eyebrow">Знакомство</p><h2>Елена Крупская</h2><p class="subtitle">Стилист и колорист</p></div>
-    <div class="prose">{{biography}}</div>
+<section class="section about-premium" id="about" aria-labelledby="about-title">
+  <div class="frame about-premium-grid">
+    <figure class="about-premium-photo"><img src="{{base}}assets/images/elena/elena-portrait-premium.webp" alt="Елена Крупская — парикмахер, стилист и колорист" width="573" height="817" loading="lazy" decoding="async"></figure>
+    <div class="about-premium-copy">
+      <p class="eyebrow">Знакомство</p>
+      <h2 id="about-title">{{biographyTitle}}</h2>
+      <div class="about-premium-divider" aria-hidden="true"><span></span><svg viewBox="0 0 48 36"><path d="M24 33C13 23 14 12 24 3c10 9 11 20 0 30ZM24 33C10 33 3 24 3 12c12 2 19 9 21 21ZM24 33c14 0 21-9 21-21-12 2-19 9-21 21Z"/></svg><span></span></div>
+      {{biography}}
+    </div>
   </div>
 </section>
 <section class="section frame" id="interior">

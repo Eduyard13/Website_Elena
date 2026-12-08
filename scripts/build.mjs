@@ -118,7 +118,10 @@ const common = {
   book: booking(), socials, mapUrl, address: escape(salon.address), hours: escape(salon.hours),
   heroPhoto: imageTag('salon-03', { priority: true, sizes: '(max-width: 767px) 92vw, 48vw' }),
   contactPhoto: imageTag('salon-02', { priority: true, sizes: '(max-width: 767px) 92vw, 48vw' }),
-  biography: salon.biography.map(paragraph => `<p>${escape(paragraph)}</p>`).join(''),
+  biographyTitle: escape(salon.biographyTitle),
+  biography: salon.biography.map((paragraph, index) => index === 0
+    ? `<p class="about-premium-lead">${salon.biographyLead.map(line => `<span>${escape(line)}</span>`).join('')}</p>`
+    : `<p class="about-premium-text">${escape(paragraph)}</p>`).join(''),
   interior: gallery(ids('salon'), 'interior', 'interior-gallery'),
   portfolioFirst: gallery(ids('portfolio').slice(0, 6), 'portfolio'),
   portfolioMore: gallery(ids('portfolio').slice(6), 'portfolio'),

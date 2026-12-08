@@ -106,3 +106,15 @@ test('the 25 prices and source conflict, disclaimer and reviews are preserved', 
   assert.doesNotMatch(docs[1], /Дополнительные направления|id="additional"|class="extra-grid"/);
   for (const id of Object.keys(data.extra)) assert.ok(!docs[1].includes('id="' + id + '"'));
 });
+
+test('approved introduction uses a local portrait and preserves the biography', async () => {
+  const salon = await readJson('src/data/salon.json');
+  const section = docs[0].match(/<section[^>]*id="about"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  assert.ok(section.includes('id="about-title">' + escape(salon.biographyTitle)));
+  assert.ok(section.includes('src="' + prefix + 'assets/images/elena/elena-portrait-premium.webp"'));
+  for (const line of [...salon.biographyLead, ...salon.biography.slice(1)]) assert.ok(section.includes(escape(line)));
+  const portrait = await readFile(file('dist/assets/images/elena/elena-portrait-premium.webp'));
+  assert.equal(portrait.toString('ascii', 0, 4), 'RIFF');
+  assert.equal(portrait.toString('ascii', 8, 12), 'WEBP');
+});
