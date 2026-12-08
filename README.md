@@ -34,3 +34,5 @@ Workflow проверяет оба префикса и прикладывает 
 Сборка для GitHub Pages остаётся с `noindex`. Для согласованного переноса на действующий домен выполните отдельную сборку `SITE_MODE=production SITE_ORIGIN=https://ekrupskaya.ru BASE_PATH=/ npm run build` и проверьте её с теми же переменными через `npm test`. Этот режим генерирует canonical и sitemap с боевым доменом. Workflow не включает перенос домена.
 
 Карта медиаматериалов находится в [docs/media-coverage.json](docs/media-coverage.json).
+
+Адрес тестовой публикации: https://eduyard13.github.io/Website_Elena/ (после успешного выполнения `deploy-pages`). Действующий домен студии не переключается при этом деплое.
