@@ -164,3 +164,6 @@
 
 /* Frame the selected portrait without changing the card design or other images. */
 .directions-premium .direction img[src$="/stories-03-small.webp"] { object-position: center 12%; }
+
+/* Keep the crown visible in the selected complex-coloring portrait. */
+.directions-premium .direction img[src$="/stories-06-small.webp"] { object-position: center 20%; }

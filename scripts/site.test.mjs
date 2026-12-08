@@ -171,7 +171,7 @@ test('approved service cards retain the selected six images and destinations wit
   assert.ok(section);
   const cards = [...section.matchAll(/<a class="direction" href="([^"]+)">([\s\S]*?)<\/a>/g)];
   const slugs = ['strizhki','okrashivanie','tonirovanie','slozhnoe-okrashivanie','ukladki','narashchivanie'];
-  const ids = ['stories-03','services-15','services-27','stories-01','portfolio-04','services-11'];
+  const ids = ['stories-03','services-15','services-27','stories-06','portfolio-04','services-11'];
   const media = await readJson('src/data/portfolio.json');
   assert.equal(cards.length, 6);
   for (const [i, card] of cards.entries()) {
