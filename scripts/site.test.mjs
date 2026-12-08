@@ -194,7 +194,7 @@ test('service cards are 28 percent taller with individual photo framing', async 
   for (const slug of ['strizhki','okrashivanie','tonirovanie','slozhnoe-okrashivanie','ukladki','narashchivanie']) {
     assert.ok(css.includes('[href$="#' + slug + '"]'));
   }
-  assert.match(css, /object-fit: contain/);
+  assert.match(css, /object-fit: cover/);
   assert.doesNotMatch(css, /img\[src\$="\/stories-0[36]-small\.webp"\]/);
 });
 
@@ -209,4 +209,20 @@ test('three requested lower service cards fill their full width without blurred 
     assert.ok(!css.includes(selector + ' { --card-photo'));
   }
   assert.ok(!css.includes('.direction:is([href$="#tonirovanie"]'));
+});
+
+test('color and toning cards use two flush crops without baked-in labels or a white divider', async () => {
+  const section = docs[0].match(/<section[^>]*id="directions"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  const cards = [...section.matchAll(/<a class="direction" href="([^"]+)">([\s\S]*?)<\/a>/g)];
+  for (const [index, card] of cards.entries()) {
+    const isComparison = index === 1 || index === 2;
+    assert.equal((card[2].match(/class="direction-comparison-pane"/g) ?? []).length, isComparison ? 2 : 0);
+    assert.equal((card[2].match(/<img /g) ?? []).length, isComparison ? 2 : 1);
+  }
+  const css = await read('dist/assets/css/pages/home.css');
+  assert.match(css, /\.direction-comparison\s*\{[^}]*gap: 0/);
+  assert.match(css, /\.direction-comparison-pane img\s*\{[^}]*clip-path: inset/);
+  assert.doesNotMatch(css, /--card-photo|mask-image|object-fit: contain/);
+  assert.ok(css.includes('--comparison-width: 202%'));
+  assert.ok(css.includes('--comparison-width: 204%'));
 });

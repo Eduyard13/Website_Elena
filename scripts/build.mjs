@@ -79,6 +79,15 @@ function gallery(ids, group, css = '', imageOptions = () => ({})) {
   }).join('')}</ul>`;
 }
 const ids = category => media.filter(image => image.category === category).map(image => image.id);
+// Keep original before/after photographs in the catalog; show clean crops only on the home cards.
+function directionPhoto(slug, id) {
+  const options = { sizes: '(max-width: 540px) 92vw, (max-width: 1000px) 46vw, 31vw' };
+  const photo = imageTag(id, options);
+  if (!['okrashivanie', 'tonirovanie'].includes(slug)) return photo;
+  const decorative = photo.replace(/alt="[^"]*"/, 'alt="" aria-hidden="true"');
+  return `<span class="direction-comparison" role="img" aria-label="${escape(images.get(id).alt)}"><span class="direction-comparison-pane">${decorative}</span><span class="direction-comparison-pane">${decorative}</span></span>`;
+}
+
 const directions = [
   ['strizhki', 'Стрижки', 'stories-03'],
   ['okrashivanie', 'Окрашивание', 'services-15'],
@@ -86,7 +95,7 @@ const directions = [
   ['slozhnoe-okrashivanie', 'Сложное окрашивание', 'stories-06'],
   ['ukladki', 'Укладки и уход', 'portfolio-07'],
   ['narashchivanie', 'Наращивание', 'services-11'],
-].map(([slug, label, image]) => `<a class="direction" href="${prefix}uslugi/#${slug}">${imageTag(image, { sizes: '(max-width: 540px) 92vw, (max-width: 1000px) 46vw, 31vw' })}<span class="direction-caption"><span class="direction-title">${escape(label)}</span><svg class="direction-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a>`).join('');
+].map(([slug, label, image]) => `<a class="direction" href="${prefix}uslugi/#${slug}">${directionPhoto(slug, image)}<span class="direction-caption"><span class="direction-title">${escape(label)}</span><svg class="direction-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a>`).join('');
 
 const catalog = services.groups.map(group => {
   const rows = services.prices.filter(price => price.category === group.id).map(price => {
