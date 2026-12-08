@@ -165,3 +165,23 @@ test('approved approach keeps exactly three benefits, decorative artwork and val
   assert.equal(artwork.toString('ascii', 0, 4), 'RIFF');
   assert.equal(artwork.toString('ascii', 8, 12), 'WEBP');
 });
+
+test('approved service cards retain the original six images and destinations with seamless hover styling', async () => {
+  const section = docs[0].match(/<section[^>]*id="directions"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  const cards = [...section.matchAll(/<a class="direction" href="([^"]+)">([\s\S]*?)<\/a>/g)];
+  const slugs = ['strizhki','okrashivanie','tonirovanie','slozhnoe-okrashivanie','ukladki','narashchivanie'];
+  const ids = ['portfolio-10','services-15','services-27','stories-01','portfolio-04','services-11'];
+  const media = await readJson('src/data/portfolio.json');
+  assert.equal(cards.length, 6);
+  for (const [i, card] of cards.entries()) {
+    assert.equal(card[1], prefix + 'uslugi/#' + slugs[i]);
+    assert.ok(card[2].includes(prefix + media.find(img => img.id === ids[i]).src));
+    assert.match(card[2], /class="direction-title"/);
+    assert.match(card[2], /class="direction-arrow"/);
+  }
+  const css = await read('dist/assets/css/pages/home.css');
+  assert.match(css, /\.directions-premium \.direction::after\s*\{[^}]*linear-gradient/);
+  assert.match(css, /\.directions-premium \.direction:hover[^\{]*\{[^}]*box-shadow/);
+  assert.doesNotMatch(css, /\.direction:hover span\s*\{[^}]*underline/);
+});
