@@ -80,7 +80,7 @@ function gallery(ids, group, css = '', imageOptions = () => ({})) {
 }
 const ids = category => media.filter(image => image.category === category).map(image => image.id);
 const directions = [
-  ['strizhki', 'Стрижки', 'portfolio-10'],
+  ['strizhki', 'Стрижки', 'stories-03'],
   ['okrashivanie', 'Окрашивание', 'services-15'],
   ['tonirovanie', 'Тонирование', 'services-27'],
   ['slozhnoe-okrashivanie', 'Сложное окрашивание', 'stories-01'],

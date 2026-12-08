@@ -166,12 +166,12 @@ test('approved approach keeps exactly three benefits, decorative artwork and val
   assert.equal(artwork.toString('ascii', 8, 12), 'WEBP');
 });
 
-test('approved service cards retain the original six images and destinations with seamless hover styling', async () => {
+test('approved service cards retain the selected six images and destinations with seamless hover styling', async () => {
   const section = docs[0].match(/<section[^>]*id="directions"[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(section);
   const cards = [...section.matchAll(/<a class="direction" href="([^"]+)">([\s\S]*?)<\/a>/g)];
   const slugs = ['strizhki','okrashivanie','tonirovanie','slozhnoe-okrashivanie','ukladki','narashchivanie'];
-  const ids = ['portfolio-10','services-15','services-27','stories-01','portfolio-04','services-11'];
+  const ids = ['stories-03','services-15','services-27','stories-01','portfolio-04','services-11'];
   const media = await readJson('src/data/portfolio.json');
   assert.equal(cards.length, 6);
   for (const [i, card] of cards.entries()) {
