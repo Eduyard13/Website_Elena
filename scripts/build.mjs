@@ -84,7 +84,7 @@ const directions = [
   ['okrashivanie', 'Окрашивание', 'services-15'],
   ['tonirovanie', 'Тонирование', 'services-27'],
   ['slozhnoe-okrashivanie', 'Сложное окрашивание', 'stories-06'],
-  ['ukladki', 'Укладки и уход', 'portfolio-04'],
+  ['ukladki', 'Укладки и уход', 'portfolio-07'],
   ['narashchivanie', 'Наращивание', 'services-11'],
 ].map(([slug, label, image]) => `<a class="direction" href="${prefix}uslugi/#${slug}">${imageTag(image, { sizes: '(max-width: 540px) 92vw, (max-width: 1000px) 46vw, 31vw' })}<span class="direction-caption"><span class="direction-title">${escape(label)}</span><svg class="direction-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a>`).join('');
 
