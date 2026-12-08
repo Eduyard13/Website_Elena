@@ -1,0 +1,433 @@
+{
+  "groups": [
+    {
+      "id": "strizhki",
+      "title": "Стрижки",
+      "intro": "Форма с учётом структуры волос и привычной укладки.",
+      "examples": [
+        "services-23",
+        "services-25",
+        "services-22",
+        "services-24",
+        "services-26"
+      ]
+    },
+    {
+      "id": "okrashivanie",
+      "title": "Окрашивание",
+      "intro": "Работа с цветом от обновления корней до окрашивания по всей длине.",
+      "examples": [
+        "services-13",
+        "services-14",
+        "services-15",
+        "services-12"
+      ]
+    },
+    {
+      "id": "tonirovanie",
+      "title": "Тонирование",
+      "intro": "Обновление оттенка и сочетание окрашивания с тонированием.",
+      "examples": [
+        "services-06",
+        "services-28",
+        "services-27",
+        "services-17",
+        "services-18",
+        "services-16"
+      ]
+    },
+    {
+      "id": "slozhnoe-okrashivanie",
+      "title": "Сложное окрашивание",
+      "intro": "Блонд, работа с переходами цвета и выход из чёрного.",
+      "examples": [
+        "services-20",
+        "services-04",
+        "services-05",
+        "services-03",
+        "services-29",
+        "services-02",
+        "services-01",
+        "services-07",
+        "services-08",
+        "services-09"
+      ]
+    },
+    {
+      "id": "ukladki",
+      "title": "Укладки и уход",
+      "intro": "Укладка на брашинг. Наличие ухода «Холодный ботокс» уточняйте в студии.",
+      "examples": [
+        "portfolio-04"
+      ]
+    },
+    {
+      "id": "narashchivanie",
+      "title": "Наращивание",
+      "intro": "Примеры наращивания, коррекции, перекапсуляции и снятия.",
+      "examples": [
+        "services-11",
+        "services-10",
+        "services-19",
+        "services-21"
+      ]
+    }
+  ],
+  "prices": [
+    {
+      "id": "price-01",
+      "name": "Стрижка женская",
+      "priceRub": 3500,
+      "sourceServicePriceRub": 3500,
+      "sourceHomePrice": "3500 ₽",
+      "status": "source_price",
+      "displayPrice": "3 500 ₽",
+      "category": "strizhki",
+      "cta": "booking",
+      "examples": [
+        "services-23"
+      ]
+    },
+    {
+      "id": "price-02",
+      "name": "Стрижка мужская",
+      "priceRub": 3000,
+      "sourceServicePriceRub": 3000,
+      "sourceHomePrice": "3000 ₽",
+      "status": "source_price",
+      "displayPrice": "3 000 ₽",
+      "category": "strizhki",
+      "cta": "booking",
+      "examples": [
+        "services-25"
+      ]
+    },
+    {
+      "id": "price-03",
+      "name": "Стрижка детская",
+      "priceRub": 2000,
+      "sourceServicePriceRub": 2000,
+      "sourceHomePrice": "2000 ₽",
+      "status": "source_price",
+      "displayPrice": "2 000 ₽",
+      "category": "strizhki",
+      "cta": "booking",
+      "examples": [
+        "services-22"
+      ]
+    },
+    {
+      "id": "price-04",
+      "name": "Стрижка по контуру",
+      "priceRub": 2000,
+      "sourceServicePriceRub": 2000,
+      "sourceHomePrice": "2000 ₽",
+      "status": "source_price",
+      "displayPrice": "2 000 ₽",
+      "category": "strizhki",
+      "cta": "booking"
+    },
+    {
+      "id": "price-05",
+      "name": "Стрижка кончиков",
+      "priceRub": 1000,
+      "sourceServicePriceRub": 1000,
+      "sourceHomePrice": "1000 ₽",
+      "status": "source_price",
+      "displayPrice": "1 000 ₽",
+      "category": "strizhki",
+      "cta": "booking",
+      "examples": [
+        "services-24"
+      ]
+    },
+    {
+      "id": "price-06",
+      "name": "Стрижка чёлки",
+      "priceRub": 800,
+      "sourceServicePriceRub": 800,
+      "sourceHomePrice": "800 ₽",
+      "status": "source_price",
+      "displayPrice": "800 ₽",
+      "category": "strizhki",
+      "cta": "booking",
+      "examples": [
+        "services-26"
+      ]
+    },
+    {
+      "id": "price-07",
+      "name": "Окрашивание (корни)",
+      "priceRub": 5000,
+      "sourceServicePriceRub": 5000,
+      "sourceHomePrice": "5000 ₽",
+      "status": "source_price",
+      "displayPrice": "5 000 ₽",
+      "category": "okrashivanie",
+      "cta": "booking",
+      "examples": [
+        "services-13"
+      ]
+    },
+    {
+      "id": "price-08",
+      "name": "Окрашивание (короткие)",
+      "priceRub": 6000,
+      "sourceServicePriceRub": 6000,
+      "sourceHomePrice": "6000 ₽",
+      "status": "source_price",
+      "displayPrice": "6 000 ₽",
+      "category": "okrashivanie",
+      "cta": "booking",
+      "examples": [
+        "services-14"
+      ]
+    },
+    {
+      "id": "price-09",
+      "name": "Окрашивание (средние)",
+      "priceRub": 7500,
+      "sourceServicePriceRub": 7500,
+      "sourceHomePrice": "7500 ₽",
+      "status": "source_price",
+      "displayPrice": "7 500 ₽",
+      "category": "okrashivanie",
+      "cta": "booking",
+      "examples": [
+        "services-15"
+      ]
+    },
+    {
+      "id": "price-10",
+      "name": "Окрашивание (длинные) *",
+      "priceRub": 8500,
+      "sourceServicePriceRub": 8500,
+      "sourceHomePrice": "8500 ₽",
+      "status": "source_price",
+      "displayPrice": "8 500 ₽",
+      "category": "okrashivanie",
+      "cta": "booking",
+      "examples": [
+        "services-12"
+      ]
+    },
+    {
+      "id": "price-11",
+      "name": "Тонирование (короткие)",
+      "priceRub": 4500,
+      "sourceServicePriceRub": 4500,
+      "sourceHomePrice": "4500 ₽",
+      "status": "source_price",
+      "displayPrice": "4 500 ₽",
+      "category": "tonirovanie",
+      "cta": "booking",
+      "examples": [
+        "services-06"
+      ]
+    },
+    {
+      "id": "price-12",
+      "name": "Тонирование (средние)",
+      "priceRub": 5500,
+      "sourceServicePriceRub": 5500,
+      "sourceHomePrice": "5500 ₽",
+      "status": "source_price",
+      "displayPrice": "5 500 ₽",
+      "category": "tonirovanie",
+      "cta": "booking",
+      "examples": [
+        "services-28"
+      ]
+    },
+    {
+      "id": "price-13",
+      "name": "Тонирование (длинные)",
+      "priceRub": 7000,
+      "sourceServicePriceRub": 7000,
+      "sourceHomePrice": "7000 ₽",
+      "status": "source_price",
+      "displayPrice": "7 000 ₽",
+      "category": "tonirovanie",
+      "cta": "booking",
+      "examples": [
+        "services-27"
+      ]
+    },
+    {
+      "id": "price-14",
+      "name": "Сложное окрашивание (короткие)",
+      "priceRub": 10500,
+      "sourceServicePriceRub": 10500,
+      "sourceHomePrice": "10500 ₽",
+      "status": "source_price",
+      "displayPrice": "10 500 ₽",
+      "category": "slozhnoe-okrashivanie",
+      "cta": "booking",
+      "examples": [
+        "services-20"
+      ]
+    },
+    {
+      "id": "price-15",
+      "name": "Сложное окрашивание (средние)",
+      "priceRub": 15000,
+      "sourceServicePriceRub": 15000,
+      "sourceHomePrice": "15000 ₽",
+      "status": "source_price",
+      "displayPrice": "15 000 ₽",
+      "category": "slozhnoe-okrashivanie",
+      "cta": "booking",
+      "examples": [
+        "services-04"
+      ]
+    },
+    {
+      "id": "price-16",
+      "name": "Сложное окрашивание (длинные)",
+      "priceRub": 18000,
+      "sourceServicePriceRub": 18000,
+      "sourceHomePrice": "18000 ₽",
+      "status": "source_price",
+      "displayPrice": "18 000 ₽",
+      "category": "slozhnoe-okrashivanie",
+      "cta": "booking",
+      "examples": [
+        "services-05"
+      ]
+    },
+    {
+      "id": "price-17",
+      "name": "Обесцвечивание чёлки + тонирование",
+      "priceRub": 7500,
+      "sourceServicePriceRub": 7500,
+      "sourceHomePrice": "7500 ₽",
+      "status": "source_price",
+      "displayPrice": "7 500 ₽",
+      "category": "slozhnoe-okrashivanie",
+      "cta": "booking",
+      "examples": [
+        "services-03",
+        "services-29"
+      ]
+    },
+    {
+      "id": "price-18",
+      "name": "Обесцвечивание чёлки, висков + тонирование",
+      "priceRub": 8500,
+      "sourceServicePriceRub": 8500,
+      "sourceHomePrice": "8500 ₽",
+      "status": "source_price",
+      "displayPrice": "8 500 ₽",
+      "category": "slozhnoe-okrashivanie",
+      "cta": "booking"
+    },
+    {
+      "id": "price-19",
+      "name": "Окрашивание + тонирование (короткие)",
+      "priceRub": 8000,
+      "sourceServicePriceRub": 8000,
+      "sourceHomePrice": "8000 ₽",
+      "status": "source_price",
+      "displayPrice": "8 000 ₽",
+      "category": "tonirovanie",
+      "cta": "booking",
+      "examples": [
+        "services-17"
+      ]
+    },
+    {
+      "id": "price-20",
+      "name": "Окрашивание + тонирование (средние)",
+      "priceRub": 12000,
+      "sourceServicePriceRub": 12000,
+      "sourceHomePrice": "12000 ₽",
+      "status": "source_price",
+      "displayPrice": "12 000 ₽",
+      "category": "tonirovanie",
+      "cta": "booking",
+      "examples": [
+        "services-18"
+      ]
+    },
+    {
+      "id": "price-21",
+      "name": "Окрашивание + тонирование (длинные)",
+      "priceRub": 14000,
+      "sourceServicePriceRub": 14000,
+      "sourceHomePrice": "14000 ₽",
+      "status": "source_price",
+      "displayPrice": "14 000 ₽",
+      "category": "tonirovanie",
+      "cta": "booking",
+      "examples": [
+        "services-16"
+      ]
+    },
+    {
+      "id": "price-22",
+      "name": "Укладка на брашинг",
+      "priceRub": 3000,
+      "sourceServicePriceRub": 3000,
+      "sourceHomePrice": null,
+      "status": "source_price",
+      "displayPrice": "3 000 ₽",
+      "category": "ukladki",
+      "cta": "booking"
+    },
+    {
+      "id": "price-23",
+      "name": "Выход из чёрного за один день (до 8 часов)",
+      "priceRub": 20000,
+      "sourceServicePriceRub": 20000,
+      "sourceHomePrice": null,
+      "status": "source_price",
+      "displayPrice": "20 000 ₽",
+      "category": "slozhnoe-okrashivanie",
+      "cta": "booking",
+      "examples": [
+        "services-02"
+      ]
+    },
+    {
+      "id": "price-24",
+      "name": "Наращивание волос",
+      "priceRub": null,
+      "sourceServicePriceRub": 15000,
+      "sourceHomePrice": "12000 ₽",
+      "status": "requires_confirmation",
+      "displayPrice": "Уточнить стоимость",
+      "category": "narashchivanie",
+      "cta": "phone",
+      "examples": [
+        "services-11"
+      ]
+    },
+    {
+      "id": "price-25",
+      "name": "Барбер мужские стрижки",
+      "priceRub": 2000,
+      "sourceServicePriceRub": 2000,
+      "sourceHomePrice": "2000 ₽",
+      "status": "source_price",
+      "displayPrice": "2 000 ₽",
+      "category": "strizhki",
+      "cta": "booking"
+    }
+  ],
+  "extra": {
+    "brovi": "Брови",
+    "manikur": "Маникюр и педикюр",
+    "peel": "Пилинг",
+    "resnitsy": "Ресницы",
+    "permanent": "Перманентный макияж",
+    "depilyatsiya": "Депиляция"
+  },
+  "otherTechniques": [
+    "Холодный ботокс",
+    "Air Touch",
+    "Ombré",
+    "Shatush"
+  ],
+  "surcharge": "* Доплата за длину и густоту +30%.",
+  "offer": "Предложение по услугам в каталоге носит информационный характер и не является публичной офертой."
+}

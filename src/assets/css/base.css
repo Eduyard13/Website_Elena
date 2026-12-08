@@ -1,0 +1,20 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--header-height) + 22px); }
+body { margin: 0; background: var(--ivory); color: var(--coffee); font: 400 1rem/1.65 var(--sans); }
+body:has(dialog[open]) { overflow: hidden; }
+h1, h2, h3 { margin: 0; color: var(--ink); font-family: var(--serif); font-weight: 600; line-height: .99; }
+h1 { font-size: clamp(38px, 5.2vw, 76px); letter-spacing: -.025em; }
+h2 { font-size: clamp(36px, 4vw, 58px); letter-spacing: -.018em; }
+h3 { font-size: clamp(27px, 2.6vw, 38px); }
+p, figure, blockquote, dl, dd, ul { margin: 0; }
+a { color: inherit; text-underline-offset: .23em; }
+button, summary { cursor: pointer; }
+button { font: inherit; color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+address { font-style: normal; }
+:focus-visible { outline: 2px solid var(--coffee); outline-offset: 4px; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; }
+}

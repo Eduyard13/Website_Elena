@@ -1,0 +1,58 @@
+{
+  "brand": "ELENIUM BEAUTY STUDIO",
+  "name": "Студия красоты Елены Крупской",
+  "phone": "+7 (985) 559-19-80",
+  "tel": "+79855591980",
+  "address": "г. Химки, Молодёжный проезд, д. 6",
+  "hours": "С 10:00 до 22:00",
+  "email": "ekrupskaya.ru@gmail.com",
+  "socials": [
+    {
+      "label": "Telegram",
+      "url": "https://t.me/+79855591980"
+    },
+    {
+      "label": "ВКонтакте",
+      "url": "https://vk.com/id719299368"
+    }
+  ],
+  "booking": {
+    "channels": [
+      {
+        "id": "dikidi",
+        "label": "DIKIDI",
+        "url": "https://dikidi.ru/#widget=221552",
+        "enabled": true,
+        "verified": true,
+        "source": "Сохранённая главная страница студии"
+      },
+      {
+        "id": "max",
+        "label": "MAX",
+        "url": null,
+        "enabled": false,
+        "verified": false
+      },
+      {
+        "id": "telegram-bot",
+        "label": "Telegram-бот",
+        "url": null,
+        "enabled": false,
+        "verified": false
+      }
+    ]
+  },
+  "biography": [
+    "Меня зовут Елена. Я парикмахер, стилист и колорист. В профессии более 10 лет.",
+    "Мой профиль — умные стрижки, блонд и сложные окрашивания, выход из чёрного, Air Touch, Ombré, Shatush и уход «Холодный ботокс».",
+    "Училась в академиях DESSANGE, DOLORES, Tony & Guy, DEMETRIUS, Академии Сарбашева VS, у Спартака и в школе Кристины Быковой."
+  ],
+  "guarantee": {
+    "text": "Гарантия 10 дней на выполненные процедуры",
+    "confirmed": false
+  },
+  "promotion": {
+    "text": "20% скидка на первое посещение без стрижки",
+    "confirmed": false
+  }
+}

@@ -1,0 +1,69 @@
+name: Build and verify ELENIUM
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, feature/elenium-website-v1]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: elenium-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build && npm test
+      - run: npm run build && npm test
+        env:
+          BASE_PATH: /Website_Elena/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: elenium-preview
+          path: dist/
+          include-hidden-files: true
+
+  prepare-pages:
+    if: github.ref == 'refs/heads/main' && vars.ENABLE_PAGES == 'true'
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build && npm test
+        env:
+          BASE_PATH: /Website_Elena/
+          SITE_ORIGIN: https://eduyard13.github.io
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/
+
+  deploy-pages:
+    needs: prepare-pages
+    if: github.ref == 'refs/heads/main' && vars.ENABLE_PAGES == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

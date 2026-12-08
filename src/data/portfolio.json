@@ -1,0 +1,622 @@
+[
+  {
+    "id": "portfolio-01",
+    "category": "portfolio",
+    "src": "assets/images/portfolio/portfolio-01.webp",
+    "width": 1200,
+    "height": 1200,
+    "thumb": "assets/images/portfolio/portfolio-01-small.webp",
+    "thumbWidth": 480,
+    "alt": "Каре до и после стрижки"
+  },
+  {
+    "id": "portfolio-02",
+    "category": "portfolio",
+    "src": "assets/images/portfolio/portfolio-02.webp",
+    "width": 1242,
+    "height": 1224,
+    "thumb": "assets/images/portfolio/portfolio-02-small.webp",
+    "thumbWidth": 480,
+    "alt": "Короткая стрижка до и после"
+  },
+  {
+    "id": "portfolio-03",
+    "category": "portfolio",
+    "src": "assets/images/portfolio/portfolio-03.webp",
+    "width": 1280,
+    "height": 1280,
+    "thumb": "assets/images/portfolio/portfolio-03-small.webp",
+    "thumbWidth": 480,
+    "alt": "Коллаж с окрашиванием и укладками"
+  },
+  {
+    "id": "portfolio-04",
+    "category": "portfolio",
+    "src": "assets/images/portfolio/portfolio-04.webp",
+    "width": 1280,
+    "height": 960,
+    "thumb": "assets/images/portfolio/portfolio-04-small.webp",
+    "thumbWidth": 480,
+    "alt": "Вечерняя укладка"
+  },
+  {
+    "id": "portfolio-05",
+    "category": "portfolio",
+    "src": "assets/images/portfolio/portfolio-05.webp",
+    "width": 727,
+    "height": 922,
+    "thumb": "assets/images/portfolio/portfolio-05-small.webp",
+    "thumbWidth": 480,
+    "alt": "Мужская короткая стрижка"
+  },
+  {
+    "id": "portfolio-06",
+    "category": "portfolio",
+    "src": "assets/images/portfolio/portfolio-06.webp",
+    "width": 1210,
+    "height": 1280,
+    "thumb": "assets/images/portfolio/portfolio-06-small.webp",
+    "thumbWidth": 480,
+    "alt": "Укладка рыжих волос"
+  },
+  {
+    "id": "portfolio-07",
+    "category": "portfolio",
+    "src": "assets/images/portfolio/portfolio-07.webp",
+    "width": 740,
+    "height": 791,
+    "thumb": "assets/images/portfolio/portfolio-07-small.webp",
+    "thumbWidth": 480,
+    "alt": "Женская укладка с волнами"
+  },
+  {
+    "id": "portfolio-08",
+    "category": "portfolio",
+    "src": "assets/images/portfolio/portfolio-08.webp",
+    "width": 960,
+    "height": 1280,
+    "thumb": "assets/images/portfolio/portfolio-08-small.webp",
+    "thumbWidth": 465,
+    "alt": "Женская укладка с объёмом"
+  },
+  {
+    "id": "portfolio-09",
+    "category": "portfolio",
+    "src": "assets/images/portfolio/portfolio-09.webp",
+    "width": 960,
+    "height": 1280,
+    "thumb": "assets/images/portfolio/portfolio-09-small.webp",
+    "thumbWidth": 465,
+    "alt": "Пример женской укладки"
+  },
+  {
+    "id": "portfolio-10",
+    "category": "portfolio",
+    "src": "assets/images/portfolio/portfolio-10.webp",
+    "width": 1280,
+    "height": 960,
+    "thumb": "assets/images/portfolio/portfolio-10-small.webp",
+    "thumbWidth": 480,
+    "alt": "Короткая стрижка с укладкой"
+  },
+  {
+    "id": "portfolio-11",
+    "category": "portfolio",
+    "src": "assets/images/portfolio/portfolio-11.webp",
+    "width": 1280,
+    "height": 1280,
+    "thumb": "assets/images/portfolio/portfolio-11-small.webp",
+    "thumbWidth": 480,
+    "alt": "Блондирование каре до и после"
+  },
+  {
+    "id": "salon-01",
+    "category": "salon",
+    "src": "assets/images/salon/salon-01.webp",
+    "width": 1024,
+    "height": 684,
+    "thumb": "assets/images/salon/salon-01-small.webp",
+    "thumbWidth": 480,
+    "alt": "Зона ожидания с бордовым креслом"
+  },
+  {
+    "id": "salon-02",
+    "category": "salon",
+    "src": "assets/images/salon/salon-02.webp",
+    "width": 1024,
+    "height": 684,
+    "thumb": "assets/images/salon/salon-02-small.webp",
+    "thumbWidth": 480,
+    "alt": "Рабочее место у окна с гримёрным зеркалом"
+  },
+  {
+    "id": "salon-03",
+    "category": "salon",
+    "src": "assets/images/salon/salon-03.webp",
+    "width": 1024,
+    "height": 684,
+    "thumb": "assets/images/salon/salon-03-small.webp",
+    "thumbWidth": 480,
+    "alt": "Парикмахерский зал студии с бордовыми креслами и зеркалами"
+  },
+  {
+    "id": "salon-04",
+    "category": "salon",
+    "src": "assets/images/salon/salon-04.webp",
+    "width": 1024,
+    "height": 684,
+    "thumb": "assets/images/salon/salon-04-small.webp",
+    "thumbWidth": 480,
+    "alt": "Рабочее место и диван в студии"
+  },
+  {
+    "id": "services-01",
+    "category": "services",
+    "src": "assets/images/services/services-01.webp",
+    "width": 1254,
+    "height": 1254,
+    "thumb": "assets/images/services/services-01-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Балаяж"
+  },
+  {
+    "id": "services-02",
+    "category": "services",
+    "src": "assets/images/services/services-02.webp",
+    "width": 1254,
+    "height": 1254,
+    "thumb": "assets/images/services/services-02-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Выход из чёрного"
+  },
+  {
+    "id": "services-03",
+    "category": "services",
+    "src": "assets/images/services/services-03.webp",
+    "width": 1254,
+    "height": 1254,
+    "thumb": "assets/images/services/services-03-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Обесцвечивание чёлки"
+  },
+  {
+    "id": "services-04",
+    "category": "services",
+    "src": "assets/images/services/services-04.webp",
+    "width": 1254,
+    "height": 1254,
+    "thumb": "assets/images/services/services-04-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Сложное окрашивание средних волос"
+  },
+  {
+    "id": "services-05",
+    "category": "services",
+    "src": "assets/images/services/services-05.webp",
+    "width": 1254,
+    "height": 1254,
+    "thumb": "assets/images/services/services-05-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Сложное окрашивание длинных волос"
+  },
+  {
+    "id": "services-06",
+    "category": "services",
+    "src": "assets/images/services/services-06.webp",
+    "width": 1254,
+    "height": 1254,
+    "thumb": "assets/images/services/services-06-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Тонирование коротких волос"
+  },
+  {
+    "id": "services-07",
+    "category": "services",
+    "src": "assets/images/services/services-07.webp",
+    "width": 1254,
+    "height": 1254,
+    "thumb": "assets/images/services/services-07-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Шатуш"
+  },
+  {
+    "id": "services-08",
+    "category": "services",
+    "src": "assets/images/services/services-08.webp",
+    "width": 1254,
+    "height": 1254,
+    "thumb": "assets/images/services/services-08-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Air Touch"
+  },
+  {
+    "id": "services-09",
+    "category": "services",
+    "src": "assets/images/services/services-09.webp",
+    "width": 1254,
+    "height": 1254,
+    "thumb": "assets/images/services/services-09-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Блондирование"
+  },
+  {
+    "id": "services-10",
+    "category": "services",
+    "src": "assets/images/services/services-10.webp",
+    "width": 1254,
+    "height": 1254,
+    "thumb": "assets/images/services/services-10-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Коррекция наращивания"
+  },
+  {
+    "id": "services-11",
+    "category": "services",
+    "src": "assets/images/services/services-11.webp",
+    "width": 1254,
+    "height": 1254,
+    "thumb": "assets/images/services/services-11-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Наращивание волос"
+  },
+  {
+    "id": "services-12",
+    "category": "services",
+    "src": "assets/images/services/services-12.webp",
+    "width": 1254,
+    "height": 1254,
+    "thumb": "assets/images/services/services-12-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Окрашивание длинных волос"
+  },
+  {
+    "id": "services-13",
+    "category": "services",
+    "src": "assets/images/services/services-13.webp",
+    "width": 1254,
+    "height": 1254,
+    "thumb": "assets/images/services/services-13-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Окрашивание корней"
+  },
+  {
+    "id": "services-14",
+    "category": "services",
+    "src": "assets/images/services/services-14.webp",
+    "width": 1254,
+    "height": 1254,
+    "thumb": "assets/images/services/services-14-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Окрашивание коротких волос"
+  },
+  {
+    "id": "services-15",
+    "category": "services",
+    "src": "assets/images/services/services-15.webp",
+    "width": 1254,
+    "height": 1254,
+    "thumb": "assets/images/services/services-15-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Окрашивание средних волос"
+  },
+  {
+    "id": "services-16",
+    "category": "services",
+    "src": "assets/images/services/services-16.webp",
+    "width": 1254,
+    "height": 1254,
+    "thumb": "assets/images/services/services-16-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Окрашивание и тонирование длинных волос"
+  },
+  {
+    "id": "services-17",
+    "category": "services",
+    "src": "assets/images/services/services-17.webp",
+    "width": 1254,
+    "height": 1254,
+    "thumb": "assets/images/services/services-17-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Окрашивание и тонирование коротких волос"
+  },
+  {
+    "id": "services-18",
+    "category": "services",
+    "src": "assets/images/services/services-18.webp",
+    "width": 1254,
+    "height": 1254,
+    "thumb": "assets/images/services/services-18-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Окрашивание и тонирование средних волос"
+  },
+  {
+    "id": "services-19",
+    "category": "services",
+    "src": "assets/images/services/services-19.webp",
+    "width": 1254,
+    "height": 1254,
+    "thumb": "assets/images/services/services-19-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Перекапсуляция"
+  },
+  {
+    "id": "services-20",
+    "category": "services",
+    "src": "assets/images/services/services-20.webp",
+    "width": 1254,
+    "height": 1254,
+    "thumb": "assets/images/services/services-20-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Сложное окрашивание коротких волос"
+  },
+  {
+    "id": "services-21",
+    "category": "services",
+    "src": "assets/images/services/services-21.webp",
+    "width": 1254,
+    "height": 1254,
+    "thumb": "assets/images/services/services-21-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Снятие наращивания"
+  },
+  {
+    "id": "services-22",
+    "category": "services",
+    "src": "assets/images/services/services-22.webp",
+    "width": 1254,
+    "height": 1254,
+    "thumb": "assets/images/services/services-22-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Детская стрижка"
+  },
+  {
+    "id": "services-23",
+    "category": "services",
+    "src": "assets/images/services/services-23.webp",
+    "width": 1254,
+    "height": 1254,
+    "thumb": "assets/images/services/services-23-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Женская стрижка"
+  },
+  {
+    "id": "services-24",
+    "category": "services",
+    "src": "assets/images/services/services-24.webp",
+    "width": 1254,
+    "height": 1254,
+    "thumb": "assets/images/services/services-24-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Стрижка кончиков"
+  },
+  {
+    "id": "services-25",
+    "category": "services",
+    "src": "assets/images/services/services-25.webp",
+    "width": 1269,
+    "height": 1240,
+    "thumb": "assets/images/services/services-25-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Мужская стрижка"
+  },
+  {
+    "id": "services-26",
+    "category": "services",
+    "src": "assets/images/services/services-26.webp",
+    "width": 1254,
+    "height": 1254,
+    "thumb": "assets/images/services/services-26-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Стрижка чёлки"
+  },
+  {
+    "id": "services-27",
+    "category": "services",
+    "src": "assets/images/services/services-27.webp",
+    "width": 1254,
+    "height": 1254,
+    "thumb": "assets/images/services/services-27-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Тонирование длинных волос"
+  },
+  {
+    "id": "services-28",
+    "category": "services",
+    "src": "assets/images/services/services-28.webp",
+    "width": 1254,
+    "height": 1254,
+    "thumb": "assets/images/services/services-28-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Тонирование средних волос"
+  },
+  {
+    "id": "services-29",
+    "category": "services",
+    "src": "assets/images/services/services-29.webp",
+    "width": 1254,
+    "height": 1254,
+    "thumb": "assets/images/services/services-29-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример техники: Обесцвечивание чёлки"
+  },
+  {
+    "id": "stories-01",
+    "category": "stories",
+    "src": "assets/images/portfolio/stories/stories-01.webp",
+    "width": 828,
+    "height": 1165,
+    "thumb": "assets/images/portfolio/stories/stories-01-small.webp",
+    "thumbWidth": 441,
+    "alt": "Пример работы: Air touch сложное окрашивание"
+  },
+  {
+    "id": "stories-02",
+    "category": "stories",
+    "src": "assets/images/portfolio/stories/stories-02.webp",
+    "width": 985,
+    "height": 1280,
+    "thumb": "assets/images/portfolio/stories/stories-02-small.webp",
+    "thumbWidth": 477,
+    "alt": "Пример работы: Окрашивание"
+  },
+  {
+    "id": "stories-03",
+    "category": "stories",
+    "src": "assets/images/portfolio/stories/stories-03.webp",
+    "width": 960,
+    "height": 1280,
+    "thumb": "assets/images/portfolio/stories/stories-03-small.webp",
+    "thumbWidth": 465,
+    "alt": "Пример работы: Сложное окрашивание"
+  },
+  {
+    "id": "stories-04",
+    "category": "stories",
+    "src": "assets/images/portfolio/stories/stories-04.webp",
+    "width": 960,
+    "height": 1280,
+    "thumb": "assets/images/portfolio/stories/stories-04-small.webp",
+    "thumbWidth": 465,
+    "alt": "Пример работы: Сложное окрашивание"
+  },
+  {
+    "id": "stories-05",
+    "category": "stories",
+    "src": "assets/images/portfolio/stories/stories-05.webp",
+    "width": 960,
+    "height": 1280,
+    "thumb": "assets/images/portfolio/stories/stories-05-small.webp",
+    "thumbWidth": 465,
+    "alt": "Пример работы: Сложное окрашивание"
+  },
+  {
+    "id": "stories-06",
+    "category": "stories",
+    "src": "assets/images/portfolio/stories/stories-06.webp",
+    "width": 736,
+    "height": 922,
+    "thumb": "assets/images/portfolio/stories/stories-06-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример работы: Сложное окрашивание"
+  },
+  {
+    "id": "stories-07",
+    "category": "stories",
+    "src": "assets/images/portfolio/stories/stories-07.webp",
+    "width": 621,
+    "height": 870,
+    "thumb": "assets/images/portfolio/stories/stories-07-small.webp",
+    "thumbWidth": 443,
+    "alt": "Пример работы: Сложное окрашивание"
+  },
+  {
+    "id": "stories-08",
+    "category": "stories",
+    "src": "assets/images/portfolio/stories/stories-08.webp",
+    "width": 1280,
+    "height": 1280,
+    "thumb": "assets/images/portfolio/stories/stories-08-small.webp",
+    "thumbWidth": 480,
+    "alt": "Пример работы: Сложное окрашивание"
+  },
+  {
+    "id": "stories-09",
+    "category": "stories",
+    "src": "assets/images/portfolio/stories/stories-09.webp",
+    "width": 734,
+    "height": 1097,
+    "thumb": "assets/images/portfolio/stories/stories-09-small.webp",
+    "thumbWidth": 415,
+    "alt": "Пример работы: Стрижка короткая"
+  },
+  {
+    "id": "stories-10",
+    "category": "stories",
+    "src": "assets/images/portfolio/stories/stories-10.webp",
+    "width": 675,
+    "height": 900,
+    "thumb": "assets/images/portfolio/stories/stories-10-small.webp",
+    "thumbWidth": 465,
+    "alt": "Пример работы: Укладка"
+  },
+  {
+    "id": "archive-01",
+    "category": "archive",
+    "src": "assets/images/portfolio/archive-01.webp",
+    "width": 300,
+    "height": 300,
+    "thumb": null,
+    "thumbWidth": 300,
+    "alt": "Пример работы из галереи студии"
+  },
+  {
+    "id": "archive-02",
+    "category": "archive",
+    "src": "assets/images/portfolio/archive-02.webp",
+    "width": 300,
+    "height": 300,
+    "thumb": null,
+    "thumbWidth": 300,
+    "alt": "Пример работы из галереи студии"
+  },
+  {
+    "id": "archive-03",
+    "category": "archive",
+    "src": "assets/images/portfolio/archive-03.webp",
+    "width": 300,
+    "height": 300,
+    "thumb": null,
+    "thumbWidth": 300,
+    "alt": "Пример работы из галереи студии"
+  },
+  {
+    "id": "archive-04",
+    "category": "archive",
+    "src": "assets/images/portfolio/archive-04.webp",
+    "width": 300,
+    "height": 300,
+    "thumb": null,
+    "thumbWidth": 300,
+    "alt": "Пример работы из галереи студии"
+  },
+  {
+    "id": "archive-05",
+    "category": "archive",
+    "src": "assets/images/portfolio/archive-05.webp",
+    "width": 300,
+    "height": 300,
+    "thumb": null,
+    "thumbWidth": 300,
+    "alt": "Пример работы из галереи студии"
+  },
+  {
+    "id": "archive-06",
+    "category": "archive",
+    "src": "assets/images/portfolio/archive-06.webp",
+    "width": 300,
+    "height": 300,
+    "thumb": null,
+    "thumbWidth": 300,
+    "alt": "Пример работы из галереи студии"
+  },
+  {
+    "id": "archive-07",
+    "category": "archive",
+    "src": "assets/images/portfolio/archive-07.webp",
+    "width": 300,
+    "height": 300,
+    "thumb": null,
+    "thumbWidth": 300,
+    "alt": "Пример работы из галереи студии"
+  },
+  {
+    "id": "archive-08",
+    "category": "archive",
+    "src": "assets/images/portfolio/archive-08.webp",
+    "width": 300,
+    "height": 300,
+    "thumb": null,
+    "thumbWidth": 300,
+    "alt": "Пример работы из галереи студии"
+  }
+]
