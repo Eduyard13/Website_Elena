@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile, readdir, stat } from 'node:fs/promises';
 
 const file = path => new URL('../' + path, import.meta.url);
@@ -117,4 +118,25 @@ test('approved introduction uses a local portrait and preserves the biography', 
   const portrait = await readFile(file('dist/assets/images/elena/elena-portrait-premium.webp'));
   assert.equal(portrait.toString('ascii', 0, 4), 'RIFF');
   assert.equal(portrait.toString('ascii', 8, 12), 'WEBP');
+});
+
+test('each page loads content-fingerprinted styles and the approved about layout', async () => {
+  for (const [index, html] of docs.entries()) {
+    const links = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map(match => match[1]);
+    assert.equal(links.length, 5);
+    const expected = ['tokens', 'base', 'layout', 'components', 'pages/' + ['home', 'services', 'contacts'][index]];
+    for (const [i, href] of links.entries()) {
+      assert.ok(href.startsWith(prefix + 'assets/css/' + expected[i] + '-'));
+      const content = await readFile(file('dist/' + href.slice(prefix.length)));
+      const hash = createHash('sha256').update(content).digest('hex').slice(0, 16);
+      assert.equal(href, prefix + 'assets/css/' + expected[i] + '-' + hash + '.css');
+      assert.deepEqual(content, await readFile(file('dist/assets/css/' + expected[i] + '.css')));
+      if (index === 0 && i === 4) {
+        const css = content.toString('utf8');
+        assert.match(css, /\.about-premium-grid\s*\{[^}]*display:\s*grid/);
+        assert.match(css, /\.about-premium-photo img\s*\{[^}]*border-radius/);
+        assert.match(css, /\.about-premium-copy h2\s*\{[^}]*font-size/);
+      }
+    }
+  }
 });

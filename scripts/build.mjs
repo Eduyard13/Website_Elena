@@ -1,4 +1,5 @@
 import { createServer } from 'node:http';
+import { createHash } from 'node:crypto';
 import { readFile, mkdir, writeFile, rm, cp, stat } from 'node:fs/promises';
 import { dirname, extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -137,6 +138,17 @@ async function build() {
   await rm(dist, { recursive: true, force: true });
   await mkdir(dist, { recursive: true });
   await cp(resolve(root, 'src/assets'), resolve(dist, 'assets'), { recursive: true });
+  // Fingerprint styles so cached CSS can never be paired with new HTML.
+  // Keep the hashed copy beside its source so relative font/image URLs stay valid.
+  const stylesheetPaths = new Map();
+  for (const name of ['tokens', 'base', 'layout', 'components', ...pages.map(page => 'pages/' + page.css)]) {
+    const sourcePath = 'assets/css/' + name + '.css';
+    const content = await readFile(resolve(dist, sourcePath));
+    const hash = createHash('sha256').update(content).digest('hex').slice(0, 16);
+    const versionedPath = 'assets/css/' + name + '-' + hash + '.css';
+    await writeFile(resolve(dist, versionedPath), content);
+    stylesheetPaths.set(name, versionedPath);
+  }
   const urls = [];
   for (const page of pages) {
     const canonical = origin ? origin.origin + prefix + page.path : null;
@@ -144,7 +156,7 @@ async function build() {
     const nav = pages.map(link =>
       `<a href="${prefix + link.path}"${link === page ? ' aria-current="page"' : ''}>${link.label}</a>`).join('');
     const styles = ['tokens', 'base', 'layout', 'components', 'pages/' + page.css].map(name =>
-      `<link rel="stylesheet" href="${local('assets/css/' + name + '.css')}">`).join('\n');
+      `<link rel="stylesheet" href="${local(stylesheetPaths.get(name))}">`).join('\n');
     const structuredData = JSON.stringify({
       '@context': 'https://schema.org', '@type': 'BeautySalon', name: salon.brand,
       alternateName: salon.name, telephone: salon.tel, email: salon.email,
