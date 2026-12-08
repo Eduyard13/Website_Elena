@@ -1,0 +1,107 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile, readdir, stat } from 'node:fs/promises';
+
+const file = path => new URL('../' + path, import.meta.url);
+const read = path => readFile(file(path), 'utf8');
+const readJson = async path => JSON.parse(await read(path));
+const routes = ['', 'uslugi/', 'kontakty/'];
+const docs = await Promise.all(routes.map(route => read('dist/' + route + 'index.html')));
+const base = '/' + (process.env.BASE_PATH ?? '/').split('/').filter(Boolean).join('/');
+const prefix = base === '/' ? base : base + '/';
+const escape = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const records = (html, attribute) => [...html.matchAll(new RegExp(attribute + '="([^"]+)"', 'g'))].map(match => match[1]);
+
+test('three assembled Russian pages with unique metadata and correct navigation', async () => {
+  const built = (await readdir(file('dist'), { recursive: true })).filter(path => path.endsWith('.html')).sort();
+  assert.deepEqual(built, ['index.html', 'kontakty/index.html', 'uslugi/index.html']);
+  const titles = docs.map(html => html.match(/<title>(.+)<\/title>/)?.[1]);
+  assert.ok(titles.every(Boolean));
+  assert.equal(new Set(titles).size, 3);
+  assert.equal(new Set(docs.map(html => html.match(/name="description" content="([^"]+)"/)?.[1])).size, 3);
+  for (const [index, html] of docs.entries()) {
+    assert.match(html, /<html lang="ru">/);
+    assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1);
+    assert.equal((html.match(/aria-current="page"/g) ?? []).length, 3);
+    assert.ok(html.includes('href="' + prefix + routes[index] + '" aria-current="page"'));
+    assert.ok(html.includes('+7 (985) 559-19-80'));
+    assert.ok(html.includes('г. Химки, Молодёжный проезд, д. 6'));
+    assert.ok(html.includes('С 10:00 до 22:00'));
+    assert.ok(html.includes('mailto:ekrupskaya.ru@gmail.com'));
+    assert.doesNotMatch(html, /495\) 123|{{\w+}}|<video\b/);
+    if (process.env.SITE_MODE === 'production') {
+      assert.ok(html.includes('rel="canonical" href="' + new URL(prefix + routes[index], process.env.SITE_ORIGIN).href + '"'));
+    } else {
+      assert.match(html, /noindex, nofollow/);
+      assert.doesNotMatch(html, /rel="canonical"/);
+    }
+  }
+});
+
+test('all local links, anchors, assets and responsive image candidates resolve', async () => {
+  for (const [index, html] of docs.entries()) {
+    const ids = records(html, '(?<![-\\w])id');
+    assert.equal(new Set(ids).size, ids.length, 'duplicate ids at ' + routes[index]);
+    const links = [...records(html, 'href'), ...records(html, '(?<![-\\w])src'),
+      ...records(html, 'srcset').flatMap(set => set.split(',').map(part => part.trim().split(' ')[0]))];
+    for (const url of new Set(links)) {
+      if (url.startsWith('#')) {
+        assert.ok(ids.includes(url.slice(1)), url);
+      } else if (url.startsWith('/')) {
+        assert.ok(url.startsWith(prefix), url);
+        const [path, anchor] = url.slice(prefix.length).split('#');
+        if (routes.includes(path)) {
+          if (anchor) assert.ok(records(docs[routes.indexOf(path)], '(?<![-\\w])id').includes(anchor), url);
+        } else {
+          assert.ok((await stat(file('dist/' + path))).isFile(), url);
+        }
+      }
+    }
+  }
+  const styles = ['tokens', 'base', 'layout', 'components', 'pages/home', 'pages/services', 'pages/contacts'];
+  for (const style of styles) {
+    const path = file('dist/assets/css/' + style + '.css');
+    const css = await readFile(path, 'utf8');
+    for (const [, asset] of css.matchAll(/url\(['"]?([^)'"]+)['"]?\)/g)) {
+      assert.ok((await stat(new URL(asset, path))).isFile(), asset);
+    }
+  }
+});
+
+test('all 54 verified images are reachable through their assigned galleries', async () => {
+  const { required } = await readJson('docs/media-coverage.json');
+  assert.equal(required.length, 54);
+  assert.equal(new Set(required.map(image => image.id)).size, 54);
+  const counts = { services: 29, portfolio: 11, stories: 10, salon: 4 };
+  for (const [category, count] of Object.entries(counts)) {
+    assert.equal(required.filter(image => image.category === category).length, count);
+  }
+  for (const image of required) {
+    const page = docs[image.section.startsWith('/uslugi/') ? 1 : 0];
+    assert.match(image.sha256, /^[a-f0-9]{64}$/);
+    assert.ok((await stat(file(image.target))).isFile(), image.id);
+    assert.ok(page.includes('data-media-id="' + image.id + '"'), image.id);
+    assert.ok(page.includes('alt="' + escape(image.alt) + '"'), image.id);
+  }
+});
+
+test('the 25 prices and source conflict, disclaimer and reviews are preserved', async () => {
+  const data = await readJson('src/data/services.json');
+  const reviews = await readJson('src/data/reviews.json');
+  const priceIds = records(docs[1], 'data-price-id');
+  assert.equal(priceIds.length, 25);
+  assert.deepEqual(priceIds.sort(), data.prices.map(price => price.id).sort());
+  for (const price of data.prices) {
+    assert.ok(docs[1].includes(escape(price.name)), price.name);
+    assert.ok(docs[1].includes(escape(price.displayPrice)), price.displayPrice);
+  }
+  const conflict = data.prices.find(price => price.status === 'requires_confirmation');
+  assert.equal(conflict.priceRub, null);
+  assert.equal(conflict.sourceServicePriceRub, 15000);
+  assert.equal(conflict.sourceHomePrice, '12000 ₽');
+  assert.ok(docs[1].includes(data.surcharge));
+  assert.ok(docs[1].includes(data.offer));
+  assert.deepEqual(reviews.map(review => review.name), ['Юлия', 'Вера']);
+  assert.ok(reviews.every(review => docs[0].includes(escape(review.text))));
+  for (const id of Object.keys(data.extra)) assert.ok(docs[1].includes('id="' + id + '"'));
+});

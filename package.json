@@ -1,0 +1,12 @@
+{
+  "name": "elenium-beauty-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/build.mjs --preview",
+    "test": "node --test scripts/site.test.mjs"
+  }
+}

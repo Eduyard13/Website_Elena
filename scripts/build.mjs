@@ -1,0 +1,217 @@
+import { createServer } from 'node:http';
+import { readFile, mkdir, writeFile, rm, cp, stat } from 'node:fs/promises';
+import { dirname, extname, resolve, sep } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const dist = resolve(root, 'dist');
+const production = process.env.SITE_MODE === 'production';
+const base = '/' + (process.env.BASE_PATH ?? '/').split('/').filter(Boolean).join('/');
+if (!/^\/(?:[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*)?$/.test(base)) {
+  throw new Error('BASE_PATH must contain only URL path segments');
+}
+const prefix = base === '/' ? base : base + '/';
+const origin = process.env.SITE_ORIGIN ? new URL(process.env.SITE_ORIGIN) : null;
+if (origin && (origin.protocol !== 'https:' || origin.href !== origin.origin + '/')) {
+  throw new Error('SITE_ORIGIN must be an HTTPS origin without a path');
+}
+if (production && !origin) throw new Error('Production requires SITE_ORIGIN');
+
+const read = path => readFile(resolve(root, 'src', path), 'utf8');
+const readJson = async path => JSON.parse(await read('data/' + path + '.json'));
+const [salon, services, media, reviews] = await Promise.all(
+  ['salon', 'services', 'portfolio', 'reviews'].map(readJson)
+);
+const pages = [
+  { path: '', css: 'home', label: 'О салоне', title: 'ELENIUM BEAUTY STUDIO — студия Елены Крупской в Химках', description: 'Студия красоты Елены Крупской в Химках. Индивидуальные стрижки, сложное окрашивание и уход за волосами.' },
+  { path: 'uslugi/', css: 'services', label: 'Услуги', title: 'Услуги и цены — ELENIUM BEAUTY STUDIO', description: 'Прайс студии Елены Крупской: стрижки, окрашивание, тонирование, укладки и наращивание волос.' },
+  { path: 'kontakty/', css: 'contacts', label: 'Контакты', title: 'Контакты и маршрут — ELENIUM BEAUTY STUDIO', description: 'Адрес, часы работы, телефон и запись в студию Елены Крупской в Химках.' },
+];
+const templates = Object.fromEntries(await Promise.all(
+  ['head', 'header', 'footer', 'booking'].map(async name => [name, await read('components/' + name + '.html')])
+));
+const escape = value => String(value).replace(/[&<>"']/g, char =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+const render = (template, data) => template.replace(/{{(\w+)}}/g, (_, key) => {
+  if (!Object.hasOwn(data, key)) throw new Error('Unknown template key: ' + key);
+  return data[key];
+});
+const external = value => {
+  const url = new URL(value);
+  if (url.protocol !== 'https:' || url.username || url.password) throw new Error('Invalid public link');
+  return escape(url.href);
+};
+const local = path => {
+  if (!/^[\w/-]+\.[\w]+$/.test(path)) throw new Error('Invalid local asset: ' + path);
+  return prefix + path;
+};
+if (!/^\+\d+$/.test(salon.tel) || !/^[\w.+-]+@[\w.-]+\.[a-z]+$/i.test(salon.email)) {
+  throw new Error('Invalid contact data');
+}
+
+const phoneLink = `<a href="tel:${salon.tel}">${escape(salon.phone)}</a>`;
+const email = `<a href="mailto:${escape(salon.email)}">${escape(salon.email)}</a>`;
+const phoneIcon = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2c-3-1.6-5.4-4-7-7l2-2z"/></svg>';
+const phoneWidget = id => `<div class="phone-widget"><a class="phone-link" href="tel:${salon.tel}" data-phone aria-controls="${id}">${phoneIcon}${escape(salon.phone)}</a><div class="phone-panel" id="${id}" hidden><span>${escape(salon.phone)}</span><button type="button" class="button button-outline" data-copy-phone>Скопировать</button><a class="text-link" href="tel:${salon.tel}">Позвонить</a><p role="status" data-copy-status></p></div></div>`;
+const channels = salon.booking.channels.filter(channel => channel.enabled && channel.verified);
+const bookingFallback = channels.length ? external(channels[0].url) : 'tel:' + salon.tel;
+function booking(label = 'Записаться онлайн', style = '') {
+  return `<a class="button ${style}" href="${bookingFallback}"${channels.length > 1 ? ' data-booking' : ''}>${escape(label)}</a>`;
+}
+const bookingDialog = channels.length > 1 ? render(templates.booking, {
+  bookingChannels: channels.map(channel => `<a class="button" href="${external(channel.url)}">${escape(channel.label)}</a>`).join('') + phoneLink,
+}) : '';
+const mapUrl = external('https://yandex.ru/maps/?mode=routes&rtext=~' + encodeURIComponent(salon.address));
+const socials = `<div class="social-links">${salon.socials.map(social =>
+  `<a class="text-link" href="${external(social.url)}">${escape(social.label)} <span aria-hidden="true">↗</span></a>`).join('')}</div>`;
+const contactDetails = `<address><p>${escape(salon.address)}</p><p>${escape(salon.hours)}</p><p>${phoneLink}</p><p>${email}</p></address>`;
+const images = new Map(media.map(image => [image.id, image]));
+function imageTag(id, { priority = false, sizes = '(max-width: 600px) 48vw, 30vw' } = {}) {
+  const image = images.get(id);
+  const srcset = image.thumb ? ` srcset="${local(image.thumb)} ${image.thumbWidth}w, ${local(image.src)} ${image.width}w" sizes="${escape(sizes)}"` : '';
+  return `<img src="${local(image.thumb ?? image.src)}"${srcset} alt="${escape(image.alt)}" width="${image.width}" height="${image.height}" decoding="async" ${priority ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'}>`;
+}
+function gallery(ids, group, css = '') {
+  return `<ul class="gallery-grid ${css}">${ids.map(id => {
+    const image = images.get(id);
+    return `<li><a href="${local(image.src)}" data-gallery="${group}" data-media-id="${id}" aria-label="Увеличить: ${escape(image.alt)}">${imageTag(id)}</a></li>`;
+  }).join('')}</ul>`;
+}
+const ids = category => media.filter(image => image.category === category).map(image => image.id);
+const directions = [
+  ['strizhki', 'Стрижки', 'portfolio-10'],
+  ['okrashivanie', 'Окрашивание', 'services-15'],
+  ['tonirovanie', 'Тонирование', 'services-27'],
+  ['slozhnoe-okrashivanie', 'Сложное окрашивание', 'stories-01'],
+  ['ukladki', 'Укладки и уход', 'portfolio-04'],
+  ['narashchivanie', 'Наращивание', 'services-11'],
+].map(([slug, label, image]) => `<a class="direction" href="${prefix}uslugi/#${slug}">${imageTag(image)}<span>${label}<b aria-hidden="true">↗</b></span></a>`).join('');
+
+const catalog = services.groups.map(group => {
+  const rows = services.prices.filter(price => price.category === group.id).map(price => {
+    const cost = price.cta === 'phone'
+      ? `<a class="text-link" href="tel:${salon.tel}">${escape(price.displayPrice)}</a>`
+      : escape(price.displayPrice);
+    return `<tr data-price-id="${price.id}"><th scope="row">${escape(price.name)}</th><td>${cost}</td></tr>`;
+  }).join('');
+  return `<section class="service-section" id="${group.id}">
+    <div><h2>${escape(group.title)}</h2><p>${escape(group.intro)}</p>${booking('Записаться', 'button-outline')}</div>
+    <div><table aria-label="${escape(group.title)}"><tbody>${rows}</tbody></table>
+    ${group.id === 'okrashivanie' ? `<p class="fineprint">${escape(services.surcharge)}</p>` : ''}
+    <details class="service-examples"><summary>Примеры работ <span aria-hidden="true">+</span></summary>${gallery(group.examples, group.id, 'service-gallery')}</details></div>
+  </section>`;
+}).join('');
+
+const logo = `<img src="${local('assets/images/brand/logo-horizontal.webp')}" width="500" height="145" alt="${escape(salon.brand)}">`;
+const lightbox = `<dialog id="lightbox" class="lightbox" aria-label="Просмотр фотографий">
+  <button type="button" class="icon-button lightbox-close" data-close aria-label="Закрыть фотографию">×</button>
+  <div class="lightbox-layout">
+    <button type="button" class="icon-button" data-previous aria-label="Предыдущая фотография">←</button>
+    <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
+    <button type="button" class="icon-button" data-next aria-label="Следующая фотография">→</button>
+  </div>
+</dialog>`;
+const ogPath = local(images.get('salon-03').src);
+const common = {
+  base: prefix, logo, salonName: escape(salon.name), headerBooking: booking('Записаться', 'button-header'),
+  footerBooking: booking('Записаться', 'button-footer'), phone: phoneWidget('contact-phone-panel'), email, contactDetails,
+  book: booking(), socials, mapUrl, address: escape(salon.address), hours: escape(salon.hours),
+  heroPhoto: imageTag('salon-03', { priority: true, sizes: '(max-width: 767px) 92vw, 48vw' }),
+  contactPhoto: imageTag('salon-02', { priority: true, sizes: '(max-width: 767px) 92vw, 48vw' }),
+  biography: salon.biography.map(paragraph => `<p>${escape(paragraph)}</p>`).join(''),
+  interior: gallery(ids('salon'), 'interior', 'interior-gallery'),
+  portfolioFirst: gallery(ids('portfolio').slice(0, 6), 'portfolio'),
+  portfolioMore: gallery(ids('portfolio').slice(6), 'portfolio'),
+  stories: gallery(ids('stories'), 'stories', 'stories-rail'),
+  archive: ids('archive').length ? `<details class="more"><summary class="button button-outline">Архив работ</summary>${gallery(ids('archive'), 'archive')}</details>` : '',
+  directions, catalog,
+  categoryLinks: services.groups.map(group => `<a href="#${group.id}">${escape(group.title)}</a>`).join(''),
+  extras: Object.entries(services.extra).map(([id, name]) => `<article id="${id}"><h3>${escape(name)}</h3></article>`).join(''),
+  offer: escape(services.offer),
+  reviews: reviews.map(review => `<figure><blockquote>${escape(review.text)}</blockquote><figcaption>${escape(review.name)}</figcaption></figure>`).join(''),
+};
+
+async function build() {
+  await rm(dist, { recursive: true, force: true });
+  await mkdir(dist, { recursive: true });
+  await cp(resolve(root, 'src/assets'), resolve(dist, 'assets'), { recursive: true });
+  const urls = [];
+  for (const page of pages) {
+    const canonical = origin ? origin.origin + prefix + page.path : null;
+    if (canonical) urls.push(canonical);
+    const nav = pages.map(link =>
+      `<a href="${prefix + link.path}"${link === page ? ' aria-current="page"' : ''}>${link.label}</a>`).join('');
+    const styles = ['tokens', 'base', 'layout', 'components', 'pages/' + page.css].map(name =>
+      `<link rel="stylesheet" href="${local('assets/css/' + name + '.css')}">`).join('\n');
+    const structuredData = JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'BeautySalon', name: salon.brand,
+      alternateName: salon.name, telephone: salon.tel, email: salon.email,
+      address: salon.address, ...(production ? { url: origin.origin + prefix } : {}),
+    }).replaceAll('<', '\\u003c');
+    const data = {
+      ...common, nav, styles, structuredData, title: escape(page.title), description: escape(page.description),
+      ogImage: escape(origin ? origin.origin + ogPath : ogPath),
+      seo: production
+        ? `<link rel="canonical" href="${escape(canonical)}"><meta property="og:url" content="${escape(canonical)}">`
+        : '<meta name="robots" content="noindex, nofollow">',
+    };
+    const body = render(await read('pages/' + page.path + 'index.html'), data);
+    const header = render(templates.header, { ...data, phone: phoneWidget('header-phone-panel') });
+    const output = `<!doctype html>
+<html lang="ru">
+<head>
+${render(templates.head, data)}
+</head>
+<body>
+${header}
+<main id="main" tabindex="-1">${body}</main>
+${render(templates.footer, data)}
+${lightbox}
+${bookingDialog}
+</body>
+</html>`;
+    const target = resolve(dist, page.path, 'index.html');
+    await mkdir(dirname(target), { recursive: true });
+    await writeFile(target, output);
+    console.log('Built ' + prefix + page.path);
+  }
+  await writeFile(resolve(dist, '.nojekyll'), '');
+  await writeFile(resolve(dist, 'robots.txt'), production
+    ? `User-agent: *\nAllow: /\nSitemap: ${origin.origin + prefix}sitemap.xml\n`
+    : 'User-agent: *\nAllow: /\n');
+  await writeFile(resolve(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${production ? urls.map(url => '<url><loc>' + escape(url) + '</loc></url>').join('') : ''}</urlset>\n`);
+}
+
+const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8' };
+async function preview(req, res) {
+  try {
+    const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+    if (prefix !== '/' && path === base) {
+      res.writeHead(308, { Location: prefix }).end();
+      return;
+    }
+    if (!path.startsWith(prefix)) throw new Error('Outside base path');
+    let target = resolve(dist, path.slice(prefix.length));
+    if (target !== dist && !target.startsWith(dist + sep)) throw new Error('Outside dist');
+    if ((await stat(target)).isDirectory()) {
+      if (!path.endsWith('/')) {
+        res.writeHead(308, { Location: path + '/' }).end();
+        return;
+      }
+      target = resolve(target, 'index.html');
+    }
+    const content = await readFile(target);
+    res.writeHead(200, {
+      'Content-Type': mime[extname(target)] ?? 'application/octet-stream',
+      ...(!production ? { 'X-Robots-Tag': 'noindex, nofollow' } : {}),
+    }).end(req.method === 'HEAD' ? undefined : content);
+  } catch {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Страница не найдена');
+  }
+}
+await build();
+if (process.argv.includes('--preview')) {
+  const port = Number(process.env.PORT ?? 3000);
+  const host = process.env.HOST ?? '127.0.0.1';
+  createServer(preview).listen(port, host, () => console.log(`Listening on ${host}:${port}${prefix}`));
+}

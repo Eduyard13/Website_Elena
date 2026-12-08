@@ -1,0 +1,19 @@
+<a class="skip" href="#main">К содержанию</a>
+<header class="site-header">
+  <div class="frame header-inner">
+    <a class="brand" href="{{base}}" aria-label="ELENIUM BEAUTY STUDIO — главная">{{logo}}</a>
+    <nav class="primary-nav" aria-label="Главная навигация">{{nav}}</nav>
+    <div class="header-actions">
+      <div class="header-phone">{{phone}}</div>
+      {{headerBooking}}
+      <button class="menu-toggle icon-button" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<dialog id="mobile-menu" class="mobile-menu" aria-labelledby="menu-title">
+  <div class="dialog-heading"><h2 id="menu-title">Меню</h2><button class="icon-button" type="button" data-close aria-label="Закрыть меню">×</button></div>
+  <nav aria-label="Мобильная навигация">{{nav}}</nav>
+  <div class="mobile-contacts">{{contactDetails}}{{socials}}</div>
+</dialog>
