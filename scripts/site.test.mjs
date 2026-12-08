@@ -152,3 +152,16 @@ test('studio collage features the fourth original and preserves the three suppor
   assert.match(css, /\.studio-premium \.interior-gallery li:first-child\s*\{[^}]*grid-row:\s*1 \/ span 3/);
   assert.match(css, /\.studio-premium \.interior-gallery img\s*\{[^}]*object-fit:\s*cover/);
 });
+
+test('approved approach keeps exactly three benefits, decorative artwork and valid anchors', async () => {
+  const section = docs[0].match(/<section[^>]*id="approach"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  assert.equal((section.match(/<article>/g) ?? []).length, 3);
+  assert.deepEqual([...section.matchAll(/<h3>([^<]+)<\/h3>/g)].map(m => m[1]), ['Индивидуальный подбор', 'Премиальные красители', 'Более 10 лет опыта']);
+  assert.doesNotMatch(docs[0], /Гарантия 10 дней|href="#guarantee"/);
+  const css = await read('dist/assets/css/pages/home.css');
+  assert.match(css, /approach-artwork\.webp/);
+  const artwork = await readFile(file('dist/assets/images/brand/approach-artwork.webp'));
+  assert.equal(artwork.toString('ascii', 0, 4), 'RIFF');
+  assert.equal(artwork.toString('ascii', 8, 12), 'WEBP');
+});

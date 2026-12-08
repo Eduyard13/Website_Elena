@@ -104,3 +104,41 @@
   .studio-premium .interior-gallery li:first-child { aspect-ratio: 1.35; }
   .studio-premium .interior-gallery li:nth-child(n+2) { aspect-ratio: 2.05; }
 }
+
+/* Approved compact editorial approach. Artwork extracted from the approved reference;
+   all editorial headings and descriptions remain selectable HTML. */
+.approach-premium { position: relative; isolation: isolate; overflow: hidden; background: #faeee2 url('../../images/brand/approach-artwork.webp') center / 100% 100% no-repeat; aspect-ratio: 1754 / 897; }
+.approach-premium-frame { position: relative; width: min(91%, 1800px); height: 100%; margin-inline: auto; container-type: inline-size; }
+.approach-premium-heading { position: absolute; top: 18.5%; left: 0; width: 46%; }
+.approach-premium-heading h2 { font-size: clamp(38px, 4.5cqw, 82px); font-weight: 500; color: var(--ink); }
+.approach-premium-divider { display: flex; align-items: center; gap: clamp(12px, 1.4vw, 22px); margin-top: clamp(12px, 1.5vw, 24px); color: var(--champagne); }
+.approach-premium-divider span { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, currentColor); }
+.approach-premium-divider span:last-child { transform: scaleX(-1); }
+.approach-premium-divider svg { width: clamp(30px, 3.3vw, 58px); height: auto; stroke-width: 1.35; flex: none; }
+.approach-premium-values { position: absolute; top: 41.5%; left: 0; right: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+.approach-premium-values article { position: relative; min-width: 0; padding: 0 2.2cqw; }
+.approach-premium-values article:first-child { padding-left: 0; }
+.approach-premium-values article:last-child { padding-right: 0; }
+.approach-premium-values article + article::before { content: ''; position: absolute; left: 0; top: -8px; bottom: -24px; width: 1px; background: linear-gradient(transparent, var(--champagne) 20%, var(--champagne) 65%, transparent); }
+.approach-premium-values h3 { font-size: clamp(23px, 2.65cqw, 48px); font-weight: 600; line-height: 1.08; letter-spacing: -.025em; color: var(--ink); white-space: nowrap; }
+.approach-premium-values p { margin-top: clamp(15px, 2cqw, 34px); font-size: clamp(13px, 1.32cqw, 24px); line-height: 1.48; letter-spacing: -.018em; color: var(--ink); }
+.approach-premium-values p span { display: block; }
+.approach-premium-top, .approach-premium-bottom { display: none; }
+@media (max-width: 900px) {
+  .approach-premium { aspect-ratio: auto; background: #faeee2; padding-block: 0; }
+  .approach-premium-frame { width: min(calc(100% - 2 * var(--edge)), 680px); height: auto; padding-block: 0 20px; }
+  .approach-premium-heading { position: static; width: 100%; }
+  .approach-premium-heading h2 { font-size: clamp(38px, 7vw, 60px); }
+  .approach-premium-divider { width: min(100%, 400px); margin-top: 16px; }
+  .approach-premium-values { position: static; grid-template-columns: minmax(0, 1fr); margin-top: 28px; gap: 18px; }
+  .approach-premium-values article, .approach-premium-values article:first-child, .approach-premium-values article:last-child { padding: 0 0 18px; }
+  .approach-premium-values article + article::before { top: -10px; bottom: auto; width: 100%; height: 1px; background: linear-gradient(90deg, var(--champagne), transparent); }
+  .approach-premium-values h3 { font-size: clamp(27px, 5vw, 39px); white-space: normal; }
+  .approach-premium-values p { font-size: clamp(16px, 2.5vw, 19px); margin-top: 10px; }
+  .approach-premium-values p span { display: inline; }
+  .approach-premium-top, .approach-premium-bottom { display: block; width: 100%; background-image: url('../../images/brand/approach-artwork.webp'); background-repeat: no-repeat; background-size: 180% auto; }
+  .approach-premium-top { height: min(35vw, 240px); background-position: right top; }
+  .approach-premium-bottom { height: min(38vw, 260px); background-position: left bottom; }
+  .approach-premium-bottom { position: absolute; bottom: 0; left: 0; z-index: -1; }
+  .approach-premium { padding-bottom: min(38vw, 260px); }
+}
