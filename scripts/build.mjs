@@ -72,10 +72,10 @@ function imageTag(id, { priority = false, sizes = '(max-width: 600px) 48vw, 30vw
   const srcset = image.thumb ? ` srcset="${local(image.thumb)} ${image.thumbWidth}w, ${local(image.src)} ${image.width}w" sizes="${escape(sizes)}"` : '';
   return `<img src="${local(image.thumb ?? image.src)}"${srcset} alt="${escape(image.alt)}" width="${image.width}" height="${image.height}" decoding="async" ${priority ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'}>`;
 }
-function gallery(ids, group, css = '') {
+function gallery(ids, group, css = '', imageOptions = () => ({})) {
   return `<ul class="gallery-grid ${css}">${ids.map(id => {
     const image = images.get(id);
-    return `<li><a href="${local(image.src)}" data-gallery="${group}" data-media-id="${id}" aria-label="Увеличить: ${escape(image.alt)}">${imageTag(id)}</a></li>`;
+    return `<li><a href="${local(image.src)}" data-gallery="${group}" data-media-id="${id}" aria-label="Увеличить: ${escape(image.alt)}">${imageTag(id, imageOptions(id))}</a></li>`;
   }).join('')}</ul>`;
 }
 const ids = category => media.filter(image => image.category === category).map(image => image.id);
@@ -123,7 +123,9 @@ const common = {
   biography: salon.biography.map((paragraph, index) => index === 0
     ? `<p class="about-premium-lead">${salon.biographyLead.map(line => `<span>${escape(line)}</span>`).join('')}</p>`
     : `<p class="about-premium-text">${escape(paragraph)}</p>`).join(''),
-  interior: gallery(ids('salon'), 'interior', 'interior-gallery'),
+  interior: gallery(['salon-04', 'salon-01', 'salon-02', 'salon-03'], 'interior', 'interior-gallery', id => ({
+    sizes: id === 'salon-04' ? '(max-width: 720px) 92vw, (max-width: 1250px) 58vw, 710px' : '(max-width: 720px) 92vw, (max-width: 1250px) 32vw, 400px',
+  })),
   portfolioFirst: gallery(ids('portfolio').slice(0, 6), 'portfolio'),
   portfolioMore: gallery(ids('portfolio').slice(6), 'portfolio'),
   stories: gallery(ids('stories'), 'stories', 'stories-rail'),

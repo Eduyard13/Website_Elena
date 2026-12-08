@@ -19,9 +19,15 @@
     </div>
   </div>
 </section>
-<section class="section frame" id="interior">
-  <div class="section-heading"><h2>Пространство студии</h2><p>{{address}}</p></div>
-  {{interior}}
+<section class="section studio-premium" id="interior" aria-labelledby="studio-title">
+  <div class="frame">
+    <div class="studio-premium-heading">
+      <h2 id="studio-title">Пространство студии</h2>
+      <div class="studio-premium-divider" aria-hidden="true"><span></span><svg viewBox="0 0 48 36"><path d="M24 33C13 23 14 12 24 3c10 9 11 20 0 30ZM24 33C10 33 3 24 3 12c12 2 19 9 21 21ZM24 33c14 0 21-9 21-21-12 2-19 9-21 21Z"/></svg><span></span></div>
+      <a class="studio-premium-address" href="{{base}}kontakty/" aria-label="Адрес студии: {{address}}. Контакты и маршрут"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>{{address}}</span></a>
+    </div>
+    {{interior}}
+  </div>
 </section>
 <section class="section cashmere">
   <div class="frame">

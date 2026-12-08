@@ -73,3 +73,34 @@
   .about-premium-copy .about-premium-lead { font-size: clamp(25px, 4.8vw, 34px); }
   .about-premium-copy p.about-premium-text { font-size: clamp(21px, 3.8vw, 26px); line-height: 1.35; }
 }
+
+/* Approved studio collage: original salon-04 as the featured photograph. */
+.studio-premium { background: var(--ivory); padding-block: clamp(36px, 4vw, 64px) clamp(44px, 5vw, 76px); }
+.studio-premium-heading { display: grid; grid-template-columns: auto minmax(40px, 1fr) auto; gap: clamp(14px, 2vw, 30px); align-items: center; margin-bottom: clamp(22px, 3vw, 40px); }
+.studio-premium-heading h2 { font-size: clamp(36px, 4.25vw, 64px); font-weight: 500; color: var(--coffee); }
+.studio-premium-divider { display: flex; align-items: center; gap: clamp(8px, 1.2vw, 18px); color: var(--champagne); }
+.studio-premium-divider span { flex: 1; height: 1px; background: currentColor; }
+.studio-premium-divider svg { width: clamp(28px, 3.2vw, 46px); height: auto; flex: none; stroke-width: 1.45; }
+.studio-premium-address { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 9px clamp(13px, 1.5vw, 23px); border: 1px solid var(--champagne); border-radius: 999px; text-decoration: none; font-size: clamp(13px, 1.25vw, 18px); line-height: 1.4; color: var(--coffee); transition: background .2s; }
+.studio-premium-address svg { width: 23px; height: 23px; flex: none; color: var(--coffee); }
+.studio-premium-address:hover { background: var(--cashmere); }
+.studio-premium .interior-gallery { display: grid; width: min(100%, 1120px); margin-inline: auto; grid-template-columns: minmax(0, 1.82fr) minmax(0, 1fr); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.3vw, 18px); aspect-ratio: 1.95; }
+.studio-premium .interior-gallery li { min-width: 0; min-height: 0; }
+.studio-premium .interior-gallery li:first-child { grid-column: 1; grid-row: 1 / span 3; }
+.studio-premium .interior-gallery li:nth-child(n+2) { grid-column: 2; }
+.studio-premium .interior-gallery a { height: 100%; border: 1.5px solid var(--champagne); border-radius: clamp(14px, 2vw, 28px); box-shadow: 0 8px 18px rgba(74,62,52,.12); }
+.studio-premium .interior-gallery img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: center; }
+@media (max-width: 1100px) {
+  .studio-premium-heading { grid-template-columns: minmax(0, 1fr) auto; }
+  .studio-premium-divider { grid-row: 2; grid-column: 1 / -1; width: min(100%, 320px); justify-self: center; }
+}
+@media (max-width: 720px) {
+  .studio-premium-heading { grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 14px; }
+  .studio-premium-heading h2 { font-size: clamp(36px, 8vw, 54px); }
+  .studio-premium-divider { grid-row: 2; grid-column: 1; width: min(100%, 240px); justify-self: start; }
+  .studio-premium-address { grid-row: 3; max-width: 100%; min-height: 44px; }
+  .studio-premium .interior-gallery { aspect-ratio: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 12px; }
+  .studio-premium .interior-gallery li:first-child, .studio-premium .interior-gallery li:nth-child(n+2) { grid-column: 1; grid-row: auto; }
+  .studio-premium .interior-gallery li:first-child { aspect-ratio: 1.35; }
+  .studio-premium .interior-gallery li:nth-child(n+2) { aspect-ratio: 2.05; }
+}

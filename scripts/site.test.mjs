@@ -140,3 +140,15 @@ test('each page loads content-fingerprinted styles and the approved about layout
     }
   }
 });
+
+test('studio collage features the fourth original and preserves the three supporting photos and navigation', async () => {
+  const section = docs[0].match(/<section[^>]*id="interior"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  assert.match(section, /id="studio-title">Пространство студии/);
+  assert.deepEqual(records(section, 'data-media-id'), ['salon-04', 'salon-01', 'salon-02', 'salon-03']);
+  assert.equal((section.match(/data-gallery="interior"/g) ?? []).length, 4);
+  assert.ok(section.includes('href="' + prefix + 'kontakty/"'));
+  const css = await read('dist/assets/css/pages/home.css');
+  assert.match(css, /\.studio-premium \.interior-gallery li:first-child\s*\{[^}]*grid-row:\s*1 \/ span 3/);
+  assert.match(css, /\.studio-premium \.interior-gallery img\s*\{[^}]*object-fit:\s*cover/);
+});
