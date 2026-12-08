@@ -197,3 +197,16 @@ test('service cards are 28 percent taller with individual photo framing', async 
   assert.match(css, /object-fit: contain/);
   assert.doesNotMatch(css, /img\[src\$="\/stories-0[36]-small\.webp"\]/);
 });
+
+test('three requested lower service cards fill their full width without blurred side panels', async () => {
+  const css = await read('dist/assets/css/pages/home.css');
+  assert.match(css, /\.directions-premium \.direction img\s*\{[^}]*width: 100%; height: 100%; object-fit: cover/);
+  const slugs = ['slozhnoe-okrashivanie','ukladki','narashchivanie'];
+  for (const slug of slugs) {
+    const selector = '.directions-premium .direction[href$="#' + slug + '"]';
+    assert.ok(css.includes(selector + ' img { object-position: center '));
+    assert.ok(!css.includes(selector + '::before'));
+    assert.ok(!css.includes(selector + ' { --card-photo'));
+  }
+  assert.ok(!css.includes('.direction:is([href$="#tonirovanie"]'));
+});
