@@ -185,3 +185,15 @@ test('approved service cards retain the selected six images and destinations wit
   assert.match(css, /\.directions-premium \.direction:hover[^\{]*\{[^}]*box-shadow/);
   assert.doesNotMatch(css, /\.direction:hover span\s*\{[^}]*underline/);
 });
+
+test('service cards are 28 percent taller with individual photo framing', async () => {
+  const css = await read('dist/assets/css/pages/home.css');
+  assert.match(css, /\.directions-premium \.direction \{ aspect-ratio: 1\.1328125; \}/);
+  assert.match(css, /aspect-ratio: 1\.15625/);
+  assert.match(css, /transparent 76%/);
+  for (const slug of ['strizhki','okrashivanie','tonirovanie','slozhnoe-okrashivanie','ukladki','narashchivanie']) {
+    assert.ok(css.includes('[href$="#' + slug + '"]'));
+  }
+  assert.match(css, /object-fit: contain/);
+  assert.doesNotMatch(css, /img\[src\$="\/stories-0[36]-small\.webp"\]/);
+});
