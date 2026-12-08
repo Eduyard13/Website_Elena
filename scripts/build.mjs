@@ -126,7 +126,6 @@ const common = {
   archive: ids('archive').length ? `<details class="more"><summary class="button button-outline">Архив работ</summary>${gallery(ids('archive'), 'archive')}</details>` : '',
   directions, catalog,
   categoryLinks: services.groups.map(group => `<a href="#${group.id}">${escape(group.title)}</a>`).join(''),
-  extras: Object.entries(services.extra).map(([id, name]) => `<article id="${id}"><h3>${escape(name)}</h3></article>`).join(''),
   offer: escape(services.offer),
   reviews: reviews.map(review => `<figure><blockquote>${escape(review.text)}</blockquote><figcaption>${escape(review.name)}</figcaption></figure>`).join(''),
 };
