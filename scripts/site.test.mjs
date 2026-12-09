@@ -407,3 +407,12 @@ test('directions and works share the same canvas and the approved HD ribbon; dup
   assert.match(css,/\.works-reviews-unified > \.directions-premium \{ background:transparent;/);
   assert.match(css,/\.works-reviews-unified > \.works-premium::before \{[^}]*aspect-ratio:1448\/1086[^}]*transform:translateY\(-30%\) scaleX\(-1\)[^}]*works-reviews-ribbon-hd\.webp[^}]*background-size:contain/);
 });
+
+test('bottom review ornament is a distinct resolution-independent silk vector', async () => {
+  const css = await read('dist/assets/css/pages/home.css');
+  assert.match(css,/\.works-reviews-unified > \.reviews-premium::after \{[^}]*aspect-ratio:1920\/420[^}]*reviews-ribbon-silk\.svg[^}]*background-size:contain/);
+  const svg = await read('dist/assets/images/brand/reviews-ribbon-silk.svg');
+  assert.match(svg,/viewBox="0 0 1920 420"/);
+  assert.ok((svg.match(/<path /g) ?? []).length >= 8);
+  assert.doesNotMatch(svg,/<image\b|<script\b|<foreignObject\b/);
+});

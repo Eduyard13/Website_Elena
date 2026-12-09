@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="420" viewBox="0 0 1920 420" fill="none">
+  <title>ELENIUM — волна из золотого шёлка</title>
+  <defs>
+    <linearGradient id="silk" x1="0" y1="0" x2=".28" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fff8e9" stop-opacity=".12"/>
+      <stop offset=".23" stop-color="#fff8e9" stop-opacity=".78"/>
+      <stop offset=".44" stop-color="#c59a62" stop-opacity=".64"/>
+      <stop offset=".66" stop-color="#efd6ae" stop-opacity=".76"/>
+      <stop offset=".79" stop-color="#fffdf3" stop-opacity=".94"/>
+      <stop offset="1" stop-color="#f6e1c4" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2="0.35" y2="1">
+      <stop stop-color="#d5aa72" stop-opacity=".04"/>
+      <stop offset=".35" stop-color="#f6ddb4" stop-opacity=".50"/>
+      <stop offset=".59" stop-color="#fffaf0" stop-opacity=".89"/>
+      <stop offset=".78" stop-color="#c09354" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#f5d6aa" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="20" y1="0" x2="1900" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#b48b50" stop-opacity="0"/>
+      <stop offset=".12" stop-color="#bd965a" stop-opacity=".68"/>
+      <stop offset=".27" stop-color="#a57433"/>
+      <stop offset=".43" stop-color="#e1b970"/>
+      <stop offset=".51" stop-color="#fff6d5"/>
+      <stop offset=".57" stop-color="#d6a652"/>
+      <stop offset=".69" stop-color="#95602b"/>
+      <stop offset=".82" stop-color="#e2bb77"/>
+      <stop offset=".94" stop-color="#bd8f47" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#b48b50" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glint" x1="20" y1="0" x2="1900" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff7e2" stop-opacity="0"/>
+      <stop offset=".32" stop-color="#fff4cc" stop-opacity=".18"/>
+      <stop offset=".48" stop-color="#fffdf4" stop-opacity=".98"/>
+      <stop offset=".59" stop-color="#fff9dd" stop-opacity=".9"/>
+      <stop offset=".78" stop-color="#fff6db" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#fff7e2" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fade">
+      <stop stop-color="#000"/>
+      <stop offset=".08" stop-color="#fff"/>
+      <stop offset=".91" stop-color="#fff"/>
+      <stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <mask id="ends"><rect width="1920" height="420" fill="url(#fade)"/></mask>
+    <filter id="ambient" x="-15%" y="-70%" width="130%" height="240%"><feGaussianBlur stdDeviation="13"/></filter>
+    <filter id="light" x="-15%" y="-60%" width="130%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <g mask="url(#ends)">
+    <path d="M22 354C333 374 540 293 791 167C1053 36 1238 38 1442 106C1644 174 1753 238 1897 210C1716 265 1594 217 1420 170C1190 108 1041 112 801 235C558 357 317 394 22 354Z" fill="#cfa36b" opacity=".21" filter="url(#ambient)" transform="translate(0 10)"/>
+    <path d="M22 354C333 374 540 293 791 167C1053 36 1238 38 1442 106C1644 174 1753 238 1897 210C1716 265 1594 217 1420 170C1190 108 1041 112 801 235C558 357 317 394 22 354Z" fill="url(#silk)"/>
+    <path d="M135 364C423 371 600 252 804 199C1004 146 1172 176 1354 151C1579 120 1742 259 1897 210C1738 300 1537 157 1360 197C1151 244 1002 191 808 248C555 321 375 403 135 364Z" fill="url(#fold)"/>
+    <path d="M22 354C333 374 540 293 791 167C1053 36 1238 38 1442 106C1644 174 1753 238 1897 210" stroke="url(#gold)" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M22 355C333 375 540 294 791 168C1053 37 1238 39 1442 107C1644 175 1753 239 1897 211" stroke="url(#glint)" stroke-width="1.2"/>
+    <path d="M22 354C317 394 558 357 801 235C1041 112 1190 108 1420 170C1594 217 1716 265 1897 210" stroke="url(#gold)" stroke-width="2.3" stroke-linecap="round"/>
+    <path d="M135 364C375 403 555 321 808 248C1002 191 1151 244 1360 197C1537 157 1738 300 1897 210" stroke="url(#gold)" stroke-width="1.1" opacity=".78"/>
+    <path d="M273 384C480 363 611 264 813 202C1007 142 1175 184 1354 151C1557 115 1740 253 1852 223" stroke="url(#glint)" stroke-width="7" filter="url(#light)"/>
+    <path d="M273 384C480 363 611 264 813 202C1007 142 1175 184 1354 151C1557 115 1740 253 1852 223" stroke="url(#glint)" stroke-width="1.6"/>
+    <path d="M660 233C705 210 748 188 791 167C1053 36 1238 38 1442 106" stroke="url(#glint)" stroke-width="12" filter="url(#light)" opacity=".8"/>
+    <path d="M660 233C705 210 748 188 791 167C1053 36 1238 38 1442 106" stroke="url(#glint)" stroke-width="2.3"/>
+  </g>
+</svg>
