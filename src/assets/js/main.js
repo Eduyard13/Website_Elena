@@ -11,3 +11,6 @@ initGallery();
 initServices();
 
 initReviews();
+
+import { initWorks } from './works.js';
+initWorks();

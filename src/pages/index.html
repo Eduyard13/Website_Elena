@@ -73,17 +73,29 @@
     <div class="directions">{{directions}}</div>
   </div>
 </section>
-<section class="section white" id="works">
-  <div class="frame">
-    <div class="section-heading"><h2>Наши работы</h2></div>
-    {{portfolioFirst}}
-    <details class="more"><summary class="button button-outline">Показать все работы</summary>{{portfolioMore}}</details>
-    <div class="stories-block" id="stories">
-      <div class="section-heading"><h3>Истории преображений</h3><div class="rail-controls" data-rail-controls hidden><button type="button" class="icon-button" data-rail-step="-1" aria-label="Предыдущие истории">←</button><button type="button" class="icon-button" data-rail-step="1" aria-label="Следующие истории">→</button></div></div>
-      {{stories}}
+<section class="works-premium" id="works" aria-labelledby="works-title" data-works>
+  <div class="frame works-frame">
+    <div class="works-heading">
+      <div class="works-heading-copy"><p class="works-kicker">Мои работы</p><h2 id="works-title">Мои работы</h2><p class="works-subtitle">Реальные преображения моих клиентов</p></div>
+      <div class="works-specialties" aria-label="Направления работы">
+        <div><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M24 33C13 23 14 12 24 3c10 9 11 20 0 30ZM24 33C10 33 3 24 3 12c12 2 19 9 21 21ZM24 33c14 0 21-9 21-21-12 2-19 9-21 21Z"/></svg><span>Окрашивание<br>премиум-класса</span></div>
+        <div><svg viewBox="0 0 48 40" aria-hidden="true"><circle cx="12" cy="31" r="6"/><circle cx="36" cy="31" r="6"/><path d="m16 27 24-23M32 27 8 4m16 15 3-3"/></svg><span>Стрижки<br>и формы</span></div>
+        <div><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M7 32C9 19 31 24 40 7 28-2 12 6 10 16c10-9 21-9 27-9M5 38c10-14 29-8 36-22M14 38c10-8 18-3 27-14m-1 5 3 7-6-2"/></svg><span>Уход<br>и восстановление</span></div>
+      </div>
     </div>
-    {{archive}}
-    <div class="social-row">{{socials}}</div>
+    <div class="works-stage" id="stories">{{worksCollages}}</div>
+    <div class="works-bottom">
+      <div class="works-actions" data-works-controls hidden>
+        <button type="button" class="button works-all" data-works-all aria-expanded="false" aria-controls="stories">Посмотреть все работы <span aria-hidden="true">→</span></button>
+        <button type="button" class="button button-outline works-next" data-works-step="1">Следующий коллаж <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="works-pagination" data-works-pagination hidden>
+        <button type="button" class="icon-button" data-works-step="-1" aria-label="Предыдущий коллаж">‹</button>
+        <p class="works-counter" aria-live="polite"><b data-works-current>01</b> / {{worksTotal}}</p>
+        <button type="button" class="icon-button" data-works-step="1" aria-label="Следующий коллаж">›</button>
+      </div>
+      <div class="works-social">{{socials}}</div>
+    </div>
   </div>
 </section>
 <section class="section reviews-premium" id="otzyvy" aria-labelledby="reviews-title" data-reviews>

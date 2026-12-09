@@ -96,6 +96,20 @@ function gallery(ids, group, css = '', imageOptions = () => ({})) {
   }).join('')}</ul>`;
 }
 const ids = category => media.filter(image => image.category === category).map(image => image.id);
+
+// One portfolio, no duplicated lightbox entries: original works, stories, service examples and archive.
+const workIds = ['portfolio','stories','services','archive'].flatMap(ids);
+const coverWorks = ['stories-01','portfolio-01','stories-03','stories-02','portfolio-06','portfolio-04','portfolio-05','stories-04','stories-05'];
+const orderedWorks = [...new Set([...coverWorks.filter(id => workIds.includes(id)), ...workIds])];
+const workGroups = Array.from({length:Math.ceil(orderedWorks.length/9)}, (_,i) => orderedWorks.slice(i*9,i*9+9));
+const workLabels = {'stories-01':'Окрашивание','portfolio-04':'Укладка','stories-04':'Сложное окрашивание'};
+const worksCollages = workGroups.map((group,index) => `<ul class="works-collage${group.length < 9 ? ' works-collage-short' : ''}" data-works-page="${index}" aria-label="Коллаж ${index+1}">${group.map((id,i) => {
+  const img = images.get(id);
+  const label = index === 0 ? workLabels[id] : '';
+  return `<li class="works-polaroid works-slot-${i+1}${label ? ' works-captioned' : ''}"><a href="${local(img.src)}" data-gallery="works" data-media-id="${id}" aria-label="Увеличить: ${escape(img.alt)}"><span class="works-print">${imageTag(id,{sizes:'(max-width: 700px) 48vw, 25vw'})}</span>${label ? `<span class="works-caption">${escape(label)}</span>` : ''}</a></li>`;
+}).join('')}</ul>`).join('');
+const worksTotal = String(workGroups.length).padStart(2,'0');
+
 // Keep original before/after photographs in the catalog; show clean crops only on the home cards.
 function directionPhoto(slug, id) {
   const options = { sizes: '(max-width: 540px) 92vw, (max-width: 1000px) 46vw, 31vw' };
@@ -166,6 +180,7 @@ const common = {
   interior: gallery(['salon-04', 'salon-01', 'salon-02', 'salon-03'], 'interior', 'interior-gallery', id => ({
     sizes: id === 'salon-04' ? '(max-width: 720px) 92vw, (max-width: 1250px) 58vw, 710px' : '(max-width: 720px) 92vw, (max-width: 1250px) 32vw, 400px',
   })),
+  worksCollages, worksTotal,
   portfolioFirst: gallery(ids('portfolio').slice(0, 6), 'portfolio'),
   portfolioMore: gallery(ids('portfolio').slice(6), 'portfolio'),
   stories: gallery(ids('stories'), 'stories', 'stories-rail'),
