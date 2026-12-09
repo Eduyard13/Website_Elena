@@ -385,3 +385,11 @@ test('portfolio and testimonials share a seamless canvas and one crossing ribbon
   assert.match(css,/\.works-reviews-unified > \.works-premium::after \{ content:none;/);
   assert.match(css,/\.works-reviews-unified > \.reviews-premium::before \{[^}]*transform:translateY\(-50%\)/);
 });
+
+test('works-to-reviews ribbon uses the exact approved high-resolution WebP without stretching', async () => {
+  const css = await read('dist/assets/css/pages/home.css');
+  assert.match(css,/\.works-reviews-unified > \.reviews-premium::before \{[^}]*aspect-ratio:1448\/1086[^}]*works-reviews-ribbon-hd\.webp[^}]*background-size:contain/);
+  const bytes = await readFile(file('dist/assets/images/brand/works-reviews-ribbon-hd.webp'));
+  assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
+  assert.equal(bytes.length,24544);
+});

@@ -395,7 +395,7 @@
 .works-reviews-unified > .works-premium,
 .works-reviews-unified > .reviews-premium { background:transparent; isolation:auto; overflow:visible; }
 .works-reviews-unified > .works-premium::after { content:none; }
-.works-reviews-unified > .reviews-premium::before { top:0; right:0; left:auto; width:min(48%,820px); aspect-ratio:685/210; transform:translateY(-50%); background-image:url('../../images/brand/reviews-ribbon-top.webp'); background-size:100% 100%; mask:radial-gradient(ellipse at 50% 50%,#000 38%,#000e 55%,transparent 77%); }
+.works-reviews-unified > .reviews-premium::before { top:0; right:0; left:auto; width:min(51%,900px); aspect-ratio:1448/1086; transform:translateY(-50%); background-image:url('../../images/brand/works-reviews-ribbon-hd.webp'); background-size:contain; background-position:center; mask:linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 9%,#000 80%,transparent 100%); mask-composite:intersect; }
 .works-reviews-unified > .works-premium::before,
 .works-reviews-unified > .reviews-premium::after { mask:radial-gradient(ellipse at 50% 50%,#000 40%,#000e 59%,transparent 79%); }
 @media (max-width:800px) {
