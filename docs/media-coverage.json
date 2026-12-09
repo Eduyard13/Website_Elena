@@ -236,7 +236,7 @@
       "bytes": 2466111,
       "sha256": "256b91608c79a4a4b39c8bb536047c12e85d890cbe67a18c7b6c31bcf7fed765",
       "caption": "Балаяж",
-      "section": "/uslugi/#slozhnoe-okrashivanie",
+      "section": "/#works",
       "alt": "Пример техники: Балаяж",
       "verification": "PASS: SHA-256 и размер исходника"
     },
@@ -251,7 +251,7 @@
       "bytes": 2066858,
       "sha256": "8de2e96d0f2f1b0399972d4b3c7b0a116b7fbf519e5db141579da27b975d0bb2",
       "caption": "Выход из черного",
-      "section": "/uslugi/#slozhnoe-okrashivanie",
+      "section": "/#works",
       "alt": "Пример техники: Выход из чёрного",
       "verification": "PASS: SHA-256 и размер исходника"
     },
@@ -266,7 +266,7 @@
       "bytes": 2055465,
       "sha256": "e5f60e677054a3ed43ed7f2d4161f78ae6a6fc01794f5b3657c466c51b0c1d6f",
       "caption": "Обесцвеч челки",
-      "section": "/uslugi/#slozhnoe-okrashivanie",
+      "section": "/#works",
       "alt": "Пример техники: Обесцвечивание чёлки",
       "verification": "PASS: SHA-256 и размер исходника"
     },
@@ -281,7 +281,7 @@
       "bytes": 2488597,
       "sha256": "5dc567742b4de03559531d39a62cc3e378747a39bb1ee7216d5da502be7ace37",
       "caption": "Слож окраш сред",
-      "section": "/uslugi/#slozhnoe-okrashivanie",
+      "section": "/#works",
       "alt": "Пример техники: Сложное окрашивание средних волос",
       "verification": "PASS: SHA-256 и размер исходника"
     },
@@ -296,7 +296,7 @@
       "bytes": 2628887,
       "sha256": "a116178d01ea1dc24e8c38c195bce5724e61da92d1bde41bf325d994defb4481",
       "caption": "Сложное окрашивание длинных",
-      "section": "/uslugi/#slozhnoe-okrashivanie",
+      "section": "/#works",
       "alt": "Пример техники: Сложное окрашивание длинных волос",
       "verification": "PASS: SHA-256 и размер исходника"
     },
@@ -311,7 +311,7 @@
       "bytes": 2325135,
       "sha256": "94620280992d9231449e2be8a8d7093ee04d327858753cb5aad30c10d0a090c6",
       "caption": "Тон корот",
-      "section": "/uslugi/#tonirovanie",
+      "section": "/#works",
       "alt": "Пример техники: Тонирование коротких волос",
       "verification": "PASS: SHA-256 и размер исходника"
     },
@@ -326,7 +326,7 @@
       "bytes": 2148364,
       "sha256": "f8e3f4b6c5d2a59bae882a00e243fe9f6f5891de882687fa3eac4f1673e3e340",
       "caption": "Шатуш",
-      "section": "/uslugi/#slozhnoe-okrashivanie",
+      "section": "/#works",
       "alt": "Пример техники: Шатуш",
       "verification": "PASS: SHA-256 и размер исходника"
     },
@@ -341,7 +341,7 @@
       "bytes": 2528404,
       "sha256": "e7ea1871bcd64e543d49392cc63837aa8281292d88f0e5d76ac603fe55f70ce4",
       "caption": "аиртач",
-      "section": "/uslugi/#slozhnoe-okrashivanie",
+      "section": "/#works",
       "alt": "Пример техники: Air Touch",
       "verification": "PASS: SHA-256 и размер исходника"
     },
@@ -356,7 +356,7 @@
       "bytes": 1908855,
       "sha256": "2b32cb7a644a0d869b8b80d45d2c551c38bdb030e70936aaa3d81f1ef9b6a572",
       "caption": "блондирование",
-      "section": "/uslugi/#slozhnoe-okrashivanie",
+      "section": "/#works",
       "alt": "Пример техники: Блондирование",
       "verification": "PASS: SHA-256 и размер исходника"
     },
@@ -371,7 +371,7 @@
       "bytes": 1948259,
       "sha256": "671a9aecfcf3f62d4cc9f80c9d6964e660a7eb9dfcc67887b44d7bff88265e7f",
       "caption": "коррекция наращивания",
-      "section": "/uslugi/#narashchivanie",
+      "section": "/#works",
       "alt": "Пример техники: Коррекция наращивания",
       "verification": "PASS: SHA-256 и размер исходника"
     },
@@ -386,7 +386,7 @@
       "bytes": 2256327,
       "sha256": "293e4836866d43915eabac235368fb3dfead61f6f65de9bd33337f5d1828ecb6",
       "caption": "наращивание",
-      "section": "/uslugi/#narashchivanie",
+      "section": "/#works",
       "alt": "Пример техники: Наращивание волос",
       "verification": "PASS: SHA-256 и размер исходника"
     },
@@ -401,7 +401,7 @@
       "bytes": 2176816,
       "sha256": "c7a3771f7ce6840e2abeb1c8ce10b510da99173aafadb8beccd633c0b70d5533",
       "caption": "окраш длин",
-      "section": "/uslugi/#okrashivanie",
+      "section": "/#works",
       "alt": "Пример техники: Окрашивание длинных волос",
       "verification": "PASS: SHA-256 и размер исходника"
     },
@@ -416,7 +416,7 @@
       "bytes": 2299385,
       "sha256": "85250d3ccb07db6c5506137c6755de5e99c83f9a4507056a11125c26430b256c",
       "caption": "окраш корней",
-      "section": "/uslugi/#okrashivanie",
+      "section": "/#works",
       "alt": "Пример техники: Окрашивание корней",
       "verification": "PASS: SHA-256 и размер исходника"
     },
@@ -431,7 +431,7 @@
       "bytes": 2231546,
       "sha256": "4903d6c44a0d115c95aa07e9362e7ec25f445390d9d486fda41f18862861201d",
       "caption": "окраш корот",
-      "section": "/uslugi/#okrashivanie",
+      "section": "/#works",
       "alt": "Пример техники: Окрашивание коротких волос",
       "verification": "PASS: SHA-256 и размер исходника"
     },
@@ -446,7 +446,7 @@
       "bytes": 2198404,
       "sha256": "60111ce0d86c9ab20e99a01a930239f72f992c4b0412fe3c377d1efa954e38a7",
       "caption": "окраш сред",
-      "section": "/uslugi/#okrashivanie",
+      "section": "/#works",
       "alt": "Пример техники: Окрашивание средних волос",
       "verification": "PASS: SHA-256 и размер исходника"
     },
@@ -461,7 +461,7 @@
       "bytes": 2367914,
       "sha256": "616a9fbdc274c8586bc0a1c5a5c0dd1f011a2ee7fe8b1a2922aa4f089df3f82d",
       "caption": "окраш тон длин",
-      "section": "/uslugi/#tonirovanie",
+      "section": "/#works",
       "alt": "Пример техники: Окрашивание и тонирование длинных волос",
       "verification": "PASS: SHA-256 и размер исходника"
     },
@@ -476,7 +476,7 @@
       "bytes": 2289933,
       "sha256": "10448607facf01386243176c57b5154f0670e0303c366720aaa188dd54290193",
       "caption": "окраш тон короткий",
-      "section": "/uslugi/#tonirovanie",
+      "section": "/#works",
       "alt": "Пример техники: Окрашивание и тонирование коротких волос",
       "verification": "PASS: SHA-256 и размер исходника"
     },
@@ -491,7 +491,7 @@
       "bytes": 2476395,
       "sha256": "5b6ab287d61f6292aadffa2507c2bc9d7d0f05218eb325ff6f64a7444902a880",
       "caption": "окраш тон сред",
-      "section": "/uslugi/#tonirovanie",
+      "section": "/#works",
       "alt": "Пример техники: Окрашивание и тонирование средних волос",
       "verification": "PASS: SHA-256 и размер исходника"
     },
@@ -506,7 +506,7 @@
       "bytes": 2155665,
       "sha256": "c5a801dd9484d56b706c372891e1126f98e54375e07fefc45daf2eb652012354",
       "caption": "перекапсул",
-      "section": "/uslugi/#narashchivanie",
+      "section": "/#works",
       "alt": "Пример техники: Перекапсуляция",
       "verification": "PASS: SHA-256 и размер исходника"
     },
@@ -521,7 +521,7 @@
       "bytes": 2410672,
       "sha256": "d3766e2685fc80aff7ecfcc43021b2e0a8c65966ecf43dec397af2077a6f601f",
       "caption": "слож окраш корот",
-      "section": "/uslugi/#slozhnoe-okrashivanie",
+      "section": "/#works",
       "alt": "Пример техники: Сложное окрашивание коротких волос",
       "verification": "PASS: SHA-256 и размер исходника"
     },
@@ -536,7 +536,7 @@
       "bytes": 1952931,
       "sha256": "20ce6d3e714b2eab1da43c00965f0d74694f52d07f7b3873c5d8aacce19a26c9",
       "caption": "снятие наростков",
-      "section": "/uslugi/#narashchivanie",
+      "section": "/#works",
       "alt": "Пример техники: Снятие наращивания",
       "verification": "PASS: SHA-256 и размер исходника"
     },
@@ -551,7 +551,7 @@
       "bytes": 2145958,
       "sha256": "384e1e1d6ed197e9fa6c32db1aff2ef2d3456a6dbff9c2e013ed02afe842f653",
       "caption": "стрижка детская",
-      "section": "/uslugi/#strizhki",
+      "section": "/#works",
       "alt": "Пример техники: Детская стрижка",
       "verification": "PASS: SHA-256 и размер исходника"
     },
@@ -566,7 +566,7 @@
       "bytes": 2112905,
       "sha256": "af75bad319f12fb80e83b421ea87d8d619d5793c37d1b5d63423eddfa5fc0440",
       "caption": "стрижка женская",
-      "section": "/uslugi/#strizhki",
+      "section": "/#works",
       "alt": "Пример техники: Женская стрижка",
       "verification": "PASS: SHA-256 и размер исходника"
     },
@@ -581,7 +581,7 @@
       "bytes": 1966360,
       "sha256": "bf1c5fa2c65879c751946d7c26ed16dbbd6aae2cb487dc650ba972ae460f52c3",
       "caption": "стрижка кончиков",
-      "section": "/uslugi/#strizhki",
+      "section": "/#works",
       "alt": "Пример техники: Стрижка кончиков",
       "verification": "PASS: SHA-256 и размер исходника"
     },
@@ -596,7 +596,7 @@
       "bytes": 2134693,
       "sha256": "3f8cf0f4a646c8b8e35310fab00c53252e80fed1bd25eb8f167a1d54c3b08082",
       "caption": "стрижка мужская",
-      "section": "/uslugi/#strizhki",
+      "section": "/#works",
       "alt": "Пример техники: Мужская стрижка",
       "verification": "PASS: SHA-256 и размер исходника"
     },
@@ -611,7 +611,7 @@
       "bytes": 2351214,
       "sha256": "29b77a94cf2e05de2029fb9378d2453bbba9707216141d4c58be3bdc185dc830",
       "caption": "стрижка челки",
-      "section": "/uslugi/#strizhki",
+      "section": "/#works",
       "alt": "Пример техники: Стрижка чёлки",
       "verification": "PASS: SHA-256 и размер исходника"
     },
@@ -626,7 +626,7 @@
       "bytes": 2251347,
       "sha256": "d32874c5edd45f17b84e57c676ae4e327054acdcbe8dc495a40d518dc3b94637",
       "caption": "тон длин",
-      "section": "/uslugi/#tonirovanie",
+      "section": "/#works",
       "alt": "Пример техники: Тонирование длинных волос",
       "verification": "PASS: SHA-256 и размер исходника"
     },
@@ -641,7 +641,7 @@
       "bytes": 2329521,
       "sha256": "b281f7ab3e790686a47e59ba7318fd34aa9d206836d2a370323f51464d81adc9",
       "caption": "тон сред",
-      "section": "/uslugi/#tonirovanie",
+      "section": "/#works",
       "alt": "Пример техники: Тонирование средних волос",
       "verification": "PASS: SHA-256 и размер исходника"
     },
@@ -656,7 +656,7 @@
       "bytes": 2067789,
       "sha256": "857c4e8104ab4b0a3fcd890276d08c108683de4d8f6c57ae2af9b02918d67d2a",
       "caption": "челка обесцвечч",
-      "section": "/uslugi/#slozhnoe-okrashivanie",
+      "section": "/#works",
       "alt": "Пример техники: Обесцвечивание чёлки",
       "verification": "PASS: SHA-256 и размер исходника"
     },

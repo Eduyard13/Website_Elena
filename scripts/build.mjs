@@ -144,7 +144,7 @@ const catalog = services.groups.map(group => {
     <div><h2>${escape(group.title)}</h2><p>${escape(group.intro)}</p>${booking('Записаться', 'button-outline')}</div>
     <div><table aria-label="${escape(group.title)}"><tbody>${rows}</tbody></table>
     ${group.id === 'okrashivanie' ? `<p class="fineprint">${escape(services.surcharge)}</p>` : ''}
-    <details class="service-examples"><summary>Примеры работ <span aria-hidden="true">+</span></summary>${gallery(group.examples, group.id, 'service-gallery')}</details></div>
+    </div>
   </section>`;
 }).join('');
 

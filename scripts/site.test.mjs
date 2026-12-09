@@ -70,7 +70,7 @@ test('all local links, anchors, assets and responsive image candidates resolve',
   }
 });
 
-test('all 54 verified images are reachable through their assigned galleries', async () => {
+test('all 54 verified images are reachable from the main page', async () => {
   const { required } = await readJson('docs/media-coverage.json');
   assert.equal(required.length, 54);
   assert.equal(new Set(required.map(image => image.id)).size, 54);
@@ -79,7 +79,7 @@ test('all 54 verified images are reachable through their assigned galleries', as
     assert.equal(required.filter(image => image.category === category).length, count);
   }
   for (const image of required) {
-    const page = docs[image.section.startsWith('/uslugi/') ? 1 : 0];
+    const page = docs[0];
     assert.match(image.sha256, /^[a-f0-9]{64}$/);
     assert.ok((await stat(file(image.target))).isFile(), image.id);
     assert.ok(page.includes('data-media-id="' + image.id + '"'), image.id);
@@ -450,4 +450,22 @@ test('approved contacts page displays three shared phone numbers, original photo
   const css = await read('dist/assets/css/pages/contacts.css');
   assert.match(css,/works-reviews-ribbon-hd\.webp/);
   assert.match(css,/reviews-ribbon-silk\.svg/);
+});
+
+test('approved services hero has the original decorative art, six working anchors and no portfolio examples', async () => {
+  const section = docs[1].match(/<section class="services-premium-hero"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  assert.match(section,/id="services-title">Услуги и цены<\/h1>/);
+  assert.match(section,/Актуальные услуги и стоимость\./);
+  assert.doesNotMatch(docs[1],/Примеры работ|service-examples|service-gallery|data-media-id=/);
+  const data = await readJson('src/data/services.json');
+  assert.deepEqual(records(section,'href'),data.groups.map(group=>'#'+group.id));
+  assert.equal(records(docs[1],'data-price-id').length,25);
+  for(const group of data.groups) assert.ok(docs[1].includes('id="'+group.id+'"'));
+  const css = await read('dist/assets/css/pages/services.css');
+  assert.match(css,/services-hero-gold-hair\.webp/);
+  const art = await readFile(file('dist/assets/images/brand/services-hero-gold-hair.webp'));
+  assert.equal(art.toString('ascii',8,12),'WEBP');
+  assert.equal(art.length,89206);
+  assert.ok(!docs[0].includes('class="services-premium-hero"') && !docs[2].includes('class="services-premium-hero"'));
 });
