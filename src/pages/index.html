@@ -1,12 +1,34 @@
-<section class="hero frame">
-  <div class="hero-copy">
-    <p class="eyebrow">{{salonName}}</p>
-    <h1>Индивидуальный стиль, цвет и форма с вниманием к каждой детали</h1>
-    <p class="lead">Премиальный уход за волосами, современные техники окрашивания и персональный подход в уютном пространстве студии.</p>
-    <div class="actions">{{book}}<a class="button button-outline" href="{{base}}uslugi/">Посмотреть услуги</a></div>
-    <p class="hero-facts">10+ лет опыта <span>·</span> Онлайн-запись</p>
+<section class="hero-luxury" id="hero" aria-labelledby="hero-title">
+  <div class="hero-luxury-photo">{{heroPhoto}}</div>
+  <div class="hero-luxury-shade" aria-hidden="true"></div>
+  <svg class="hero-luxury-ribbons" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="hero-gold-top" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0" stop-color="#b58a4d" stop-opacity="0"/><stop offset=".36" stop-color="#cf9d57"/><stop offset=".65" stop-color="#fff5ce"/><stop offset=".8" stop-color="#d8a34c"/><stop offset="1" stop-color="#bc8b43" stop-opacity="0"/></linearGradient>
+      <linearGradient id="hero-gold-bottom"><stop offset="0" stop-color="#d3a454" stop-opacity=".5"/><stop offset=".45" stop-color="#f8d995"/><stop offset=".66" stop-color="#fffbe7"/><stop offset=".82" stop-color="#c89145"/><stop offset="1" stop-color="#c89145" stop-opacity="0"/></linearGradient>
+      <filter id="hero-ribbon-glow" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="7"/></filter>
+    </defs>
+    <g fill="none" stroke-linecap="round">
+      <path d="M920 230C1105 55 1320 77 1568 -24" stroke="url(#hero-gold-top)" stroke-width="12" filter="url(#hero-ribbon-glow)" opacity=".8"/>
+      <path d="M920 230C1105 55 1320 77 1568 -24" stroke="url(#hero-gold-top)" stroke-width="2.6"/>
+      <path d="M1000 184C1160 10 1424 104 1535 -15" stroke="url(#hero-gold-top)" stroke-width="1.2"/>
+      <path d="M-25 780C210 902 354 704 730 816" stroke="url(#hero-gold-bottom)" stroke-width="11" filter="url(#hero-ribbon-glow)" opacity=".8"/>
+      <path d="M-25 780C210 902 354 704 730 816" stroke="url(#hero-gold-bottom)" stroke-width="2.5"/>
+      <path d="M-35 937C225 904 354 687 710 796" stroke="url(#hero-gold-bottom)" stroke-width="1.2"/>
+    </g>
+  </svg>
+  <div class="hero-luxury-inner">
+    <div class="hero-luxury-brand">
+      <div class="hero-luxury-ornament" aria-hidden="true"><span></span><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M24 33C13 23 14 12 24 3c10 9 11 20 0 30ZM24 33C10 33 3 24 3 12c12 2 19 9 21 21ZM24 33c14 0 21-9 21-21-12 2-19 9-21 21Z"/></svg><span></span></div>
+      <p class="hero-luxury-wordmark">ELENIUM</p>
+      <p class="hero-luxury-studio">{{salonName}}</p>
+    </div>
+    <div class="hero-luxury-copy">
+      <h1 id="hero-title">Индивидуальный <span>стиль, цвет и форма</span></h1>
+      <div class="hero-luxury-divider" aria-hidden="true"><span></span><svg viewBox="0 0 48 36" aria-hidden="true"><path d="M24 33C13 23 14 12 24 3c10 9 11 20 0 30ZM24 33C10 33 3 24 3 12c12 2 19 9 21 21ZM24 33c14 0 21-9 21-21-12 2-19 9-21 21Z"/></svg><span></span></div>
+      <p class="hero-luxury-lead">Персональный подход и современные техники <span>окрашивания — с вниманием к каждой детали</span></p>
+      <div class="actions hero-luxury-actions">{{heroBook}}<a class="button button-outline" href="{{base}}uslugi/">Посмотреть услуги</a></div>
+    </div>
   </div>
-  <figure class="hero-photo">{{heroPhoto}}<figcaption>Пространство студии · Химки</figcaption></figure>
 </section>
 <section class="section about-premium" id="about" aria-labelledby="about-title">
   <div class="frame about-premium-grid">

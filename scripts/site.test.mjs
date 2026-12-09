@@ -326,3 +326,20 @@ test('farewell doubles its intrinsic height while keeping content centered', asy
   assert.match(css,/\.studio-farewell \.studio-farewell-inner \{ grid-row:2;/);
   assert.match(css,/#ad9883 75%,#514236 100%\); padding-block:48px/);
 });
+
+test('approved full-width hero uses original salon photograph and functioning live content', async () => {
+  const section = docs[0].match(/<section class="hero-luxury"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  assert.match(section,/Индивидуальный <span>стиль, цвет и форма<\/span>/);
+  assert.match(section,/Персональный подход и современные техники/);
+  assert.match(section,/окрашивания — с вниманием к каждой детали/);
+  assert.match(section,/salon-03\.webp/);
+  assert.match(section,/sizes="100vw"/);
+  assert.match(section,/fetchpriority="high"/);
+  assert.match(section,/class="button hero-book"/);
+  assert.ok(section.includes('href="' + prefix + 'uslugi/"'));
+  assert.ok(docs.slice(1).every(html => !html.includes('class="hero-luxury"')));
+  const css = await read('dist/assets/css/pages/home.css');
+  assert.match(css,/\.hero-luxury \{[^}]*width:100%; aspect-ratio:16\/9/);
+  assert.match(css,/\.hero-luxury-photo img \{[^}]*object-fit:cover/);
+});
