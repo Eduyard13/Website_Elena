@@ -469,3 +469,23 @@ test('approved services hero has the original decorative art, six working anchor
   assert.equal(art.length,89206);
   assert.ok(!docs[0].includes('class="services-premium-hero"') && !docs[2].includes('class="services-premium-hero"'));
 });
+
+test('approved champagne service cards keep all current rows, descriptions, anchors and booking links', async () => {
+  const data = await readJson('src/data/services.json');
+  const sections = [...docs[1].matchAll(/<section class="service-section" id="([^"]+)"[^>]*>[\s\S]*?<\/section>/g)];
+  assert.deepEqual(sections.map(m=>m[1]),data.groups.map(g=>g.id));
+  for (const [section,id] of sections) {
+    const group = data.groups.find(g=>g.id===id);
+    assert.match(section,/class="service-visual" aria-hidden="true"><\/div>/);
+    assert.match(section,/class="service-intro"/);
+    assert.match(section,/class="service-price-panel"/);
+    assert.match(section,/class="button service-book" href="[^"]+"[^>]*>Записаться<\/a>/);
+    assert.ok(section.includes(escape(group.intro)));
+    assert.deepEqual(records(section,'data-price-id'),data.prices.filter(p=>p.category===id).map(p=>p.id));
+    assert.doesNotMatch(section,/<img\b/);
+  }
+  const css = await read('dist/assets/css/pages/services.css');
+  assert.match(css,/grid-template-columns:minmax\(0,26fr\) minmax\(0,32fr\) minmax\(0,42fr\)/);
+  assert.match(css,/service-card-silk\.svg/);
+  assert.match(css,/service-card-flourish\.svg/);
+});

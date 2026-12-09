@@ -140,9 +140,10 @@ const catalog = services.groups.map(group => {
       : escape(price.displayPrice);
     return `<tr data-price-id="${price.id}"><th scope="row">${escape(price.name)}</th><td>${cost}</td></tr>`;
   }).join('');
-  return `<section class="service-section" id="${group.id}">
-    <div><h2>${escape(group.title)}</h2><p>${escape(group.intro)}</p>${booking('Записаться', 'button-outline')}</div>
-    <div><table aria-label="${escape(group.title)}"><tbody>${rows}</tbody></table>
+  return `<section class="service-section" id="${group.id}" aria-labelledby="${group.id}-title">
+    <div class="service-visual" aria-hidden="true"></div>
+    <div class="service-intro"><h2 id="${group.id}-title">${escape(group.title)}</h2><p>${escape(group.intro)}</p>${booking('Записаться', 'service-book')}</div>
+    <div class="service-price-panel"><table aria-label="${escape(group.title)}"><tbody>${rows}</tbody></table>
     ${group.id === 'okrashivanie' ? `<p class="fineprint">${escape(services.surcharge)}</p>` : ''}
     </div>
   </section>`;
