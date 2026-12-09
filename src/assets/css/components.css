@@ -49,7 +49,6 @@ dialog::backdrop { background: rgb(48 37 29 / 65%); }
 .site-footer { position: relative; isolation: isolate; background: radial-gradient(ellipse at 75% 22%, #352720 0%, transparent 58%), linear-gradient(120deg, #30231e, #261b17); color: var(--ivory); }
 .site-footer .frame { width: min(calc(100% - 2 * var(--edge)), 1800px); }
 .site-footer :focus-visible { outline-color: #f7dfb0; }
-.footer-logo-filter { position: absolute; width: 0; height: 0; overflow: hidden; }
 .footer-grid { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, .66fr) minmax(0, 1.18fr) minmax(0, 1fr); align-items: center; gap: clamp(18px, 3vw, 56px); padding-block: clamp(54px, 8.5vw, 165px) clamp(38px, 5.6vw, 108px); }
 .footer-grid > * { min-width: 0; }
 .footer-brand { display: block; width: 100%; max-width: 480px; text-decoration: none; }

@@ -141,7 +141,7 @@ const lightbox = `<dialog id="lightbox" class="lightbox" aria-label="Просм�
 const ogPath = local(images.get('salon-03').src);
 const common = {
   base: prefix, logo, salonName: escape(salon.name), headerBooking: booking('Записаться', 'button-header'),
-  footerLogo: logo.replace('<img ', '<img style="filter: url(#footer-logo-white)" '), footerPhones, footerMessengers,
+  footerLogo: logo.replace('logo-horizontal.webp', 'logo-horizontal-white.webp'), footerPhones, footerMessengers,
   footerBooking: booking('Записаться', 'button-footer').replace('</a>', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>'), phone: phoneWidget('contact-phone-panel'), email, contactDetails,
   book: booking(), socials, mapUrl, address: escape(salon.address), hours: escape(salon.hours),
   heroPhoto: imageTag('salon-03', { priority: true, sizes: '(max-width: 767px) 92vw, 48vw' }),

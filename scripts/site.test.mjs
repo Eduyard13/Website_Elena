@@ -246,8 +246,9 @@ test('approved shared footer preserves the header logo and three phone widgets o
   for (const [index, html] of docs.entries()) {
     const footer = html.match(/<footer[^>]*>[\s\S]*?<\/footer>/)?.[0];
     assert.ok(footer);
-    assert.ok(footer.includes('src="' + prefix + 'assets/images/brand/logo-horizontal.webp"'));
-    assert.match(footer, /filter: url\(#footer-logo-white\)/);
+    assert.ok(footer.includes('src="' + prefix + 'assets/images/brand/logo-horizontal-white.webp"'));
+    assert.ok(html.match(/<header[\s\S]*?<\/header>/)?.[0].includes('src="' + prefix + 'assets/images/brand/logo-horizontal.webp"'));
+    assert.doesNotMatch(footer, /footer-logo-white|footer-logo-filter|filter:/);
     assert.deepEqual(records(footer, 'data-phone-unused'), []);
     const phoneLinks = [...footer.matchAll(/<a class="phone-link" href="tel:([^"]+)"/g)].map(m => m[1]);
     assert.deepEqual(phoneLinks, ['+79772592295', '+79773242272', '+79855591980']);
