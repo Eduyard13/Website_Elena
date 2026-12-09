@@ -190,7 +190,7 @@ test('service cards are 28 percent taller with individual photo framing', async 
   const css = await read('dist/assets/css/pages/home.css');
   assert.match(css, /\.directions-premium \.direction \{ aspect-ratio: 1\.1328125; \}/);
   assert.match(css, /aspect-ratio: 1\.15625/);
-  assert.match(css, /transparent 76%/);
+  assert.match(css, /transparent 63%/);
   for (const slug of ['strizhki','okrashivanie','tonirovanie','slozhnoe-okrashivanie','ukladki','narashchivanie']) {
     assert.ok(css.includes('[href$="#' + slug + '"]'));
   }
@@ -221,8 +221,23 @@ test('color and toning cards use two flush crops without baked-in labels or a wh
   }
   const css = await read('dist/assets/css/pages/home.css');
   assert.match(css, /\.direction-comparison\s*\{[^}]*gap: 0/);
-  assert.match(css, /\.direction-comparison-pane img\s*\{[^}]*clip-path: inset/);
+  assert.match(css, /\.direction-comparison-pane img\s*\{[^}]*aspect-ratio: 1/);
+  assert.doesNotMatch(css, /--comparison-bottom-cut|clip-path: inset\(0 0 var\(--comparison-bottom-cut\)/);
   assert.doesNotMatch(css, /--card-photo|mask-image|object-fit: contain/);
   assert.ok(css.includes('--comparison-width: 202%'));
   assert.ok(css.includes('--comparison-width: 204%'));
+});
+
+test('comparison photos cover the complete card height without exposing a lower strip or the embedded labels', async () => {
+  const css = await read('dist/assets/css/pages/home.css');
+  for (const [slug, labelStart] of [['okrashivanie', .90], ['tonirovanie', .90]]) {
+    const rule = css.split('.directions-premium .direction[href$="#' + slug + '"] {')[1].split('}')[0];
+    const scale = Number(rule.match(/--comparison-width: ([\d.]+)%/)[1]) / 200;
+    const lift = Number(rule.match(/--comparison-lift: ([\d.]+)%/)[1]) / 100;
+    for (const ratio of [1.1328125, 1.15625]) {
+      assert.ok(scale * (1 - lift) >= 1 / ratio, slug + ': photo covers card bottom');
+      assert.ok(lift + 1 / (ratio * scale) < labelStart, slug + ': labels outside visible crop');
+    }
+  }
+  assert.match(css, /rgba\(246,241,233,\.64\) 81%/);
 });

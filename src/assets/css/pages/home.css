@@ -166,7 +166,7 @@
 
 /* Taller service cards: +28% height at the same width, with photo-specific framing. */
 .directions-premium .direction { aspect-ratio: 1.1328125; }
-.directions-premium .direction::after { background: linear-gradient(180deg, transparent 76%, rgba(246,241,233,.08) 82%, rgba(246,241,233,.78) 92%, #f6f1e9 100%); }
+.directions-premium .direction::after { background: linear-gradient(180deg, transparent 63%, rgba(246,241,233,.12) 70%, rgba(246,241,233,.64) 81%, rgba(246,241,233,.94) 91%, #f6f1e9 100%); }
 .directions-premium .direction[href$="#strizhki"] img { object-position: center 23%; }
 
 /* Keep the three selected cards full-bleed, with no blurred side panels. */
@@ -177,9 +177,9 @@
 
 /* Full-bleed comparison cards: crop the baked-in central stripe and bottom labels,
    without retouching or distorting the original hair photographs. */
-.directions-premium .direction[href$="#okrashivanie"] { --comparison-width: 202%; --comparison-lift: 5.5%; --comparison-bottom-cut: 10.5%; }
-.directions-premium .direction[href$="#tonirovanie"] { --comparison-width: 204%; --comparison-lift: 2.5%; --comparison-bottom-cut: 9.7%; }
+.directions-premium .direction[href$="#okrashivanie"] { --comparison-width: 202%; --comparison-lift: 2%; }
+.directions-premium .direction[href$="#tonirovanie"] { --comparison-width: 204%; --comparison-lift: 2.5%; }
 .directions-premium .direction-comparison { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; overflow: hidden; background: var(--ivory); }
 .directions-premium .direction-comparison-pane { position: relative; display: block; min-width: 0; overflow: hidden; }
-.directions-premium .direction-comparison-pane img { position: absolute; inset: 0 auto auto 0; display: block; width: var(--comparison-width); max-width: none; height: auto; aspect-ratio: 1; object-fit: cover; transform: translateY(calc(-1 * var(--comparison-lift))); clip-path: inset(0 0 var(--comparison-bottom-cut) 0); }
+.directions-premium .direction-comparison-pane img { position: absolute; inset: 0 auto auto 0; display: block; width: var(--comparison-width); max-width: none; height: auto; aspect-ratio: 1; object-fit: cover; transform: translateY(calc(-1 * var(--comparison-lift))); }
 .directions-premium .direction-comparison-pane:last-child img { left: auto; right: 0; }
