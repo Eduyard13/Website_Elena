@@ -482,6 +482,9 @@ test('approved champagne service cards keep all current rows, descriptions, anch
     } else if (id === 'okrashivanie') {
       assert.match(section,/class="service-visual service-visual-photo"><img src="[^"]*coloring-card-hd\.webp" width="1478" height="1920"/);
       assert.equal((section.match(/<img\b/g) ?? []).length,1);
+    } else if (id === 'tonirovanie') {
+      assert.match(section,/class="service-visual service-visual-photo"><img src="[^"]*toning-card-hd\.webp" width="1370" height="1920"/);
+      assert.equal((section.match(/<img\b/g) ?? []).length,1);
     } else {
       assert.match(section,/class="service-visual" aria-hidden="true"><\/div>/);
       assert.doesNotMatch(section,/<img\b/);
@@ -518,4 +521,15 @@ test('coloring photo is the approved portrait, with full-height responsive frami
   assert.match(css,/#okrashivanie \.service-visual-photo \{[^}]*aspect-ratio:1478\/1920/);
   assert.equal((docs[1].match(/coloring-card-hd\.webp/g) ?? []).length,1);
   assert.ok(docs.slice(0,1).concat(docs.slice(2)).every(html=>!html.includes('coloring-card-hd.webp')));
+});
+
+test('toning portrait uses approved image and responsive full-height proportions', async () => {
+  const bytes = await readFile(file('dist/assets/images/services/toning-card-hd.webp'));
+  assert.equal(bytes.toString('ascii',8,12),'WEBP');
+  assert.equal(bytes.length,444522);
+  const css = await read('dist/assets/css/pages/services.css');
+  assert.match(css,/#tonirovanie \.service-visual-photo \{[^}]*min-height:calc\(26cqw \* 1920 \/ 1370\)/);
+  assert.match(css,/#tonirovanie \.service-visual-photo \{[^}]*aspect-ratio:1370\/1920/);
+  assert.equal((docs[1].match(/toning-card-hd\.webp/g) ?? []).length,1);
+  assert.ok(docs.slice(0,1).concat(docs.slice(2)).every(html=>!html.includes('toning-card-hd.webp')));
 });
