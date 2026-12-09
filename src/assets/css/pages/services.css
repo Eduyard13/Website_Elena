@@ -191,3 +191,23 @@
     mask-image:linear-gradient(to bottom,#000 0%,#000 98%,transparent 100%);
   }
 }
+
+/* Complex coloring: preserve the entire original vertical photograph and braid. */
+#slozhnoe-okrashivanie .service-visual-photo {
+  min-height:calc(26cqw * 1920 / 1365);
+  background:none;
+  mask-image:linear-gradient(to right,#000 0%,#000 94%,transparent 100%);
+}
+#slozhnoe-okrashivanie .service-visual-photo img { object-fit:cover; object-position:50% 50%; }
+@media (max-width:1100px) {
+  #slozhnoe-okrashivanie .service-visual-photo { min-height:calc(22cqw * 1920 / 1365); }
+}
+@media (max-width:820px) {
+  #slozhnoe-okrashivanie .service-visual-photo { min-height:calc(29cqw * 1920 / 1365); }
+}
+@media (max-width:450px) {
+  #slozhnoe-okrashivanie .service-visual-photo {
+    height:auto; min-height:0; aspect-ratio:1365/1920;
+    mask-image:linear-gradient(to bottom,#000 0%,#000 98%,transparent 100%);
+  }
+}
