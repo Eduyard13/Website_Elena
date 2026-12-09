@@ -151,3 +151,23 @@
     mask-image:linear-gradient(to bottom,#000 0%,#000 90%,transparent 100%);
   }
 }
+
+/* Coloring: preserve the entire hairstyle, with enough height for the original portrait. */
+#okrashivanie .service-visual-photo {
+  min-height:calc(26cqw * 1920 / 1478);
+  background:none;
+  mask-image:linear-gradient(to right,#000 0%,#000 89%,transparent 100%);
+}
+#okrashivanie .service-visual-photo img { object-fit:cover; object-position:50% 50%; }
+@media (max-width:1100px) {
+  #okrashivanie .service-visual-photo { min-height:calc(22cqw * 1920 / 1478); }
+}
+@media (max-width:820px) {
+  #okrashivanie .service-visual-photo { min-height:calc(29cqw * 1920 / 1478); }
+}
+@media (max-width:450px) {
+  #okrashivanie .service-visual-photo {
+    height:auto; min-height:0; aspect-ratio:1478/1920;
+    mask-image:linear-gradient(to bottom,#000 0%,#000 96%,transparent 100%);
+  }
+}
