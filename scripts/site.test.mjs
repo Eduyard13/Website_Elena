@@ -405,5 +405,5 @@ test('directions and works share the same canvas and the approved HD ribbon; dup
   assert.equal(records(works,'data-works-page').length,6);
   const css = await read('dist/assets/css/pages/home.css');
   assert.match(css,/\.works-reviews-unified > \.directions-premium \{ background:transparent;/);
-  assert.match(css,/\.works-reviews-unified > \.works-premium::before \{[^}]*aspect-ratio:1448\/1086[^}]*transform:translateY\(-50%\)[^}]*works-reviews-ribbon-hd\.webp[^}]*background-size:contain/);
+  assert.match(css,/\.works-reviews-unified > \.works-premium::before \{[^}]*aspect-ratio:1448\/1086[^}]*transform:translateY\(-40%\)[^}]*works-reviews-ribbon-hd\.webp[^}]*background-size:contain/);
 });
