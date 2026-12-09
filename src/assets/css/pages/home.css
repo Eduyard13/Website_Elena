@@ -227,3 +227,10 @@
 .review-arrows button:hover { box-shadow:0 0 16px #b49a7270; }
 @media(max-width:800px) { .review-page { grid-template-columns:minmax(0,1fr); grid-template-rows:auto; } .review-feature { grid-row:auto; } .review-feature::before { opacity:.5; } .reviews-heading { flex-wrap:wrap; } }
 @media(max-width:420px) { .reviews-heading p { font-size:20px; } .review-card { padding:20px; } .review-controls { gap:8px; } .review-dots,.review-indicators,.review-arrows { gap:8px; } .review-arrows button { width:44px;height:44px; } }
+
+/* Reviews from Avito are explicitly identified as summaries, not verbatim quotations. */
+.review-summary .review-quote span { font-size:36px; transform:none; }
+.review-source { font:500 .78rem/1.4 var(--sans); color:#795b3b; margin-bottom:12px; }
+.review-card .review-text { font-size:clamp(15px,1.2vw,19px); line-height:1.55; }
+.review-feature .review-text { font-size:clamp(16px,1.35vw,22px); line-height:1.6; }
+@media (min-width:801px) { .review-page { min-height:400px; grid-template-rows:1fr 1fr; } }

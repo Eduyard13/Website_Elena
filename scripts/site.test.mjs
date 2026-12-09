@@ -272,7 +272,13 @@ test('premium reviews display only supplied client testimonials, grouped in page
   const source = await readJson('src/data/reviews.json');
   const section = docs[0].match(/<section[^>]*id="otzyvy"[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(section);
-  assert.equal((section.match(/<blockquote>/g) ?? []).length, source.length);
+  assert.equal((section.match(/<blockquote>/g) ?? []).length, source.filter(item => item.kind !== 'summary').length);
+  assert.equal((section.match(/class="review-text"/g) ?? []).length, source.filter(item => item.kind === 'summary').length);
+  assert.equal((section.match(/Авито · Краткое содержание отзыва/g) ?? []).length, 7);
+  assert.equal(source.length, 9);
+  assert.equal((section.match(/data-review-go="/g) ?? []).length, 3);
+  assert.equal((section.match(/data-review-step="/g) ?? []).length, 2);
+  assert.ok(!section.includes('review-invite'));
   assert.equal((section.match(/data-review-page="/g) ?? []).length, Math.ceil(source.length/3));
   assert.ok(source.every(item => section.includes(escape(item.text)) && section.includes(escape(item.name))));
   assert.equal(section.includes('data-review-controls'), source.length > 3);

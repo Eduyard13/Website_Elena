@@ -142,7 +142,10 @@ const ogPath = local(images.get('salon-03').src);
 const reviewPerson = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2Z"/></svg>';
 const reviewPages = Array.from({length: Math.ceil(reviews.length / 3)}, (_, index) => reviews.slice(index * 3, index * 3 + 3));
 const reviewMarkup = reviewPages.map((group, index) => {
-  const cards = group.map((review, i) => `<figure class="review-card${i === 0 ? ' review-feature' : ''}"><div class="review-quote" aria-hidden="true"><span>“</span><i></i></div><blockquote>${escape(review.text)}</blockquote><figcaption><span class="review-person">${reviewPerson}</span><span>${escape(review.name)}</span>${i === 0 ? '<i aria-hidden="true"></i><span class="review-close-quote" aria-hidden="true">”</span>' : ''}</figcaption></figure>`).join('');
+  const cards = group.map((review, i) => {
+    const summary = review.kind === 'summary';
+    return `<figure class="review-card${i === 0 ? ' review-feature' : ''}${summary ? ' review-summary' : ''}"><div class="review-quote" aria-hidden="true"><span>${summary ? '✧' : '“'}</span><i></i></div>${summary ? `<p class="review-source">Авито · Краткое содержание отзыва</p><p class="review-text">${escape(review.text)}</p>` : `<blockquote>${escape(review.text)}</blockquote>`}<figcaption><span class="review-person">${reviewPerson}</span><span>${escape(review.name)}</span>${i === 0 ? '<i aria-hidden="true"></i>' + (summary ? '' : '<span class="review-close-quote" aria-hidden="true">”</span>') : ''}</figcaption></figure>`;
+  }).join('');
   const invite = group.length === 2 ? `<div class="review-card review-invite"><div class="review-quote" aria-hidden="true"><span>✧</span><i></i></div><h3>Ваше мнение важно</h3><p>Уже были в нашей студии? Будем рады узнать о ваших впечатлениях.</p><a class="review-contact" href="${prefix}kontakty/">Связаться со студией <span aria-hidden="true">↗</span></a></div>` : '';
   return `<div class="review-page${group.length === 1 ? ' review-page-single' : ''}" data-review-page="${index}">${cards}${invite}</div>`;
 }).join('');
