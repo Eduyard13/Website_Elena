@@ -296,3 +296,11 @@ test('approved reviews use original decorative fragments and compact independent
     assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
   }
 });
+
+test('review artwork uses a high resolution source with proportional scaling', async () => {
+  const css = await read('dist/assets/css/pages/home.css');
+  assert.match(css, /reviews-hair-hd\.webp'\) right center \/ cover no-repeat/);
+  const bytes = await readFile(file('dist/assets/images/brand/reviews-hair-hd.webp'));
+  assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
+  assert.ok(bytes.length > 20000);
+});

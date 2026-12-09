@@ -234,3 +234,16 @@
 @media (min-width:1001px) { .review-page { min-height:clamp(320px,31.5cqw,455px); } }
 @media (max-width:800px) { .reviews-premium { padding-block:34px 65px; } .review-page { grid-template-columns:minmax(0,1fr); grid-template-rows:auto; gap:14px; } .review-feature { grid-row:auto; } .review-card { padding:20px; } .review-card blockquote,.review-card .review-text { font-size:16px; max-width:100%; line-height:1.5; } .review-feature::before { opacity:.42; } .reviews-heading { flex-wrap:wrap; gap:12px; } .reviews-premium::before { width:60%; } .reviews-premium::after { width:80%; } .review-source { font-size:12px; } }
 @media (max-width:420px) { .reviews-heading p { font-size:19px; } .review-controls { gap:8px; } .review-dots,.review-indicators,.review-arrows { gap:10px; } }
+
+/* Final reference fidelity: full-resolution strand artwork and warm metallic highlights. */
+.review-feature { background:linear-gradient(120deg,#fff1e5,#fcefe3); border-color:#c49a46; box-shadow:inset 0 0 0 1px #fffdf6,0 12px 23px #b58b5440,0 0 14px #ffe4a43d; }
+.review-feature::before { width:29%; background:url('../../images/brand/reviews-hair-hd.webp') right center / cover no-repeat; }
+.review-feature::after { inset:0; border-radius:inherit; background:radial-gradient(ellipse 42% 3px at 48% 0%,#fffef2 10%,#ffe8a6 38%,transparent 100%),radial-gradient(ellipse 44% 4px at 48% 100%,#fffef2 10%,#ffe8a6 38%,transparent 100%); z-index:1; }
+.review-card:not(.review-feature) { border-color:#ccb17c; box-shadow:inset 0 0 0 1px #fffaf0,0 6px 13px #b58b5430; }
+.review-quote span { font-family:Georgia,serif; font-weight:400; font-size:clamp(48px,4cqw,60px); transform:translateY(12px); }
+.review-feature .review-quote span { font-size:clamp(62px,5.1cqw,77px); }
+.review-close-quote { font-family:Georgia,serif; font-weight:400; font-size:clamp(56px,5.3cqw,80px); line-height:.45; transform:translateY(8px); }
+.review-feature blockquote,.review-feature .review-text { max-width:90%; }
+.review-summary .review-quote span { font-family:var(--serif); font-size:clamp(25px,2.2cqw,33px); transform:none; }
+.review-feature.review-summary .review-quote span { font-size:clamp(25px,2.2cqw,33px); }
+@media (max-width:800px) { .review-feature blockquote,.review-feature .review-text { max-width:100%; } .review-feature::before { opacity:.42; } }
