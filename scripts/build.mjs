@@ -141,7 +141,7 @@ const catalog = services.groups.map(group => {
     return `<tr data-price-id="${price.id}"><th scope="row">${escape(price.name)}</th><td>${cost}</td></tr>`;
   }).join('');
   return `<section class="service-section" id="${group.id}" aria-labelledby="${group.id}-title">
-    <div class="service-visual" aria-hidden="true"></div>
+    ${group.id === 'strizhki' ? `<div class="service-visual service-visual-photo"><img src="${local('assets/images/services/haircut-card-hd.webp')}" width="1580" height="1920" alt="Женская стрижка каре с удлинёнными прядями" decoding="async" loading="lazy"></div>` : '<div class="service-visual" aria-hidden="true"></div>'}
     <div class="service-intro"><h2 id="${group.id}-title">${escape(group.title)}</h2><p>${escape(group.intro)}</p>${booking('Записаться', 'service-book')}</div>
     <div class="service-price-panel"><table aria-label="${escape(group.title)}"><tbody>${rows}</tbody></table>
     ${group.id === 'okrashivanie' ? `<p class="fineprint">${escape(services.surcharge)}</p>` : ''}

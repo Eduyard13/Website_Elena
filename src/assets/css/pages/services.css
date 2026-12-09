@@ -131,3 +131,23 @@
   .service-section th,.service-section td { padding-block:9px; }
   .service-section td { padding-left:9px; }
 }
+
+/* Actual client photograph, scoped to the haircut card. Keep crown and ends in view. */
+#strizhki .service-visual-photo {
+  min-height:calc(26cqw * 1.19);
+  background:none;
+  mask-image:linear-gradient(to right,#000 0%,#000 85%,transparent 100%);
+}
+#strizhki .service-visual-photo img { object-fit:cover; object-position:50% 35%; }
+@media (max-width:1100px) {
+  #strizhki .service-visual-photo { min-height:calc(22cqw * 1.19); }
+}
+@media (max-width:820px) {
+  #strizhki .service-visual-photo { min-height:calc(29cqw * 1.19); }
+}
+@media (max-width:450px) {
+  #strizhki .service-visual-photo {
+    height:auto; min-height:0; aspect-ratio:1580/1920;
+    mask-image:linear-gradient(to bottom,#000 0%,#000 90%,transparent 100%);
+  }
+}

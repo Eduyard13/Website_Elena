@@ -476,16 +476,32 @@ test('approved champagne service cards keep all current rows, descriptions, anch
   assert.deepEqual(sections.map(m=>m[1]),data.groups.map(g=>g.id));
   for (const [section,id] of sections) {
     const group = data.groups.find(g=>g.id===id);
-    assert.match(section,/class="service-visual" aria-hidden="true"><\/div>/);
+    if (id === 'strizhki') {
+      assert.match(section,/class="service-visual service-visual-photo"><img src="[^"]*haircut-card-hd\.webp" width="1580" height="1920"/);
+      assert.equal((section.match(/<img\b/g) ?? []).length,1);
+    } else {
+      assert.match(section,/class="service-visual" aria-hidden="true"><\/div>/);
+      assert.doesNotMatch(section,/<img\b/);
+    }
     assert.match(section,/class="service-intro"/);
     assert.match(section,/class="service-price-panel"/);
     assert.match(section,/class="button service-book" href="[^"]+"[^>]*>Записаться<\/a>/);
     assert.ok(section.includes(escape(group.intro)));
     assert.deepEqual(records(section,'data-price-id'),data.prices.filter(p=>p.category===id).map(p=>p.id));
-    assert.doesNotMatch(section,/<img\b/);
   }
   const css = await read('dist/assets/css/pages/services.css');
   assert.match(css,/grid-template-columns:minmax\(0,26fr\) minmax\(0,32fr\) minmax\(0,42fr\)/);
   assert.match(css,/service-card-silk\.svg/);
   assert.match(css,/service-card-flourish\.svg/);
+});
+
+test('haircut photo uses approved processed WebP, with responsive crop and no other card changes', async () => {
+  const bytes = await readFile(file('dist/assets/images/services/haircut-card-hd.webp'));
+  assert.equal(bytes.toString('ascii',8,12),'WEBP');
+  assert.equal(bytes.length,334304);
+  const css = await read('dist/assets/css/pages/services.css');
+  assert.match(css,/#strizhki \.service-visual-photo img \{ object-fit:cover; object-position:50% 35%;/);
+  assert.match(css,/#strizhki \.service-visual-photo \{[^}]*aspect-ratio:1580\/1920/);
+  assert.equal((docs[1].match(/haircut-card-hd\.webp/g) ?? []).length,1);
+  assert.ok(docs.slice(0,1).concat(docs.slice(2)).every(html=>!html.includes('haircut-card-hd.webp')));
 });
