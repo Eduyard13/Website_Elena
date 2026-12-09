@@ -253,7 +253,7 @@ test('approved shared footer preserves the header logo and three phone widgets o
     assert.deepEqual(records(footer, 'data-phone-unused'), []);
     const phoneLinks = [...footer.matchAll(/<a class="phone-link" href="tel:([^"]+)"/g)].map(m => m[1]);
     assert.deepEqual(phoneLinks, ['+79772592295', '+79773242272', '+79855591980']);
-    for (const phone of ['+7 977 259-22-95', '+7 977 324-22-72', '+7 985 559 19 80']) assert.ok(footer.includes(phone));
+    for (const phone of ['+7 977 259-22-95', '+7 977 324-22-72', '+7 985 559-19-80']) assert.ok(footer.includes(phone));
     assert.equal((footer.match(/class="phone-widget"/g) ?? []).length, 3);
     assert.equal((footer.match(/class="footer-messenger"/g) ?? []).length, 3);
     assert.doesNotMatch(footer, /mailto:|ВКонтакте|Instagram|href="https:\/\/t\.me/);
@@ -426,6 +426,8 @@ test('approved contacts page displays three shared phone numbers, original photo
   for (const phone of salon.footerPhones) assert.ok(section.includes(phone.phone));
   assert.ok(section.includes(salon.address));
   assert.ok(section.includes(salon.hours));
+  assert.match(section,/class="contacts-appointment">Приём по предварительной записи\.<br>Уточняйте свободное время\./);
+  assert.ok(section.includes("+7 985 559-19-80"));
   assert.match(section,/salon-02\.webp/);
   assert.match(section,/Записаться онлайн/);
   assert.match(section,/Построить маршрут/);
