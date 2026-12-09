@@ -304,3 +304,18 @@ test('review artwork uses a high resolution source with proportional scaling', a
   assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
   assert.ok(bytes.length > 20000);
 });
+
+test('approved compact farewell is scoped to the home page and preserves both destinations', async () => {
+  const section = docs[0].match(/<section class="studio-farewell" id="contacts"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  assert.match(section,/До встречи в студии/);
+  assert.match(section,/г\. Химки, Молодёжный проезд, д\. 6/);
+  assert.match(section,/С 10:00 до 22:00/);
+  assert.match(section,/Записаться онлайн/);
+  assert.ok(section.includes('href="' + prefix + 'kontakty/"'));
+  assert.equal((section.match(/class="button(?: |")/g) ?? []).length,2);
+  assert.ok(docs.slice(1).every(html => !html.includes('class="studio-farewell"')));
+  const css = await read('dist/assets/css/pages/home.css');
+  assert.match(css,/\.studio-farewell \{ background:linear-gradient\(100deg/);
+  assert.match(css,/\.studio-farewell-actions \.button-outline \{ border:1px solid #fff3e4/);
+});
