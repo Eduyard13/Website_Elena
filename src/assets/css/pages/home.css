@@ -201,7 +201,7 @@
 .review-page-single { grid-template-columns:minmax(0,1fr); grid-template-rows:auto; }
 .review-card { position:relative; isolation:isolate; display:flex; flex-direction:column; min-width:0; margin:0; border:1px solid #c6a56d; border-radius:clamp(18px,2vw,30px); background:linear-gradient(135deg,#fff8eeeb,#faeddfd9); padding:clamp(20px,2.6vw,42px); box-shadow: inset 0 0 0 1px #fff9ef, 0 8px 22px #9f74491a; color:var(--ink); }
 .review-feature { grid-row:span 2; border-color:#c89e54; box-shadow:inset 0 0 0 1px #fffaf0,0 12px 30px #a9773f26,0 0 12px #fff0d6; }
-.review-feature::before { content:''; z-index:-1; position:absolute; inset:0; border-radius:inherit; background:radial-gradient(ellipse at 113% 38%, transparent 36%, #d7a77536 37%, #fbdfb56b 41%, transparent 47%), repeating-radial-gradient(ellipse at 119% 37%,#c9a47724 0 1px, #f8e4c650 2px 4px,transparent 5px 7px); mask-image:linear-gradient(90deg,transparent 58%,#000 100%); pointer-events:none; }
+.review-feature::before { content:''; z-index:-1; position:absolute; inset:0 0 0 58%; border-radius:inherit; background:linear-gradient(90deg,#fff5e9,transparent 65%),radial-gradient(ellipse at 113% 38%, transparent 36%, #d7a77536 37%, #fbdfb56b 41%, transparent 47%), repeating-radial-gradient(ellipse at 119% 37%,#c9a47724 0 1px, #f8e4c650 2px 4px,transparent 5px 7px); pointer-events:none; }
 .review-quote { display:flex; align-items:center; gap:18px; height:34px; margin-bottom:clamp(10px,1vw,18px); color:#b58945; }
 .review-quote span { font:600 64px/.95 var(--serif); transform:translateY(12px); }
 .review-quote i { display:block; width:min(45%,240px); height:1px; background:linear-gradient(90deg,#b58945,transparent); }

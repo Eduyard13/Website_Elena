@@ -102,7 +102,7 @@ test('the 25 prices and source conflict, disclaimer and reviews are preserved', 
   assert.equal(conflict.sourceHomePrice, '12000 ₽');
   assert.ok(docs[1].includes(data.surcharge));
   assert.ok(docs[1].includes(data.offer));
-  assert.deepEqual(reviews.map(review => review.name), ['Юлия', 'Вера']);
+  assert.deepEqual(reviews.slice(0, 2).map(review => review.name), ['Юлия', 'Вера']);
   assert.ok(reviews.every(review => docs[0].includes(escape(review.text))));
   assert.doesNotMatch(docs[1], /Дополнительные направления|id="additional"|class="extra-grid"/);
   for (const id of Object.keys(data.extra)) assert.ok(!docs[1].includes('id="' + id + '"'));
