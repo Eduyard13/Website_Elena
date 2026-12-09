@@ -79,7 +79,11 @@ function booking(label = 'Записаться онлайн', style = '') {
 const bookingDialog = channels.length > 1 ? render(templates.booking, {
   bookingChannels: channels.map(channel => `<a class="button" href="${external(channel.url)}">${escape(channel.label)}</a>`).join('') + phoneLink,
 }) : '';
-const mapUrl = external('https://yandex.ru/maps/?mode=routes&rtext=~' + encodeURIComponent(salon.address));
+const mapAddress = 'Россия, Московская область, ' + salon.address;
+const mapUrl = external('https://yandex.ru/maps/?mode=routes&rtext=~' + encodeURIComponent(mapAddress));
+const mapSearchUrl = external('https://yandex.ru/maps/?text=' + encodeURIComponent(mapAddress));
+const mapEmbedUrl = external('https://yandex.ru/map-widget/v1/?mode=search&text=' + encodeURIComponent(mapAddress) + '&z=17');
+const contactPhones = salon.footerPhones.map((contact,index) => phoneWidget('contact-phone-' + (index+1), contact)).join('');
 const socials = `<div class="social-links">${salon.socials.map(social =>
   `<a class="text-link" href="${external(social.url)}">${escape(social.label)} <span aria-hidden="true">↗</span></a>`).join('')}</div>`;
 const contactDetails = `<address><p>${escape(salon.address)}</p><p>${escape(salon.hours)}</p><p>${phoneLink}</p><p>${email}</p></address>`;
@@ -170,7 +174,7 @@ const common = {
   base: prefix, logo, salonName: escape(salon.name), headerBooking: booking('Записаться', 'button-header'),
   footerLogo: logo.replace('logo-horizontal.webp', 'logo-horizontal-white.webp'), footerPhones, footerMessengers,
   footerBooking: booking('Записаться', 'button-footer').replace('</a>', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>'), phone: phoneWidget('contact-phone-panel'), email, contactDetails,
-  book: booking(), socials, mapUrl, address: escape(salon.address), hours: escape(salon.hours),
+  book: booking(), contactBook: booking('Записаться онлайн', 'contact-book'), contactPhones, socials, mapUrl, mapSearchUrl, mapEmbedUrl, address: escape(salon.address), hours: escape(salon.hours),
   heroPhoto: imageTag('salon-03', { priority: true, sizes: '100vw' }),
   heroBook: booking('Записаться', 'hero-book'),
   contactPhoto: imageTag('salon-02', { priority: true, sizes: '(max-width: 767px) 92vw, 48vw' }),
@@ -217,7 +221,7 @@ async function build() {
       `<link rel="stylesheet" href="${local(stylesheetPaths.get(name))}">`).join('\n');
     const structuredData = JSON.stringify({
       '@context': 'https://schema.org', '@type': 'BeautySalon', name: salon.brand,
-      alternateName: salon.name, telephone: salon.tel, email: salon.email,
+      alternateName: salon.name, telephone: salon.tel, ...(page.css === 'contacts' ? {} : { email: salon.email }),
       address: salon.address, ...(production ? { url: origin.origin + prefix } : {}),
     }).replaceAll('<', '\\u003c');
     const data = {
@@ -228,7 +232,7 @@ async function build() {
         : '<meta name="robots" content="noindex, nofollow">',
     };
     const body = render(await read('pages/' + page.path + 'index.html'), data);
-    const header = render(templates.header, { ...data, phone: phoneWidget('header-phone-panel') });
+    const header = render(templates.header, { ...data, phone: phoneWidget('header-phone-panel'), ...(page.css === 'contacts' ? { contactDetails: `<address><p>${escape(salon.address)}</p><p>${escape(salon.hours)}</p>${salon.footerPhones.map(c => `<p><a href="tel:${c.tel}">${escape(c.phone)}</a></p>`).join('')}</address>` } : {}) });
     const output = `<!doctype html>
 <html lang="ru">
 <head>

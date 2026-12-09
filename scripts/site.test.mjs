@@ -28,7 +28,8 @@ test('three assembled Russian pages with unique metadata and correct navigation'
     assert.ok(html.includes('+7 (985) 559-19-80'));
     assert.ok(html.includes('г. Химки, Молодёжный проезд, д. 6'));
     assert.ok(html.includes('С 10:00 до 22:00'));
-    assert.ok(html.includes('mailto:ekrupskaya.ru@gmail.com'));
+    if (index === 2) assert.doesNotMatch(html, /mailto:|ekrupskaya\.ru@gmail\.com/);
+    else assert.ok(html.includes('mailto:ekrupskaya.ru@gmail.com'));
     assert.doesNotMatch(html, /495\) 123|{{\w+}}|<video\b/);
     if (process.env.SITE_MODE === 'production') {
       assert.ok(html.includes('rel="canonical" href="' + new URL(prefix + routes[index], process.env.SITE_ORIGIN).href + '"'));
@@ -415,4 +416,30 @@ test('bottom review ornament is a distinct resolution-independent silk vector', 
   assert.match(svg,/viewBox="0 0 1920 420"/);
   assert.ok((svg.match(/<path /g) ?? []).length >= 8);
   assert.doesNotMatch(svg,/<image\b|<script\b|<foreignObject\b/);
+});
+
+test('approved contacts page displays three shared phone numbers, original photograph, booking and live map', async () => {
+  const section = docs[2].match(/<section class="contacts-premium"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  const salon = await readJson('src/data/salon.json');
+  assert.deepEqual([...section.matchAll(/<a class="phone-link" href="tel:([^"]+)"/g)].map(m=>m[1]),salon.footerPhones.map(c=>c.tel));
+  for (const phone of salon.footerPhones) assert.ok(section.includes(phone.phone));
+  assert.ok(section.includes(salon.address));
+  assert.ok(section.includes(salon.hours));
+  assert.match(section,/salon-02\.webp/);
+  assert.match(section,/Записаться онлайн/);
+  assert.match(section,/Построить маршрут/);
+  assert.match(section,/href="https:\/\/dikidi\.ru\//);
+  assert.doesNotMatch(section,/mailto:|ВКонтакте|Telegram/);
+  const src = section.match(/<iframe src="([^"]+)"/)?.[1];
+  assert.ok(src);
+  const map = new URL(src.replaceAll('&amp;','&'));
+  assert.equal(map.origin,'https://yandex.ru');
+  assert.equal(map.pathname,'/map-widget/v1/');
+  assert.equal(map.searchParams.get('mode'),'search');
+  assert.ok(map.searchParams.get('text').includes(salon.address));
+  assert.ok(docs.slice(0,2).every(html=>!html.includes('class="contacts-premium"')));
+  const css = await read('dist/assets/css/pages/contacts.css');
+  assert.match(css,/works-reviews-ribbon-hd\.webp/);
+  assert.match(css,/reviews-ribbon-silk\.svg/);
 });

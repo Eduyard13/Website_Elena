@@ -1,15 +1,25 @@
-<section class="page-intro frame contact-layout" id="contacts">
-  <div>
-    <p class="eyebrow">{{salonName}}</p>
-    <h1>Контакты</h1>
-    <dl class="contact-list">
-      <dt>Адрес</dt><dd>{{address}}</dd>
-      <dt>Время работы</dt><dd>{{hours}}</dd>
-      <dt>Телефон</dt><dd>{{phone}}</dd>
-      <dt>Электронная почта</dt><dd>{{email}}</dd>
-    </dl>
-    <div class="actions">{{book}}<a class="button button-outline" href="{{mapUrl}}">Построить маршрут <span aria-hidden="true">↗</span></a></div>
-    <div class="social-row">{{socials}}</div>
+<section class="contacts-premium" id="contacts" aria-labelledby="contacts-title">
+  <div class="frame contacts-frame">
+    <div class="contacts-layout">
+      <div class="contacts-copy">
+        <p class="eyebrow">{{salonName}}</p>
+        <div class="contacts-heading"><h1 id="contacts-title">Контакты</h1><span aria-hidden="true"></span></div>
+        <div class="contacts-address">
+          <span class="contacts-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M27 13c0 8-11 16-11 16S5 21 5 13a11 11 0 1 1 22 0Z"/><circle cx="16" cy="13" r="4"/></svg></span>
+          <div><p class="contacts-label">Адрес</p><p class="contacts-address-text">{{address}}</p><p class="contacts-hours">{{hours}}</p></div>
+        </div>
+        <div class="contacts-telephone">
+          <span class="contacts-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 3 4 7c-2 7 11 22 19 21l5-5-7-5-4 3c-4-2-7-5-9-9l3-4Z"/></svg></span>
+          <p class="contacts-label">Телефоны</p>
+          <div class="contacts-numbers">{{contactPhones}}</div>
+        </div>
+        <div class="actions contacts-actions">{{contactBook}}<a class="button button-outline" href="{{mapUrl}}">Построить маршрут <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <figure class="contacts-photo">{{contactPhoto}}</figure>
+    </div>
+    <div class="contacts-map" aria-label="Расположение студии на Яндекс Картах">
+      <iframe src="{{mapEmbedUrl}}" title="Яндекс Карты — {{address}}" width="100%" height="350" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <a class="contacts-map-label" href="{{mapSearchUrl}}"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M27 13c0 8-11 16-11 16S5 21 5 13a11 11 0 1 1 22 0Z"/><circle cx="16" cy="13" r="4"/></svg><span><strong>{{address}}</strong><small>{{salonName}}</small></span><span aria-hidden="true">↗</span></a>
+    </div>
   </div>
-  <figure class="contact-photo">{{contactPhoto}}<figcaption><a class="text-link" href="{{base}}#interior">Посмотреть интерьер студии <span aria-hidden="true">↗</span></a></figcaption></figure>
 </section>
