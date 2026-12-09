@@ -85,16 +85,11 @@
     </div>
     <div class="works-stage" id="stories">{{worksCollages}}</div>
     <div class="works-bottom">
-      <div class="works-actions" data-works-controls hidden>
-        <button type="button" class="button works-all" data-works-all aria-expanded="false" aria-controls="stories">Посмотреть все работы <span aria-hidden="true">→</span></button>
-        <button type="button" class="button button-outline works-next" data-works-step="1">Следующий коллаж <span aria-hidden="true">→</span></button>
-      </div>
       <div class="works-pagination" data-works-pagination hidden>
         <button type="button" class="icon-button" data-works-step="-1" aria-label="Предыдущий коллаж">‹</button>
         <p class="works-counter" aria-live="polite"><b data-works-current>01</b> / {{worksTotal}}</p>
         <button type="button" class="icon-button" data-works-step="1" aria-label="Следующий коллаж">›</button>
       </div>
-      <div class="works-social">{{socials}}</div>
     </div>
   </div>
 </section>

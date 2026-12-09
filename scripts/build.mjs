@@ -98,7 +98,8 @@ function gallery(ids, group, css = '', imageOptions = () => ({})) {
 const ids = category => media.filter(image => image.category === category).map(image => image.id);
 
 // One portfolio, no duplicated lightbox entries: original works, stories, service examples and archive.
-const workIds = ['portfolio','stories','services','archive'].flatMap(ids);
+const excludedWorks = new Set(['archive-05','archive-06','archive-07','archive-08']);
+const workIds = ['portfolio','stories','services','archive'].flatMap(ids).filter(id => !excludedWorks.has(id));
 const coverWorks = ['stories-01','portfolio-01','stories-03','stories-02','portfolio-06','portfolio-04','portfolio-05','stories-04','stories-05'];
 const orderedWorks = [...new Set([...coverWorks.filter(id => workIds.includes(id)), ...workIds])];
 const workGroups = Array.from({length:Math.ceil(orderedWorks.length/9)}, (_,i) => orderedWorks.slice(i*9,i*9+9));

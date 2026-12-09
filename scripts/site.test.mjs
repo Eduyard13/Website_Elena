@@ -344,9 +344,11 @@ test('approved full-width hero uses original salon photograph and functioning li
   assert.match(css,/\.hero-luxury-photo img \{[^}]*object-fit:cover/);
 });
 
-test('unified premium works gallery contains every original work once and retains full image links', async () => {
+test('unified premium works gallery preserves 54 selected images in six collages', async () => {
   const media = await readJson('src/data/portfolio.json');
-  const expected = media.filter(item => ['portfolio','stories','services','archive'].includes(item.category));
+  const excluded = ['archive-05','archive-06','archive-07','archive-08'];
+  const expected = media.filter(item => ['portfolio','stories','services','archive'].includes(item.category) && !excluded.includes(item.id));
+  assert.equal(expected.length,54);
   const section = docs[0].match(/<section class="works-premium"[^>]*>[\s\S]*?<\/section>/)?.[0];
   assert.ok(section);
   assert.match(section,/id="works-title">Мои работы<\/h2>/);
@@ -357,10 +359,14 @@ test('unified premium works gallery contains every original work once and retain
   assert.equal(records(section,'data-works-page').length,Math.ceil(expected.length/9));
   assert.equal(records(section,'data-gallery').every(value=>value==='works'),true);
   for(const item of expected) assert.ok(section.includes('href="'+prefix+item.src+'"'));
-  assert.match(section,/data-works-all/);
+  assert.doesNotMatch(section,/data-works-all|works-actions|works-social|Посмотреть все работы|Telegram|ВКонтакте/);
+  assert.equal(records(section,'data-works-page').length,6);
+  assert.equal(records(section,'data-works-step').length,2);
+  assert.match(section,/data-works-current>01<\/b> \/ 06/);
+  for(const id of excluded) assert.ok(!ids.includes(id));
   assert.match(section,/data-works-step="-1"/);
   assert.match(await read('dist/assets/js/main.js'),/initWorks\(\)/);
-  assert.match(await read('dist/assets/js/works.js'),/page.hidden = !expanded/);
+  assert.match(await read('dist/assets/js/works.js'),/page.hidden = i !== index/);
   const css = await read('dist/assets/css/pages/home.css');
   assert.match(css,/\.works-slot-9 \{/);
   assert.match(css,/\.works-polaroid \{[^}]*transform:rotate/);
