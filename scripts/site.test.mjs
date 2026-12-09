@@ -393,3 +393,17 @@ test('works-to-reviews ribbon uses the exact approved high-resolution WebP witho
   assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
   assert.equal(bytes.length,24544);
 });
+
+test('directions and works share the same canvas and the approved HD ribbon; duplicate heading and badges removed', async () => {
+  const block = docs[0].match(/<div class="works-reviews-unified">\s*<section class="section directions-premium"[\s\S]*?<section class="works-premium"[\s\S]*?<section class="section reviews-premium"[\s\S]*?<\/section>\s*<\/div>/)?.[0];
+  assert.ok(block);
+  const works = block.match(/<section class="works-premium"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(works);
+  assert.equal((works.match(/Мои работы/g) ?? []).length,1);
+  assert.doesNotMatch(works,/works-specialties|works-kicker|премиум-класса|и восстановление/);
+  assert.match(works,/Реальные преображения моих клиентов/);
+  assert.equal(records(works,'data-works-page').length,6);
+  const css = await read('dist/assets/css/pages/home.css');
+  assert.match(css,/\.works-reviews-unified > \.directions-premium \{ background:transparent;/);
+  assert.match(css,/\.works-reviews-unified > \.works-premium::before \{[^}]*aspect-ratio:1448\/1086[^}]*transform:translateY\(-50%\)[^}]*works-reviews-ribbon-hd\.webp[^}]*background-size:contain/);
+});
