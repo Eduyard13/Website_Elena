@@ -59,5 +59,36 @@
   "biographyLead": [
     "Я парикмахер, стилист и колорист.",
     "В профессии более 10 лет."
+  ],
+  "footerPhones": [
+    {
+      "phone": "+7 977 259-22-95",
+      "tel": "+79772592295"
+    },
+    {
+      "phone": "+7 977 324-22-72",
+      "tel": "+79773242272"
+    },
+    {
+      "phone": "+7 985 559 19 80",
+      "tel": "+79855591980"
+    }
+  ],
+  "footerMessengers": [
+    {
+      "id": "telegram",
+      "label": "Telegram",
+      "url": null
+    },
+    {
+      "id": "whatsapp",
+      "label": "WhatsApp",
+      "url": null
+    },
+    {
+      "id": "max",
+      "label": "MAX",
+      "url": null
+    }
   ]
 }

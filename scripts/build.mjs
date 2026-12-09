@@ -53,7 +53,24 @@ if (!/^\+\d+$/.test(salon.tel) || !/^[\w.+-]+@[\w.-]+\.[a-z]+$/i.test(salon.emai
 const phoneLink = `<a href="tel:${salon.tel}">${escape(salon.phone)}</a>`;
 const email = `<a href="mailto:${escape(salon.email)}">${escape(salon.email)}</a>`;
 const phoneIcon = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2c-3-1.6-5.4-4-7-7l2-2z"/></svg>';
-const phoneWidget = id => `<div class="phone-widget"><a class="phone-link" href="tel:${salon.tel}" data-phone aria-controls="${id}">${phoneIcon}${escape(salon.phone)}</a><div class="phone-panel" id="${id}" hidden><span>${escape(salon.phone)}</span><button type="button" class="button button-outline" data-copy-phone>Скопировать</button><a class="text-link" href="tel:${salon.tel}">Позвонить</a><p role="status" data-copy-status></p></div></div>`;
+const phoneWidget = (id, contact = salon) => `<div class="phone-widget"><a class="phone-link" href="tel:${contact.tel}" data-phone aria-controls="${id}">${phoneIcon}${escape(contact.phone)}</a><div class="phone-panel" id="${id}" hidden><span>${escape(contact.phone)}</span><button type="button" class="button button-outline" data-copy-phone>Скопировать</button><a class="text-link" href="tel:${contact.tel}">Позвонить</a><p role="status" data-copy-status></p></div></div>`;
+const footerPhones = salon.footerPhones.map((contact, index) => {
+  if (!/^\+\d+$/.test(contact.tel)) throw new Error('Invalid footer telephone');
+  return phoneWidget('footer-phone-' + (index + 1), contact);
+}).join('');
+const footerIcons = {
+  telegram: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14 29 4 24 28l-8-7-5 5-2-9-6-3Z M9 17 24 9 16 21"/></svg>',
+  whatsapp: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 4 29l6-2a13 13 0 1 0-4-3Z"/><path d="M12 9c-1-1-3 0-3 3 0 5 6 11 11 11 2 0 4-2 3-3l-4-2-2 2c-3-1-5-3-6-6l2-2-1-3Z"/></svg>',
+  max: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 4 29l7-2a13 13 0 1 0-5-3Z"/><path d="M10 22v-6a6 6 0 0 1 12 0v6M16 17v5"/></svg>',
+};
+const footerMessengers = '<div class="footer-messengers" aria-label="Мессенджеры">' + salon.footerMessengers.map(item => {
+  const icon = footerIcons[item.id];
+  if (!icon) throw new Error('Unknown footer messenger');
+  const label = escape(item.label);
+  return item.url
+    ? `<a class="footer-messenger" href="${external(item.url)}" aria-label="${label}" title="${label}">${icon}</a>`
+    : `<span class="footer-messenger" role="img" aria-label="${label} — ссылка появится позже" title="${label}">${icon}</span>`;
+}).join('') + '</div>';
 const channels = salon.booking.channels.filter(channel => channel.enabled && channel.verified);
 const bookingFallback = channels.length ? external(channels[0].url) : 'tel:' + salon.tel;
 function booking(label = 'Записаться онлайн', style = '') {
@@ -124,7 +141,8 @@ const lightbox = `<dialog id="lightbox" class="lightbox" aria-label="Просм�
 const ogPath = local(images.get('salon-03').src);
 const common = {
   base: prefix, logo, salonName: escape(salon.name), headerBooking: booking('Записаться', 'button-header'),
-  footerBooking: booking('Записаться', 'button-footer'), phone: phoneWidget('contact-phone-panel'), email, contactDetails,
+  footerLogo: logo.replace('<img ', '<img style="filter: url(#footer-logo-white)" '), footerPhones, footerMessengers,
+  footerBooking: booking('Записаться', 'button-footer').replace('</a>', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>'), phone: phoneWidget('contact-phone-panel'), email, contactDetails,
   book: booking(), socials, mapUrl, address: escape(salon.address), hours: escape(salon.hours),
   heroPhoto: imageTag('salon-03', { priority: true, sizes: '(max-width: 767px) 92vw, 48vw' }),
   contactPhoto: imageTag('salon-02', { priority: true, sizes: '(max-width: 767px) 92vw, 48vw' }),
@@ -174,7 +192,7 @@ async function build() {
       address: salon.address, ...(production ? { url: origin.origin + prefix } : {}),
     }).replaceAll('<', '\\u003c');
     const data = {
-      ...common, nav, styles, structuredData, title: escape(page.title), description: escape(page.description),
+      ...common, nav, footerNav: nav.replace('>О салоне</a>', '>Главная</a>'), styles, structuredData, title: escape(page.title), description: escape(page.description),
       ogImage: escape(origin ? origin.origin + ogPath : ogPath),
       seo: production
         ? `<link rel="canonical" href="${escape(canonical)}"><meta property="og:url" content="${escape(canonical)}">`

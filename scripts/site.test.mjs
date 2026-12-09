@@ -241,3 +241,28 @@ test('comparison photos cover the complete card height without exposing a lower 
   }
   assert.match(css, /rgba\(246,241,233,\.64\) 81%/);
 });
+
+test('approved shared footer preserves the header logo and three phone widgets on every page', async () => {
+  for (const [index, html] of docs.entries()) {
+    const footer = html.match(/<footer[^>]*>[\s\S]*?<\/footer>/)?.[0];
+    assert.ok(footer);
+    assert.ok(footer.includes('src="' + prefix + 'assets/images/brand/logo-horizontal.webp"'));
+    assert.match(footer, /filter: url\(#footer-logo-white\)/);
+    assert.deepEqual(records(footer, 'data-phone-unused'), []);
+    const phoneLinks = [...footer.matchAll(/<a class="phone-link" href="tel:([^"]+)"/g)].map(m => m[1]);
+    assert.deepEqual(phoneLinks, ['+79772592295', '+79773242272', '+79855591980']);
+    for (const phone of ['+7 977 259-22-95', '+7 977 324-22-72', '+7 985 559 19 80']) assert.ok(footer.includes(phone));
+    assert.equal((footer.match(/class="phone-widget"/g) ?? []).length, 3);
+    assert.equal((footer.match(/class="footer-messenger"/g) ?? []).length, 3);
+    assert.doesNotMatch(footer, /mailto:|ВКонтакте|Instagram|href="https:\/\/t\.me/);
+    for (const label of ['Telegram', 'WhatsApp', 'MAX']) assert.ok(footer.includes('aria-label="' + label + ' — ссылка появится позже"'));
+    assert.ok(footer.includes('href="' + prefix + routes[index] + '" aria-current="page"'));
+    assert.match(footer, /Главная<\/a>/);
+    assert.match(footer, /button-footer/);
+    assert.match(footer, /© 2025 ELENIUM/);
+  }
+  const css = await read('dist/assets/css/components.css');
+  assert.match(css, /\.footer-grid\s*\{[^}]*grid-template-columns/);
+  assert.match(css, /\.site-footer \{[^}]*#261b17/);
+  assert.doesNotMatch(css, /\.footer-brand\s*\{[^}]*background:/);
+});
