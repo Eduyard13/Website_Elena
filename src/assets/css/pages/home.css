@@ -404,7 +404,7 @@
 /* Extend the same continuous canvas upward through the service directions.
    Both joins use the original approved high-resolution artwork, not enlarged thumbnails. */
 .works-reviews-unified > .directions-premium { background:transparent; }
-.works-reviews-unified > .works-premium::before { top:0; right:0; left:auto; width:min(51%,900px); aspect-ratio:1448/1086; transform:translateY(-40%); background-image:url('../../images/brand/works-reviews-ribbon-hd.webp'); background-size:contain; background-position:center; mask:linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 9%,#000 80%,transparent 100%); mask-composite:intersect; }
+.works-reviews-unified > .works-premium::before { top:0; right:0; left:auto; width:min(51%,900px); aspect-ratio:1448/1086; transform:translateY(-30%) scaleX(-1); background-image:url('../../images/brand/works-reviews-ribbon-hd.webp'); background-size:contain; background-position:center; mask:linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 9%,#000 80%,transparent 100%); mask-composite:intersect; }
 .works-reviews-unified > .works-premium .works-heading { grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); }
 .works-reviews-unified > .works-premium .works-heading h2 { margin-top:0; }
 @media (max-width:900px) {
