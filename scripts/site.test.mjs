@@ -284,3 +284,15 @@ test('premium reviews display only supplied client testimonials, grouped in page
   assert.equal(section.includes('data-review-controls'), source.length > 3);
   assert.match(await read('dist/assets/js/main.js'), /initReviews\(\)/);
 });
+
+test('approved reviews use original decorative fragments and compact independent rows', async () => {
+  const css = await read('dist/assets/css/pages/home.css');
+  const section = css.slice(css.indexOf('/* Approved compact ELENIUM testimonials.'));
+  assert.match(section, /grid-template-rows:auto auto/);
+  assert.doesNotMatch(section, /grid-template-rows:1fr 1fr|min-height:400px/);
+  for (const asset of ['reviews-ribbon-top.webp','reviews-ribbon-bottom.webp','reviews-hair.webp']) {
+    assert.ok(section.includes(asset));
+    const bytes = await readFile(file('dist/assets/images/brand/' + asset));
+    assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
+  }
+});
