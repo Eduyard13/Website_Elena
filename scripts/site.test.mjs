@@ -522,8 +522,8 @@ test('coloring photo is the approved portrait, with full-height responsive frami
   const css = await read('dist/assets/css/pages/services.css');
   assert.match(css,/#okrashivanie \.service-visual-photo \{[^}]*min-height:calc\(26cqw \* 1920 \/ 1478\)/);
   assert.match(css,/#okrashivanie \.service-visual-photo \{[^}]*aspect-ratio:1478\/1920/);
-  assert.equal((docs[1].match(/coloring-card-hd\.webp/g) ?? []).length,1);
-  assert.ok(docs.slice(0,1).concat(docs.slice(2)).every(html=>!html.includes('coloring-card-hd.webp')));
+  assert.equal((docs[1].match(/\/coloring-card-hd\.webp/g) ?? []).length,1);
+  assert.ok(docs.slice(0,1).concat(docs.slice(2)).every(html=>!html.includes('/coloring-card-hd.webp')));
 });
 
 test('toning portrait uses approved image and responsive full-height proportions', async () => {
