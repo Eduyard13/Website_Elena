@@ -431,6 +431,12 @@ test('approved contacts page displays three shared phone numbers, original photo
   assert.match(section,/salon-02\.webp/);
   assert.match(section,/Записаться онлайн/);
   assert.match(section,/Построить маршрут/);
+  const externalMapLinks = [...section.matchAll(/<a\b[^>]*href="https:\/\/yandex\.ru\/maps\/\?[^"]+"[^>]*>/g)].map(match=>match[0]);
+  assert.equal(externalMapLinks.length,2);
+  for (const link of externalMapLinks) {
+    assert.match(link,/target="_blank"/);
+    assert.match(link,/rel="noopener noreferrer"/);
+  }
   assert.match(section,/href="https:\/\/dikidi\.ru\//);
   assert.doesNotMatch(section,/mailto:|ВКонтакте|Telegram/);
   const src = section.match(/<iframe src="([^"]+)"/)?.[1];
