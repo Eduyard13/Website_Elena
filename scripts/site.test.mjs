@@ -371,3 +371,17 @@ test('unified premium works gallery preserves 54 selected images in six collages
   assert.match(css,/\.works-slot-9 \{/);
   assert.match(css,/\.works-polaroid \{[^}]*transform:rotate/);
 });
+
+test('portfolio and testimonials share a seamless canvas and one crossing ribbon', async () => {
+  const block = docs[0].match(/<div class="works-reviews-unified">[\s\S]*?<\/section>\s*<section class="section reviews-premium"[\s\S]*?<\/section>\s*<\/div>/)?.[0];
+  assert.ok(block);
+  assert.match(block,/id="works"/);
+  assert.match(block,/id="otzyvy"/);
+  assert.equal(records(block,'data-works-page').length,6);
+  assert.equal(records(block,'data-review-page').length,3);
+  assert.ok(docs.slice(1).every(html=>!html.includes('works-reviews-unified')));
+  const css = await read('dist/assets/css/pages/home.css');
+  assert.match(css,/\.works-reviews-unified > \.reviews-premium \{ background:transparent; isolation:auto; overflow:visible;/);
+  assert.match(css,/\.works-reviews-unified > \.works-premium::after \{ content:none;/);
+  assert.match(css,/\.works-reviews-unified > \.reviews-premium::before \{[^}]*transform:translateY\(-50%\)/);
+});

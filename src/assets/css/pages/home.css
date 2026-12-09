@@ -389,3 +389,15 @@
   .works-bottom { padding-top:20px; }
 
 }
+
+/* One continuous ivory canvas for works and reviews; a single ribbon crosses the section boundary. */
+.works-reviews-unified { position:relative; isolation:isolate; overflow:hidden; background:radial-gradient(ellipse at 77% 0%,#f2d9bf85,transparent 34%),radial-gradient(ellipse at 100% 58%,#efd8bf66,transparent 40%),linear-gradient(115deg,#faeee4,#f9efe6 52%,#f8eadd); }
+.works-reviews-unified > .works-premium,
+.works-reviews-unified > .reviews-premium { background:transparent; isolation:auto; overflow:visible; }
+.works-reviews-unified > .works-premium::after { content:none; }
+.works-reviews-unified > .reviews-premium::before { top:0; right:0; left:auto; width:min(48%,820px); aspect-ratio:685/210; transform:translateY(-50%); background-image:url('../../images/brand/reviews-ribbon-top.webp'); background-size:100% 100%; mask:radial-gradient(ellipse at 50% 50%,#000 38%,#000e 55%,transparent 77%); }
+.works-reviews-unified > .works-premium::before,
+.works-reviews-unified > .reviews-premium::after { mask:radial-gradient(ellipse at 50% 50%,#000 40%,#000e 59%,transparent 79%); }
+@media (max-width:800px) {
+  .works-reviews-unified > .reviews-premium::before { width:min(65%,420px); opacity:.72; }
+}
