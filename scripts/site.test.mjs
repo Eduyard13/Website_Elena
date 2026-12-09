@@ -319,3 +319,10 @@ test('approved compact farewell is scoped to the home page and preserves both de
   assert.match(css,/\.studio-farewell \{ background:linear-gradient\(100deg/);
   assert.match(css,/\.studio-farewell-actions \.button-outline \{ border:1px solid #fff3e4/);
 });
+
+test('farewell doubles its intrinsic height while keeping content centered', async () => {
+  const css = await read('dist/assets/css/pages/home.css');
+  assert.match(css,/\.studio-farewell \{[^}]*padding-block:clamp\(32px,2\.7vw,56px\); display:grid; grid-template-rows:1fr 2fr 1fr/);
+  assert.match(css,/\.studio-farewell \.studio-farewell-inner \{ grid-row:2;/);
+  assert.match(css,/#ad9883 75%,#514236 100%\); padding-block:48px/);
+});

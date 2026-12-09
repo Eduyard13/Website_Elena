@@ -249,8 +249,8 @@
 @media (max-width:800px) { .review-feature blockquote,.review-feature .review-text { max-width:100%; } .review-feature::before { opacity:.42; } }
 
 /* Approved compact farewell: ivory-to-coffee transition into the dark footer. */
-.studio-farewell { background:linear-gradient(100deg,#f6e8d8 0%,#eddfcf 29%,#c9b8a5 53%,#95816d 73%,#514236 100%); padding-block:clamp(16px,1.35vw,28px); }
-.studio-farewell .studio-farewell-inner { width:min(calc(100% - 2 * clamp(16px,6vw,120px)),1800px); display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); align-items:center; gap:clamp(24px,4vw,82px); }
+.studio-farewell { background:linear-gradient(100deg,#f6e8d8 0%,#eddfcf 29%,#c9b8a5 53%,#95816d 73%,#514236 100%); padding-block:clamp(32px,2.7vw,56px); display:grid; grid-template-rows:1fr 2fr 1fr; }
+.studio-farewell .studio-farewell-inner { grid-row:2; width:min(calc(100% - 2 * clamp(16px,6vw,120px)),1800px); display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); align-items:center; gap:clamp(24px,4vw,82px); }
 .studio-farewell-copy { min-width:0; }
 .studio-farewell-copy h2 { font-size:clamp(36px,2.85vw,58px); line-height:1.04; font-weight:600; color:#3e3025; letter-spacing:-.018em; }
 .studio-farewell-copy p { margin-top:clamp(5px,.45vw,9px); font-size:clamp(14px,1.05vw,21px); line-height:1.4; color:#493b30; }
@@ -261,7 +261,7 @@
 .studio-farewell-actions .button-outline:hover { background:#4a3e34; border-color:#fff3e4; }
 .studio-farewell-actions .button:focus-visible { outline:2px solid #fff3e4; outline-offset:3px; box-shadow:0 0 0 5px #4a3e34; }
 @media (max-width:1000px) {
-  .studio-farewell { background:linear-gradient(155deg,#f6e8d8 0%,#eddfcf 45%,#ad9883 75%,#514236 100%); padding-block:24px; }
+  .studio-farewell { background:linear-gradient(155deg,#f6e8d8 0%,#eddfcf 45%,#ad9883 75%,#514236 100%); padding-block:48px; }
   .studio-farewell .studio-farewell-inner { grid-template-columns:minmax(0,1fr); gap:18px; }
   .studio-farewell .studio-farewell-actions { width:min(100%,560px); }
   .studio-farewell-actions .button-outline { background:#5a493a; }
