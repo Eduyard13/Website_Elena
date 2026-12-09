@@ -267,3 +267,14 @@ test('approved shared footer preserves the header logo and three phone widgets o
   assert.match(css, /\.site-footer \{[^}]*#261b17/);
   assert.doesNotMatch(css, /\.footer-brand\s*\{[^}]*background:/);
 });
+
+test('premium reviews display only supplied client testimonials, grouped in pages of three', async () => {
+  const source = await readJson('src/data/reviews.json');
+  const section = docs[0].match(/<section[^>]*id="otzyvy"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  assert.equal((section.match(/<blockquote>/g) ?? []).length, source.length);
+  assert.equal((section.match(/data-review-page="/g) ?? []).length, Math.ceil(source.length/3));
+  assert.ok(source.every(item => section.includes(escape(item.text)) && section.includes(escape(item.name))));
+  assert.equal(section.includes('data-review-controls'), source.length > 3);
+  assert.match(await read('dist/assets/js/main.js'), /initReviews\(\)/);
+});

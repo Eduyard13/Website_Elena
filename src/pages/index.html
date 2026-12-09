@@ -64,9 +64,12 @@
     <div class="social-row">{{socials}}</div>
   </div>
 </section>
-<section class="section frame" id="otzyvy">
-  <h2>Отзывы</h2>
-  <div class="reviews">{{reviews}}</div>
+<section class="section reviews-premium" id="otzyvy" aria-labelledby="reviews-title" data-reviews>
+  <div class="frame reviews-premium-frame">
+    <p class="reviews-kicker">О нас говорят</p>
+    <div class="reviews-heading"><h2 id="reviews-title">Отзывы</h2><p>Искренние впечатления<br>наших клиентов</p></div>
+    {{reviews}}
+  </div>
 </section>
 <section class="section cashmere" id="contacts">
   <div class="frame editorial">

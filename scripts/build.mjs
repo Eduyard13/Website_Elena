@@ -139,6 +139,15 @@ const lightbox = `<dialog id="lightbox" class="lightbox" aria-label="Просм�
   </div>
 </dialog>`;
 const ogPath = local(images.get('salon-03').src);
+const reviewPerson = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2Z"/></svg>';
+const reviewPages = Array.from({length: Math.ceil(reviews.length / 3)}, (_, index) => reviews.slice(index * 3, index * 3 + 3));
+const reviewMarkup = reviewPages.map((group, index) => {
+  const cards = group.map((review, i) => `<figure class="review-card${i === 0 ? ' review-feature' : ''}"><div class="review-quote" aria-hidden="true"><span>“</span><i></i></div><blockquote>${escape(review.text)}</blockquote><figcaption><span class="review-person">${reviewPerson}</span><span>${escape(review.name)}</span>${i === 0 ? '<i aria-hidden="true"></i><span class="review-close-quote" aria-hidden="true">”</span>' : ''}</figcaption></figure>`).join('');
+  const invite = group.length === 2 ? `<div class="review-card review-invite"><div class="review-quote" aria-hidden="true"><span>✧</span><i></i></div><h3>Ваше мнение важно</h3><p>Уже были в нашей студии? Будем рады узнать о ваших впечатлениях.</p><a class="review-contact" href="${prefix}kontakty/">Связаться со студией <span aria-hidden="true">↗</span></a></div>` : '';
+  return `<div class="review-page${group.length === 1 ? ' review-page-single' : ''}" data-review-page="${index}">${cards}${invite}</div>`;
+}).join('');
+const reviewControls = reviewPages.length > 1 ? `<div class="review-controls" data-review-controls hidden><div class="review-indicators"><span class="review-counter" aria-live="polite"><b data-review-current>01</b> / ${String(reviewPages.length).padStart(2, '0')}</span><div class="review-dots">${reviewPages.map((_, i) => `<button type="button" data-review-go="${i}" aria-label="Страница ${i+1}" aria-current="${i === 0 ? 'true' : 'false'}"></button>`).join('')}</div></div><div class="review-arrows"><button type="button" data-review-step="-1" aria-label="Предыдущие отзывы"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" data-review-step="1" aria-label="Следующие отзывы"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div>` : '';
+
 const common = {
   base: prefix, logo, salonName: escape(salon.name), headerBooking: booking('Записаться', 'button-header'),
   footerLogo: logo.replace('logo-horizontal.webp', 'logo-horizontal-white.webp'), footerPhones, footerMessengers,
@@ -160,7 +169,7 @@ const common = {
   directions, catalog,
   categoryLinks: services.groups.map(group => `<a href="#${group.id}">${escape(group.title)}</a>`).join(''),
   offer: escape(services.offer),
-  reviews: reviews.map(review => `<figure><blockquote>${escape(review.text)}</blockquote><figcaption>${escape(review.name)}</figcaption></figure>`).join(''),
+  reviews: reviewMarkup + reviewControls,
 };
 
 async function build() {
