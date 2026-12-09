@@ -491,6 +491,9 @@ test('approved champagne service cards keep all current rows, descriptions, anch
     } else if (id === 'ukladki') {
       assert.match(section,/class="service-visual service-visual-photo"><img src="[^"]*\/styling-card-hd\.webp" width="1803" height="1920"/);
       assert.equal((section.match(/<img\b/g) ?? []).length,1);
+    } else if (id === 'narashchivanie') {
+      assert.match(section,/class="service-visual service-visual-photo"><img src="[^"]*\/extension-card-hd\.webp" width="1920" height="1920"/);
+      assert.equal((section.match(/<img\b/g) ?? []).length,1);
     } else {
       assert.match(section,/class="service-visual" aria-hidden="true"><\/div>/);
       assert.doesNotMatch(section,/<img\b/);
@@ -560,4 +563,16 @@ test('styling portrait uses approved WebP with responsive full-height proportion
   assert.match(css,/#ukladki \.service-visual-photo \{[^}]*aspect-ratio:1803\/1920/);
   assert.equal((docs[1].match(/\/styling-card-hd\.webp/g) ?? []).length,1);
   assert.ok(docs.slice(0,1).concat(docs.slice(2)).every(html=>!html.includes('/styling-card-hd.webp')));
+});
+
+test('extension card keeps both halves of the approved square comparison visible', async () => {
+  const bytes = await readFile(file('dist/assets/images/services/extension-card-hd.webp'));
+  assert.equal(bytes.toString('ascii',8,12),'WEBP');
+  assert.equal(bytes.length,405412);
+  const css = await read('dist/assets/css/pages/services.css');
+  assert.match(css,/#narashchivanie \.service-visual-photo \{[^}]*min-height:26cqw/);
+  assert.match(css,/#narashchivanie \.service-visual-photo img \{ object-fit:contain/);
+  assert.match(css,/#narashchivanie \.service-visual-photo \{[^}]*aspect-ratio:1\/1/);
+  assert.equal((docs[1].match(/\/extension-card-hd\.webp/g) ?? []).length,1);
+  assert.ok(docs.slice(0,1).concat(docs.slice(2)).every(html=>!html.includes('/extension-card-hd.webp')));
 });

@@ -231,3 +231,23 @@
     mask-image:linear-gradient(to bottom,#000 0%,#000 96%,transparent 100%);
   }
 }
+
+/* Extensions: retain both halves of the square before/after comparison. */
+#narashchivanie .service-visual-photo {
+  min-height:26cqw;
+  background:none;
+  mask-image:linear-gradient(to right,#000 0%,#000 98%,transparent 100%);
+}
+#narashchivanie .service-visual-photo img { object-fit:contain; object-position:50% 50%; }
+@media (max-width:1100px) {
+  #narashchivanie .service-visual-photo { min-height:22cqw; }
+}
+@media (max-width:820px) {
+  #narashchivanie .service-visual-photo { min-height:29cqw; }
+}
+@media (max-width:450px) {
+  #narashchivanie .service-visual-photo {
+    height:auto; min-height:0; aspect-ratio:1/1;
+    mask-image:linear-gradient(to bottom,#000 0%,#000 99%,transparent 100%);
+  }
+}
