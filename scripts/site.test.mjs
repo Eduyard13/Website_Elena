@@ -229,7 +229,10 @@ test('color and toning cards use two flush crops without baked-in labels or a wh
   assert.match(css, /\.direction-comparison\s*\{[^}]*gap: 0/);
   assert.match(css, /\.direction-comparison-pane img\s*\{[^}]*aspect-ratio: 1/);
   assert.doesNotMatch(css, /--comparison-bottom-cut|clip-path: inset\(0 0 var\(--comparison-bottom-cut\)/);
-  assert.doesNotMatch(css, /--card-photo|mask-image|object-fit: contain/);
+  assert.doesNotMatch(css, /--card-photo|object-fit: contain/);
+  const directionRules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([,selector])=>/\.direction(?:s-premium|-comparison|-comparison-pane|\b)/.test(selector));
+  assert.ok(directionRules.length > 0);
+  for (const [,selector,declarations] of directionRules) assert.doesNotMatch(declarations, /mask-image/, selector);
   assert.ok(css.includes('--comparison-width: 202%'));
   assert.ok(css.includes('--comparison-width: 204%'));
 });
@@ -310,6 +313,7 @@ test('approved reviews use original decorative fragments and compact independent
 test('review artwork uses a high resolution source with proportional scaling', async () => {
   const css = await read('dist/assets/css/pages/home.css');
   assert.match(css, /reviews-hair-hd\.webp'\) right center \/ cover no-repeat/);
+  assert.match(css, /\.review-page:is\(\[data-review-page="0"\],\[data-review-page="1"\]\) \.review-feature::before\s*\{[^}]*mask-image:linear-gradient\(to right,transparent 0%/);
   const bytes = await readFile(file('dist/assets/images/brand/reviews-hair-hd.webp'));
   assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
   assert.ok(bytes.length > 20000);
