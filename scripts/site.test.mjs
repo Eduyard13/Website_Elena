@@ -637,3 +637,14 @@ test('haircuts retain six approved prices and compensate the removed row symmetr
   assert.match(css,/#strizhki \.service-price-panel\s*\{[^}]*align-self:center;[^}]*padding-block:calc\(clamp\(20px,2cqw,36px\) \+ var\(--removed-row-half\)\)/);
   assert.match(css,/#strizhki \.service-visual-photo\s*\{[^}]*min-height:calc\(26cqw \* 1\.19\)/);
 });
+
+test('coloring uses the four updated prices and retains the surcharge', async () => {
+  const section = docs[1].match(/<section class="service-section" id="okrashivanie"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  const expected = [['price-07',3500,'3 500 ₽'],['price-08',4000,'4 000 ₽'],['price-09',5000,'5 000 ₽'],['price-10',6000,'6 000 ₽']];
+  const data = await readJson('src/data/services.json');
+  assert.deepEqual(data.prices.filter(p=>p.category==='okrashivanie').map(p=>[p.id,p.priceRub,p.displayPrice]),expected);
+  assert.deepEqual(records(section,'data-price-id'),expected.map(p=>p[0]));
+  for (const [id,,price] of expected) assert.ok(section.match(new RegExp('<tr data-price-id="'+id+'">[^]*?<\/tr>'))?.[0].includes(price));
+  assert.ok(section.includes(data.surcharge));
+});
