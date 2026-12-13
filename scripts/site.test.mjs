@@ -19,7 +19,7 @@ const records = (html, attribute) => [...html.matchAll(new RegExp(attribute + '=
 
 test('thirteen assembled Russian pages with unique metadata and correct navigation', async () => {
   const built = (await readdir(file('dist'), { recursive: true })).filter(path => path.endsWith('.html')).sort();
-  assert.deepEqual(built, routes.map(route => route + 'index.html').sort());
+  assert.deepEqual(built, routes.map(route => route + 'index.html').concat('404.html').sort());
   const titles = docs.map(html => html.match(/<title>(.+)<\/title>/)?.[1]);
   assert.ok(titles.every(Boolean));
   assert.equal(new Set(titles).size, routes.length);
@@ -181,7 +181,7 @@ test('approved service cards retain the selected six images and destinations wit
   const media = await readJson('src/data/portfolio.json');
   assert.equal(cards.length, 6);
   for (const [i, card] of cards.entries()) {
-    assert.equal(card[1], prefix + 'uslugi/#' + slugs[i]);
+    assert.equal(card[1], prefix + 'uslugi/' + slugs[i] + '/');
     assert.ok(card[2].includes(prefix + media.find(img => img.id === ids[i]).src));
     assert.match(card[2], /class="direction-title"/);
     assert.match(card[2], /class="direction-arrow"/);
@@ -198,7 +198,7 @@ test('service cards are 28 percent taller with individual photo framing', async 
   assert.match(css, /aspect-ratio: 1\.15625/);
   assert.match(css, /transparent 63%/);
   for (const slug of ['strizhki','okrashivanie','tonirovanie','slozhnoe-okrashivanie','ukladki','narashchivanie']) {
-    assert.ok(css.includes('[href$="#' + slug + '"]'));
+    assert.ok(css.includes('[href$="/' + slug + '/"]'));
   }
   assert.match(css, /object-fit: cover/);
   assert.doesNotMatch(css, /img\[src\$="\/stories-0[36]-small\.webp"\]/);
@@ -209,12 +209,12 @@ test('three requested lower service cards fill their full width without blurred 
   assert.match(css, /\.directions-premium \.direction img\s*\{[^}]*width: 100%; height: 100%; object-fit: cover/);
   const slugs = ['slozhnoe-okrashivanie','ukladki','narashchivanie'];
   for (const slug of slugs) {
-    const selector = '.directions-premium .direction[href$="#' + slug + '"]';
+    const selector = '.directions-premium .direction[href$="/' + slug + '/"]';
     assert.ok(css.includes(selector + ' img { object-position: center '));
     assert.ok(!css.includes(selector + '::before'));
     assert.ok(!css.includes(selector + ' { --card-photo'));
   }
-  assert.ok(!css.includes('.direction:is([href$="#tonirovanie"]'));
+  assert.ok(!css.includes('.direction:is([href$="/tonirovanie/"]'));
 });
 
 test('color and toning cards use two flush crops without baked-in labels or a white divider', async () => {
@@ -240,7 +240,7 @@ test('color and toning cards use two flush crops without baked-in labels or a wh
 test('comparison photos cover the complete card height without exposing a lower strip or the embedded labels', async () => {
   const css = await read('dist/assets/css/pages/home.css');
   for (const [slug, labelStart] of [['okrashivanie', .90], ['tonirovanie', .90]]) {
-    const rule = css.split('.directions-premium .direction[href$="#' + slug + '"] {')[1].split('}')[0];
+    const rule = css.split('.directions-premium .direction[href$="/' + slug + '/"] {')[1].split('}')[0];
     const scale = Number(rule.match(/--comparison-width: ([\d.]+)%/)[1]) / 200;
     const lift = Number(rule.match(/--comparison-lift: ([\d.]+)%/)[1]) / 100;
     for (const ratio of [1.1328125, 1.15625]) {
@@ -535,7 +535,7 @@ test('haircut photo uses approved processed WebP, with responsive crop and no ot
   const css = await read('dist/assets/css/pages/services.css');
   assert.match(css,/#strizhki \.service-visual-photo img \{ object-fit:cover; object-position:50% 35%;/);
   assert.match(css,/#strizhki \.service-visual-photo \{[^}]*aspect-ratio:1580\/1920/);
-  assert.equal((docs[1].match(/haircut-card-hd\.webp/g) ?? []).length,1);
+  assert.equal((records(docs[1], 'src').join(" ").match(/haircut-card-hd\.webp/g) ?? []).length,1);
   assert.ok([docs[0], docs[2]].every(html=>!html.includes('haircut-card-hd.webp')));
 });
 
@@ -546,7 +546,7 @@ test('coloring photo is the approved portrait, with full-height responsive frami
   const css = await read('dist/assets/css/pages/services.css');
   assert.match(css,/#okrashivanie \.service-visual-photo \{[^}]*min-height:calc\(26cqw \* 1920 \/ 1478\)/);
   assert.match(css,/#okrashivanie \.service-visual-photo \{[^}]*aspect-ratio:1478\/1920/);
-  assert.equal((docs[1].match(/\/coloring-card-hd\.webp/g) ?? []).length,1);
+  assert.equal((records(docs[1], 'src').join(" ").match(/\/coloring-card-hd\.webp/g) ?? []).length,1);
   assert.ok([docs[0], docs[2]].every(html=>!html.includes('/coloring-card-hd.webp')));
 });
 
@@ -557,7 +557,7 @@ test('toning portrait uses approved image and responsive full-height proportions
   const css = await read('dist/assets/css/pages/services.css');
   assert.match(css,/#tonirovanie \.service-visual-photo \{[^}]*min-height:calc\(26cqw \* 1920 \/ 1370\)/);
   assert.match(css,/#tonirovanie \.service-visual-photo \{[^}]*aspect-ratio:1370\/1920/);
-  assert.equal((docs[1].match(/toning-card-hd\.webp/g) ?? []).length,1);
+  assert.equal((records(docs[1], 'src').join(" ").match(/toning-card-hd\.webp/g) ?? []).length,1);
   assert.ok([docs[0], docs[2]].every(html=>!html.includes('toning-card-hd.webp')));
 });
 
@@ -568,7 +568,7 @@ test('complex coloring portrait preserves approved photo and responsive proporti
   const css = await read('dist/assets/css/pages/services.css');
   assert.match(css,/#slozhnoe-okrashivanie \.service-visual-photo \{[^}]*min-height:calc\(26cqw \* 1920 \/ 1365\)/);
   assert.match(css,/#slozhnoe-okrashivanie \.service-visual-photo \{[^}]*aspect-ratio:1365\/1920/);
-  assert.equal((docs[1].match(/complex-coloring-card-hd\.webp/g) ?? []).length,1);
+  assert.equal((records(docs[1], 'src').join(" ").match(/complex-coloring-card-hd\.webp/g) ?? []).length,1);
   assert.ok([docs[0], docs[2]].every(html=>!html.includes('complex-coloring-card-hd.webp')));
 });
 
@@ -579,7 +579,7 @@ test('styling portrait uses approved WebP with responsive full-height proportion
   const css = await read('dist/assets/css/pages/services.css');
   assert.match(css,/#ukladki \.service-visual-photo \{[^}]*min-height:calc\(26cqw \* 1920 \/ 1803\)/);
   assert.match(css,/#ukladki \.service-visual-photo \{[^}]*aspect-ratio:1803\/1920/);
-  assert.equal((docs[1].match(/\/styling-card-hd\.webp/g) ?? []).length,1);
+  assert.equal((records(docs[1], 'src').join(" ").match(/\/styling-card-hd\.webp/g) ?? []).length,1);
   assert.ok([docs[0], docs[2]].every(html=>!html.includes('/styling-card-hd.webp')));
 });
 
@@ -591,7 +591,7 @@ test('extension card keeps both halves of the approved square comparison visible
   assert.match(css,/#narashchivanie \.service-visual-photo \{[^}]*min-height:26cqw/);
   assert.match(css,/#narashchivanie \.service-visual-photo img \{ object-fit:contain/);
   assert.match(css,/#narashchivanie \.service-visual-photo \{[^}]*aspect-ratio:1\/1/);
-  assert.equal((docs[1].match(/\/extension-card-hd\.webp/g) ?? []).length,1);
+  assert.equal((records(docs[1], 'src').join(" ").match(/\/extension-card-hd\.webp/g) ?? []).length,1);
   assert.ok([docs[0], docs[2]].every(html=>!html.includes('/extension-card-hd.webp')));
 });
 
@@ -705,11 +705,12 @@ test('each catalog card opens its category with the same prices, artwork and boo
     assert.ok(html.includes('<h1>' + escape(group.title) + '</h1>'));
     assert.equal(html.includes(surcharge), group.id === 'okrashivanie');
     assert.doesNotMatch(html, /Барбер мужские стрижки|price-25/);
-    const schema = JSON.parse(html.match(/application\/ld\+json">(.+?)<\/script>/)[1]);
+    const graph = JSON.parse(html.match(/application\/ld\+json">(.+?)<\/script>/)[1]);
+    const schema = graph['@graph'].find(node => node['@type'] === 'Service');
     assert.equal(schema.name, group.title);
     const entries = prices.filter(price => price.category === group.id);
     assert.deepEqual(records(html, 'data-price-id'), entries.map(price => price.id));
-    assert.deepEqual(schema.offers.map(offer => offer.price ?? null), entries.map(price => price.priceRub));
+    assert.deepEqual(schema.offers.map(offer => graph['@graph'].find(n => n['@id'] === offer['@id']).price), entries.map(price => price.priceRub));
     for (const entry of entries) {
       const row = html.split('data-price-id="' + entry.id + '"')[1].split('</article>')[0];
       for (const value of [entry.name, entry.description, entry.displayPrice, booking]) assert.ok(row.includes(escape(value)));

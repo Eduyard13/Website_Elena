@@ -3,13 +3,32 @@
 <title>{{title}}</title>
 <meta name="description" content="{{description}}">
 {{seo}}
+{{integrations}}
+<link rel="preload" href="{{base}}assets/fonts/cormorant-garamond-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{base}}assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:site_name" content="ELENIUM BEAUTY STUDIO">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{description}}">
 <meta property="og:image" content="{{ogImage}}">
-<link rel="icon" href="{{base}}assets/images/brand/favicon.webp" type="image/webp">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ogAlt}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{title}}">
+<meta name="twitter:description" content="{{description}}">
+<meta name="twitter:image" content="{{ogImage}}">
+<meta name="twitter:image:alt" content="{{ogAlt}}">
+<link rel="icon" href="{{base}}favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="{{base}}favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="{{base}}favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="{{base}}favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="{{base}}favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="{{base}}apple-touch-icon.png">
+<link rel="manifest" href="{{base}}site.webmanifest">
 {{styles}}
 <script type="module" src="{{base}}assets/js/cookies.js"></script>
 <script type="module" src="{{base}}assets/js/main.js"></script>
-<script type="application/ld+json">{{structuredData}}</script>
+{{structuredData}}

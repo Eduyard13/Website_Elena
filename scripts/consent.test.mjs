@@ -15,7 +15,7 @@ const server = createServer(async (req, res) => {
     const data = await readFile(target);
     res.writeHead(200, { 'Content-Type': types[extname(target)] ?? 'application/octet-stream' }).end(data);
   } catch {
-    res.writeHead(404).end();
+    res.writeHead(404, { 'Content-Type': types['.html'] }).end(await readFile(resolve(dist,'404.html')));
   }
 });
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' });
@@ -128,8 +128,82 @@ try {
   assert.equal(max.url(), await page.locator('.hero-book').getAttribute('href'));
   assert.equal(page.url(),root);
   assert.equal(await max.evaluate(() => window.opener),null);
+  await page.locator('.menu-toggle').click();
+  await page.waitForSelector('#mobile-menu[open]');
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => document.activeElement.matches('.menu-toggle'));
+  await page.locator('[data-gallery="interior"]').first().click();
+  const first = await page.locator('#lightbox img').getAttribute('src');
+  await page.keyboard.press('ArrowRight');
+  assert.notEqual(await page.locator('#lightbox img').getAttribute('src'), first);
+  await page.keyboard.press('Escape');
+  for (let i = 0; i < 7; i++) {
+    await page.locator('[data-review-go="' + i + '"]').click();
+    assert.ok(await page.locator('[data-review-page="' + i + '"]').isVisible());
+  }
+  for (const route of routes) {
+    await noJs.goto(root + route);
+    assert.ok(await noJs.locator('h1').isVisible());
+    assert.ok(await noJs.locator('footer a[href^="https://max.ru/"]').first().isVisible());
+  }
+  const errorPage = await page.goto(root + 'missing/route/');
+  assert.equal(errorPage.status(),404);
+  assert.equal(await page.locator('h1').textContent(), 'Страница не найдена');
+  assert.deepEqual(failures.splice(0), [root + 'missing/route/']);
+  for (const width of [320,390,768,1440,1920]) {
+    await page.setViewportSize({width,height:844});
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+
+  // Isolated browser fixture. No counter is configured in the release or contacted here.
+  const metrics = await browser.newContext();
+  const outgoing = [];
+  await metrics.route('**/*', async route => {
+    const url = route.request().url();
+    if (!url.startsWith(root)) {
+      outgoing.push(url);
+      return route.fulfill({ contentType: 'application/javascript', body: '/* intercepted */' });
+    }
+    if (!url.startsWith(contacts)) return route.continue();
+    const response = await route.fetch();
+    const body = (await response.text())
+      .replace('</head>', '<meta name="metrika-id" content="1"></head>')
+      .replace('</label>', '</label><label hidden><input type="checkbox" id="analytics-permission">Analytics</label>');
+    return route.fulfill({response, body});
+  });
+  const testPage = await metrics.newPage();
+  testPage.setDefaultTimeout(5000);
+  await testPage.goto(contacts + '?private=secret');
+  await testPage.locator('[data-choice="deny"]').click();
+  await testPage.reload();
+  await testPage.locator('footer [data-settings]').click();
+  assert.equal(await testPage.locator('#analytics-permission').isChecked(),false);
+  assert.deepEqual(outgoing, []);
+  await testPage.locator('#analytics-permission').check();
+  await testPage.locator('[data-save]').click();
+  await testPage.waitForFunction(() => window.ym?.a.length === 2);
+  assert.equal(await testPage.locator('iframe').count(),0);
+  const calls = await testPage.evaluate(() => {
+    document.addEventListener('click', e => e.preventDefault(), { once:true });
+    document.querySelector('.contact-book').click();
+    return window.ym.a;
+  });
+  assert.equal(calls[2][2],'max_booking');
+  assert.doesNotMatch(JSON.stringify(calls), /secret|max\.ru/);
+  await testPage.locator('footer [data-settings]').click();
+  await testPage.locator('#analytics-permission').uncheck();
+  await Promise.all([testPage.waitForEvent('load'), testPage.locator('[data-save]').click()]);
+  assert.equal(await testPage.evaluate(() => typeof window.ym), 'undefined');
+  const disabled = await metrics.newPage();
+  await disabled.addInitScript(() => Object.defineProperty(window, 'localStorage', {
+    get() { throw new DOMException('Blocked','SecurityError'); },
+  }));
+  await disabled.goto(contacts);
+  await disabled.waitForSelector('.storage-warning');
+  assert.deepEqual(outgoing, ['https://mc.yandex.ru/metrika/tag.js']);
+  await metrics.close();
   assert.deepEqual(failures, []);
-  console.log('13 routes, 65 viewport checks, network, denial, permission, revocation, storage sync, invalid and blocked storage, no JS passed');
+  console.log('13 routes + 404, 70 viewport checks, menu, gallery, reviews, isolated analytics, network, denial, permission, revocation, storage sync, invalid and blocked storage, no JS passed');
 } finally {
   await browser.close();
   server.close();

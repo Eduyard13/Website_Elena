@@ -15,6 +15,7 @@
   <p id="settings-description">Браузер запоминает только версию настроек и ваш выбор. Это позволяет сохранить и отказ, и разрешение.</p>
   <label><input type="checkbox" id="maps-permission" aria-describedby="maps-description"> Встроенные Яндекс Карты</label>
   <p id="maps-description">Если разрешить загрузку карты на странице контактов, Яндекс может получить IP-адрес и сведения о браузере. Отзыв разрешения отключит карту.</p>
+  {{analyticsSettings}}
   <a href="{{base}}privacy/cookies/">Политика cookies</a>
   <div class="cookie-actions">
     <button type="button" class="button" data-save>Сохранить выбор</button>
@@ -22,3 +23,14 @@
   </div>
 </dialog>
 <p class="storage-warning" role="status" hidden>Браузер не сохраняет выбор. Встроенная карта отключена. <button type="button" class="cookie-link">Закрыть</button></p>
+<script>
+  // Reserve the first-visit notice before main is laid out. Only cookies.js can grant access.
+  try {
+    if (localStorage.getItem('elenium-cookie-consent-v1') === null) {
+      document.querySelector('.cookie-notice').hidden = false;
+      document.querySelector('.cookie-notice [data-settings]').hidden = false;
+    }
+  } catch {
+    document.querySelector('.storage-warning').hidden = false;
+  }
+</script>
