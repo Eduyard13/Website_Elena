@@ -80,7 +80,7 @@
     {
       "id": "ukladki",
       "title": "Укладки и уход",
-      "intro": "Укладка на брашинг. Наличие ухода «Холодный ботокс» уточняйте в студии.",
+      "intro": "Укладка на брашинг и локоны на горячий инструмент. Наличие ухода «Холодный ботокс» уточняйте в студии.",
       "examples": [
         "portfolio-04",
         "portfolio-06",
@@ -428,14 +428,26 @@
     {
       "id": "price-22",
       "name": "Укладка на брашинг",
-      "priceRub": 3000,
+      "priceRub": 2950,
       "sourceServicePriceRub": 3000,
       "sourceHomePrice": null,
-      "status": "source_price",
-      "displayPrice": "3 000 ₽",
+      "status": "approved_price",
+      "displayPrice": "2 950 ₽",
       "category": "ukladki",
       "cta": "booking",
       "description": "Укладываем волосы феном и круглой щёткой, задаём объём и направление кончиков."
+    },
+    {
+      "id": "price-26",
+      "name": "Укладка на горячий инструмент (локоны)",
+      "priceRub": 3490,
+      "sourceServicePriceRub": null,
+      "sourceHomePrice": null,
+      "status": "approved_price",
+      "displayPrice": "3 490 ₽",
+      "category": "ukladki",
+      "cta": "booking",
+      "description": "Создаём локоны с помощью горячего инструмента, подбирая форму и объём укладки."
     },
     {
       "id": "price-23",
