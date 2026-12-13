@@ -595,3 +595,13 @@ test('shared header displays two primary phone widgets and the same three brand 
   }
   for(const name of ['telegram','whatsapp','max']) assert.match(await read('dist/assets/images/brand/messenger-'+name+'.svg'),/<svg\b/);
 });
+
+test('header phones are horizontal and messenger SVGs match EcoStar originals', async () => {
+  const css = await read('dist/assets/css/components.css');
+  assert.match(css,/\.header-phone\s*\{[^}]*display:flex;[^}]*flex-wrap:nowrap/);
+  assert.match(css,/\.header-phone \.phone-link\s*\{[^}]*font-size:clamp\(16px,1\.22vw,23px\)/);
+  for (const [name,sha] of [['whatsapp','eb2c2be82ed77040e5e65abe3d35c5157673eaa5'],['max','a19c0577708a9dd615881b9fb07dddaa38638931']]) {
+    const bytes=await readFile(file('dist/assets/images/brand/messenger-'+name+'.svg'));
+    assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),sha);
+  }
+});
