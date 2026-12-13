@@ -1,8 +1,8 @@
 {
   "brand": "ELENIUM BEAUTY STUDIO",
   "name": "Студия красоты Елены Крупской",
-  "phone": "+7 (985) 559-19-80",
-  "tel": "+79855591980",
+  "phone": "+7 977 259-22-95",
+  "tel": "+79772592295",
   "address": "г. Химки, Молодёжный проезд, д. 6",
   "hours": "С 10:00 до 22:00",
   "email": "ekrupskaya.ru@gmail.com",
@@ -64,5 +64,18 @@
       "label": "MAX",
       "url": "https://max.ru/u/f9LHodD0cOJRZ9j-V3-QkEPRJiQvhXpuY6qiM0S_DYK4fbptgETnXPiE6CM"
     }
-  ]
+  ],
+  "openingHours": {
+    "days": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ],
+    "opens": "10:00",
+    "closes": "22:00"
+  }
 }
