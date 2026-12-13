@@ -310,11 +310,11 @@
     {
       "id": "price-14",
       "name": "Сложное окрашивание (короткие)",
-      "priceRub": 10500,
+      "priceRub": 8590,
       "sourceServicePriceRub": 10500,
       "sourceHomePrice": "10500 ₽",
-      "status": "source_price",
-      "displayPrice": "10 500 ₽",
+      "status": "approved_price",
+      "displayPrice": "8 590 ₽",
       "category": "slozhnoe-okrashivanie",
       "cta": "booking",
       "examples": [
@@ -325,11 +325,11 @@
     {
       "id": "price-15",
       "name": "Сложное окрашивание (средние)",
-      "priceRub": 15000,
+      "priceRub": 11590,
       "sourceServicePriceRub": 15000,
       "sourceHomePrice": "15000 ₽",
-      "status": "source_price",
-      "displayPrice": "15 000 ₽",
+      "status": "approved_price",
+      "displayPrice": "11 590 ₽",
       "category": "slozhnoe-okrashivanie",
       "cta": "booking",
       "examples": [
@@ -340,11 +340,11 @@
     {
       "id": "price-16",
       "name": "Сложное окрашивание (длинные)",
-      "priceRub": 18000,
+      "priceRub": 13590,
       "sourceServicePriceRub": 18000,
       "sourceHomePrice": "18000 ₽",
-      "status": "source_price",
-      "displayPrice": "18 000 ₽",
+      "status": "approved_price",
+      "displayPrice": "13 590 ₽",
       "category": "slozhnoe-okrashivanie",
       "cta": "booking",
       "examples": [
@@ -355,11 +355,11 @@
     {
       "id": "price-17",
       "name": "Обесцвечивание чёлки + тонирование",
-      "priceRub": 7500,
+      "priceRub": 7490,
       "sourceServicePriceRub": 7500,
       "sourceHomePrice": "7500 ₽",
-      "status": "source_price",
-      "displayPrice": "7 500 ₽",
+      "status": "approved_price",
+      "displayPrice": "7 490 ₽",
       "category": "slozhnoe-okrashivanie",
       "cta": "booking",
       "examples": [
@@ -371,11 +371,11 @@
     {
       "id": "price-18",
       "name": "Обесцвечивание чёлки, висков + тонирование",
-      "priceRub": 8500,
+      "priceRub": 8490,
       "sourceServicePriceRub": 8500,
       "sourceHomePrice": "8500 ₽",
-      "status": "source_price",
-      "displayPrice": "8 500 ₽",
+      "status": "approved_price",
+      "displayPrice": "8 490 ₽",
       "category": "slozhnoe-okrashivanie",
       "cta": "booking",
       "description": "Выделяем пряди у лица и тонируем их в согласованный цвет."
@@ -440,11 +440,11 @@
     {
       "id": "price-23",
       "name": "Выход из чёрного за один день (до 8 часов)",
-      "priceRub": 20000,
+      "priceRub": 15490,
       "sourceServicePriceRub": 20000,
       "sourceHomePrice": null,
-      "status": "source_price",
-      "displayPrice": "20 000 ₽",
+      "status": "approved_price",
+      "displayPrice": "15 490 ₽",
       "category": "slozhnoe-okrashivanie",
       "cta": "booking",
       "examples": [
