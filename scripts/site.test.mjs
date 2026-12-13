@@ -25,7 +25,7 @@ test('three assembled Russian pages with unique metadata and correct navigation'
     assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1);
     assert.equal((html.match(/aria-current="page"/g) ?? []).length, 3);
     assert.ok(html.includes('href="' + prefix + routes[index] + '" aria-current="page"'));
-    assert.ok(html.includes('+7 (985) 559-19-80'));
+    assert.ok(html.includes('+7 985 559-19-80'));
     assert.ok(html.includes('г. Химки, Молодёжный проезд, д. 6'));
     assert.ok(html.includes('С 10:00 до 22:00'));
     if (index === 2) assert.doesNotMatch(html, /mailto:|ekrupskaya\.ru@gmail\.com/);
@@ -575,4 +575,23 @@ test('extension card keeps both halves of the approved square comparison visible
   assert.match(css,/#narashchivanie \.service-visual-photo \{[^}]*aspect-ratio:1\/1/);
   assert.equal((docs[1].match(/\/extension-card-hd\.webp/g) ?? []).length,1);
   assert.ok(docs.slice(0,1).concat(docs.slice(2)).every(html=>!html.includes('/extension-card-hd.webp')));
+});
+
+test('shared header displays two primary phone widgets and the same three brand icons as footer', async () => {
+  for (const html of docs) {
+    const header = html.match(/<header[^>]*>[\s\S]*?<\/header>/)?.[0];
+    const footer = html.match(/<footer[^>]*>[\s\S]*?<\/footer>/)?.[0];
+    assert.ok(header && footer);
+    assert.deepEqual([...header.matchAll(/<a class="phone-link" href="tel:([^"]+)"/g)].map(m=>m[1]),['+79772592295','+79773242272']);
+    assert.doesNotMatch(header,/559-19-80|79855591980|button-header|Записаться/);
+    const icons = ['telegram','whatsapp','max'].map(id=>prefix+'assets/images/brand/messenger-'+id+'.svg');
+    for (const [part,place] of [[header,'header'],[footer,'footer']]) {
+      assert.equal((part.match(new RegExp('class="'+place+'-messenger"','g'))??[]).length,3);
+      assert.deepEqual(records(part,'src').filter(src=>src.includes('/messenger-')),icons);
+      for (const label of ['Telegram','WhatsApp','MAX']) assert.ok(part.includes('aria-label="'+label+' — ссылка появится позже"'));
+      assert.doesNotMatch(part,new RegExp('<a class="'+place+'-messenger"'));
+    }
+    assert.match(footer,/button-footer/);
+  }
+  for(const name of ['telegram','whatsapp','max']) assert.match(await read('dist/assets/images/brand/messenger-'+name+'.svg'),/<svg\b/);
 });

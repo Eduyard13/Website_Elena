@@ -133,3 +133,31 @@ a.footer-messenger:hover { color: #fff3d4; }
 }
 .phone-widget { position: relative; }
 .copy-field { position: fixed; inset: 0 auto auto 0; opacity: 0; width: 1px; height: 1px; }
+
+/* Shared full-color messenger artwork and the two primary header telephones. */
+.site-header .header-inner { width:min(calc(100% - 2 * var(--edge)),1800px); grid-template-columns:minmax(0,1fr) auto minmax(0,1.3fr); gap:clamp(12px,2vw,32px); }
+.header-phone { display:grid; gap:0; flex:none; }
+.header-phone .phone-link { min-height:32px; font-size:clamp(.85rem,1.02vw,1.12rem); font-variant-numeric:tabular-nums; }
+.header-phone .phone-link svg { width:18px; height:18px; flex:none; }
+.header-messengers { display:flex; align-items:center; gap:clamp(8px,1vw,18px); flex:none; }
+.header-messenger { display:grid; place-items:center; width:clamp(32px,2.4vw,46px); min-height:44px; text-decoration:none; }
+.header-messenger img,.footer-messenger img { display:block; object-fit:contain; width:100%; height:auto; aspect-ratio:1; }
+.footer-messenger img { width:clamp(30px,2.4vw,46px); }
+a.header-messenger:hover img,a.footer-messenger:hover img { filter:brightness(1.08); }
+@media (max-width:1100px) {
+  .site-header .header-inner { grid-template-columns:minmax(0,1fr) auto; }
+}
+@media (max-width:767px) {
+  .site-header .header-inner { grid-template-columns:minmax(0,1fr) auto auto; column-gap:8px; row-gap:0; padding-block:6px; min-height:0; }
+  .site-header.compact .header-inner { min-height:0; }
+  .header-actions { display:contents; }
+  .header-messengers { grid-column:2; grid-row:1; gap:5px; }
+  .header-messenger { width:30px; min-height:44px; }
+  .menu-toggle { grid-column:3; grid-row:1; }
+  .header-phone { grid-column:1/-1; grid-row:2; display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 10px; }
+  .header-phone .phone-link { font-size:clamp(.73rem,3.2vw,.95rem); min-height:30px; gap:4px; }
+  .header-phone .phone-link svg { width:14px; height:14px; }
+  .header-phone .phone-widget:first-child .phone-panel { left:0; right:auto; }
+  .site-header:not(.navigation-ready) .primary-nav { grid-row:3; }
+  html { scroll-padding-top:calc(var(--header-height) + 60px); }
+}

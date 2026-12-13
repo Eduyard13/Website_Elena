@@ -58,19 +58,22 @@ const footerPhones = salon.footerPhones.map((contact, index) => {
   if (!/^\+\d+$/.test(contact.tel)) throw new Error('Invalid footer telephone');
   return phoneWidget('footer-phone-' + (index + 1), contact);
 }).join('');
-const footerIcons = {
-  telegram: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14 29 4 24 28l-8-7-5 5-2-9-6-3Z M9 17 24 9 16 21"/></svg>',
-  whatsapp: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 4 29l6-2a13 13 0 1 0-4-3Z"/><path d="M12 9c-1-1-3 0-3 3 0 5 6 11 11 11 2 0 4-2 3-3l-4-2-2 2c-3-1-5-3-6-6l2-2-1-3Z"/></svg>',
-  max: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 24 4 29l7-2a13 13 0 1 0-5-3Z"/><path d="M10 22v-6a6 6 0 0 1 12 0v6M16 17v5"/></svg>',
-};
-const footerMessengers = '<div class="footer-messengers" aria-label="Мессенджеры">' + salon.footerMessengers.map(item => {
-  const icon = footerIcons[item.id];
-  if (!icon) throw new Error('Unknown footer messenger');
-  const label = escape(item.label);
-  return item.url
-    ? `<a class="footer-messenger" href="${external(item.url)}" aria-label="${label}" title="${label}">${icon}</a>`
-    : `<span class="footer-messenger" role="img" aria-label="${label} — ссылка появится позже" title="${label}">${icon}</span>`;
-}).join('') + '</div>';
+const headerContacts = salon.footerPhones.slice(0, 2);
+const headerPhones = headerContacts.map((contact,index) => phoneWidget('header-phone-' + (index + 1), contact)).join('');
+const messengerAssets = { telegram: 'messenger-telegram.svg', whatsapp: 'messenger-whatsapp.svg', max: 'messenger-max.svg' };
+function messengerGroup(place) {
+  return `<div class="${place}-messengers" aria-label="Мессенджеры">` + salon.footerMessengers.map(item => {
+    const asset = messengerAssets[item.id];
+    if (!asset) throw new Error('Unknown messenger');
+    const label = escape(item.label);
+    const icon = `<img src="${local('assets/images/brand/' + asset)}" width="44" height="44" alt="" aria-hidden="true">`;
+    return item.url
+      ? `<a class="${place}-messenger" href="${external(item.url)}" aria-label="${label}" title="${label}">${icon}</a>`
+      : `<span class="${place}-messenger" role="img" aria-label="${label} — ссылка появится позже" title="${label}">${icon}</span>`;
+  }).join('') + '</div>';
+}
+const footerMessengers = messengerGroup('footer');
+const headerMessengers = messengerGroup('header');
 const channels = salon.booking.channels.filter(channel => channel.enabled && channel.verified);
 const bookingFallback = channels.length ? external(channels[0].url) : 'tel:' + salon.tel;
 function booking(label = 'Записаться онлайн', style = '') {
@@ -172,7 +175,7 @@ const reviewMarkup = reviewPages.map((group, index) => {
 const reviewControls = reviewPages.length > 1 ? `<div class="review-controls" data-review-controls hidden><div class="review-indicators"><span class="review-counter" aria-live="polite"><b data-review-current>01</b> / ${String(reviewPages.length).padStart(2, '0')}</span><div class="review-dots">${reviewPages.map((_, i) => `<button type="button" data-review-go="${i}" aria-label="Страница ${i+1}" aria-current="${i === 0 ? 'true' : 'false'}"></button>`).join('')}</div></div><div class="review-arrows"><button type="button" data-review-step="-1" aria-label="Предыдущие отзывы"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" data-review-step="1" aria-label="Следующие отзывы"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div>` : '';
 
 const common = {
-  base: prefix, logo, salonName: escape(salon.name), headerBooking: booking('Записаться', 'button-header'),
+  base: prefix, logo, salonName: escape(salon.name), headerPhones, headerMessengers,
   footerLogo: logo.replace('logo-horizontal.webp', 'logo-horizontal-white.webp'), footerPhones, footerMessengers,
   footerBooking: booking('Записаться', 'button-footer').replace('</a>', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>'), phone: phoneWidget('contact-phone-panel'), email, contactDetails,
   book: booking(), contactBook: booking('Записаться онлайн', 'contact-book'), contactPhones, socials, mapUrl, mapSearchUrl, mapEmbedUrl, address: escape(salon.address), hours: escape(salon.hours),
@@ -233,7 +236,8 @@ async function build() {
         : '<meta name="robots" content="noindex, nofollow">',
     };
     const body = render(await read('pages/' + page.path + 'index.html'), data);
-    const header = render(templates.header, { ...data, phone: phoneWidget('header-phone-panel'), ...(page.css === 'contacts' ? { contactDetails: `<address><p>${escape(salon.address)}</p><p>${escape(salon.hours)}</p>${salon.footerPhones.map(c => `<p><a href="tel:${c.tel}">${escape(c.phone)}</a></p>`).join('')}</address>` } : {}) });
+    const mobileHeaderDetails = `<address><p>${escape(salon.address)}</p><p>${escape(salon.hours)}</p>${headerContacts.map(c => `<p><a href="tel:${c.tel}">${escape(c.phone)}</a></p>`).join('')}${page.css === 'contacts' ? '' : '<p>' + email + '</p>'}</address>`;
+    const header = render(templates.header, { ...data, mobileHeaderDetails });
     const output = `<!doctype html>
 <html lang="ru">
 <head>
@@ -259,7 +263,7 @@ ${bookingDialog}
   await writeFile(resolve(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${production ? urls.map(url => '<url><loc>' + escape(url) + '</loc></url>').join('') : ''}</urlset>\n`);
 }
 
-const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8' };
+const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8' };
 async function preview(req, res) {
   try {
     const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
