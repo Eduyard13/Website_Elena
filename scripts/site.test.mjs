@@ -256,8 +256,7 @@ test('approved shared footer preserves the header logo and three phone widgets o
     for (const phone of ['+7 977 259-22-95', '+7 977 324-22-72', '+7 985 559-19-80']) assert.ok(footer.includes(phone));
     assert.equal((footer.match(/class="phone-widget"/g) ?? []).length, 3);
     assert.equal((footer.match(/class="footer-messenger"/g) ?? []).length, 3);
-    assert.doesNotMatch(footer, /mailto:|ВКонтакте|Instagram|href="https:\/\/t\.me/);
-    for (const label of ['Telegram', 'WhatsApp', 'MAX']) assert.ok(footer.includes('aria-label="' + label + ' — ссылка появится позже"'));
+    assert.doesNotMatch(footer, /mailto:|ВКонтакте|Instagram|ссылка появится позже/);
     assert.ok(footer.includes('href="' + prefix + routes[index] + '" aria-current="page"'));
     assert.match(footer, /Главная<\/a>/);
     assert.match(footer, /button-footer/);
@@ -588,8 +587,12 @@ test('shared header displays two primary phone widgets and the same three brand 
     for (const [part,place] of [[header,'header'],[footer,'footer']]) {
       assert.equal((part.match(new RegExp('class="'+place+'-messenger"','g'))??[]).length,3);
       assert.deepEqual(records(part,'src').filter(src=>src.includes('/messenger-')),icons);
-      for (const label of ['Telegram','WhatsApp','MAX']) assert.ok(part.includes('aria-label="'+label+' — ссылка появится позже"'));
-      assert.doesNotMatch(part,new RegExp('<a class="'+place+'-messenger"'));
+      const links = [...part.matchAll(/<a class="(?:header|footer)-messenger" href="([^"]+)" aria-label="([^"]+)"/g)];
+      assert.deepEqual(links.map(([, href, label]) => [label, href]), [
+        ['Telegram', 'https://t.me/avrrr25'],
+        ['WhatsApp', 'https://wa.me/79855591980'],
+        ['MAX', 'https://max.ru/u/f9LHodD0cOJRZ9j-V3-QkEPRJiQvhXpuY6qiM0S_DYK4fbptgETnXPiE6CM'],
+      ]);
     }
     assert.match(footer,/button-footer/);
   }
