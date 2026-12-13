@@ -91,20 +91,21 @@ test('all 54 verified images are reachable from the main page', async () => {
   }
 });
 
-test('the 25 prices and source conflict, disclaimer and reviews are preserved', async () => {
+test('the 27 approved prices, disclaimer and reviews are preserved', async () => {
   const data = await readJson('src/data/services.json');
   const reviews = await readJson('src/data/reviews.json');
   const priceIds = records(docs[1], 'data-price-id');
-  assert.equal(priceIds.length, 25);
+  assert.equal(priceIds.length, 27);
   assert.deepEqual(priceIds.sort(), data.prices.map(price => price.id).sort());
   for (const price of data.prices) {
     assert.ok(docs[1].includes(escape(price.name)), price.name);
     assert.ok(docs[1].includes(escape(price.displayPrice)), price.displayPrice);
   }
-  const conflict = data.prices.find(price => price.status === 'requires_confirmation');
-  assert.equal(conflict.priceRub, null);
-  assert.equal(conflict.sourceServicePriceRub, 15000);
-  assert.equal(conflict.sourceHomePrice, '12000 ₽');
+  assert.ok(data.prices.every(price => Number.isInteger(price.priceRub) && price.status === 'approved_price'));
+  const extension = data.prices.find(price => price.id === 'price-24');
+  assert.equal(extension.priceRub, 10490);
+  assert.equal(extension.sourceServicePriceRub, 15000);
+  assert.equal(extension.sourceHomePrice, '12000 ₽');
   assert.ok(docs[1].includes(data.surcharge));
   assert.ok(docs[1].includes(data.offer));
   assert.deepEqual(reviews.slice(0, 2).map(review => review.name), ['Юлия', 'Вера']);
@@ -468,7 +469,7 @@ test('approved services hero has the original decorative art, six working anchor
   assert.doesNotMatch(docs[1],/Примеры работ|service-examples|service-gallery|data-media-id=/);
   const data = await readJson('src/data/services.json');
   assert.deepEqual(records(section,'href'),data.groups.map(group=>'#'+group.id));
-  assert.equal(records(docs[1],'data-price-id').length,25);
+  assert.equal(records(docs[1],'data-price-id').length,27);
   for(const group of data.groups) assert.ok(docs[1].includes('id="'+group.id+'"'));
   const css = await read('dist/assets/css/pages/services.css');
   assert.match(css,/services-hero-gold-hair\.webp/);
@@ -668,6 +669,19 @@ test('styling offers both approved services and prices', async () => {
     const row = section.split('data-price-id="'+id+'"')[1].split('</tr>')[0];
     assert.ok(row.includes(name) && row.includes(price));
   }
+});
+
+test('extensions display all three approved services and prices', async () => {
+  const data = await readJson('src/data/services.json');
+  const expected = [['price-24','Наращивание волос',10490,'10 490 ₽'],['price-27','Капсуляция волос',3490,'3 490 ₽'],['price-28','Снятие капсул',4490,'4 490 ₽']];
+  assert.deepEqual(data.prices.filter(p=>p.category==='narashchivanie').map(p=>[p.id,p.name,p.priceRub,p.displayPrice]),expected);
+  const section = docs[1].split('id="narashchivanie"')[1].split('</section>')[0];
+  assert.deepEqual(records(section,'data-price-id'),expected.map(p=>p[0]));
+  for (const [id,name,,price] of expected) {
+    const row = section.split('data-price-id="'+id+'"')[1].split('</tr>')[0];
+    assert.ok(row.includes(name) && row.includes(price));
+  }
+  assert.doesNotMatch(section,/Уточнить стоимость/);
 });
 
 test('each catalog card opens its category with the same prices, artwork and booking', async () => {
