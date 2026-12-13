@@ -110,9 +110,12 @@ async function documentContent(document) {
 }
 
 const mapAddress = 'Россия, Московская область, ' + salon.address;
-const mapUrl = external('https://yandex.ru/maps/?mode=routes&rtext=~' + encodeURIComponent(mapAddress));
+const { latitude, longitude } = salon.mapCoordinates;
+if (!Number.isFinite(latitude) || !Number.isFinite(longitude) || Math.abs(latitude) > 90 || Math.abs(longitude) > 180) throw new Error('Invalid map coordinates');
+const mapPoint = longitude + ',' + latitude;
+const mapUrl = external('https://yandex.ru/maps/?mode=routes&rtext=~' + encodeURIComponent(latitude + ',' + longitude));
 const mapSearchUrl = external('https://yandex.ru/maps/?text=' + encodeURIComponent(mapAddress));
-const mapEmbedUrl = external('https://yandex.ru/map-widget/v1/?mode=search&text=' + encodeURIComponent(mapAddress) + '&z=17');
+const mapEmbedUrl = external('https://yandex.ru/map-widget/v1/?ll=' + encodeURIComponent(mapPoint) + '&pt=' + encodeURIComponent(mapPoint + ',pm2rdm') + '&z=17&l=map');
 const contactPhones = salon.footerPhones.map((contact,index) => phoneWidget('contact-phone-' + (index+1), contact)).join('');
 const socials = `<div class="social-links">${salon.socials.map(social =>
   `<a class="text-link" href="${external(social.url)}">${escape(social.label)} <span aria-hidden="true">↗</span></a>`).join('')}</div>`;
