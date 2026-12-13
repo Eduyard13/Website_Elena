@@ -449,12 +449,15 @@ test('approved contacts page displays three shared phone numbers, original photo
   const map = new URL(src.replaceAll('&amp;','&'));
   assert.equal(map.origin,'https://yandex.ru');
   assert.equal(map.pathname,'/map-widget/v1/');
-  assert.equal(map.searchParams.get('mode'),'search');
-  assert.ok(map.searchParams.get('text').includes(salon.address));
+  assert.equal(map.searchParams.get('ll'),'37.404911,55.899838');
+  assert.equal(map.searchParams.get('pt'),'37.404911,55.899838,pm2rdm');
+  assert.equal(map.searchParams.get('z'),'17');
   assert.ok(docs.slice(0,2).every(html=>!html.includes('class="contacts-premium"')));
   const css = await read('dist/assets/css/pages/contacts.css');
   assert.match(css,/works-reviews-ribbon-hd\.webp/);
   assert.match(css,/reviews-ribbon-silk\.svg/);
+  assert.ok(css.includes('width:100%; height:clamp(510px,36cqw,720px)'));
+  assert.ok(css.includes('.contacts-map iframe { height:680px; }'));
 });
 
 test('approved services hero has the original decorative art, six working anchors and no portfolio examples', async () => {
