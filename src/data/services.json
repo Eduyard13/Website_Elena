@@ -467,17 +467,41 @@
     {
       "id": "price-24",
       "name": "Наращивание волос",
-      "priceRub": null,
+      "priceRub": 10490,
       "sourceServicePriceRub": 15000,
       "sourceHomePrice": "12000 ₽",
-      "status": "requires_confirmation",
-      "displayPrice": "Уточнить стоимость",
+      "status": "approved_price",
+      "displayPrice": "10 490 ₽",
       "category": "narashchivanie",
-      "cta": "inquiry",
+      "cta": "booking",
       "examples": [
         "services-11"
       ],
-      "description": "Подбираем длину и объём прядей. Стоимость уточняйте в студии."
+      "description": "Подбираем длину и объём прядей с учётом желаемого результата."
+    },
+    {
+      "id": "price-27",
+      "name": "Капсуляция волос",
+      "priceRub": 3490,
+      "sourceServicePriceRub": null,
+      "sourceHomePrice": null,
+      "status": "approved_price",
+      "displayPrice": "3 490 ₽",
+      "category": "narashchivanie",
+      "cta": "booking",
+      "description": "Подготавливаем пряди и формируем капсулы для наращивания волос."
+    },
+    {
+      "id": "price-28",
+      "name": "Снятие капсул",
+      "priceRub": 4490,
+      "sourceServicePriceRub": null,
+      "sourceHomePrice": null,
+      "status": "approved_price",
+      "displayPrice": "4 490 ₽",
+      "category": "narashchivanie",
+      "cta": "booking",
+      "description": "Снимаем капсулы и наращённые пряди с учётом состояния собственных волос."
     }
   ],
   "extra": {
