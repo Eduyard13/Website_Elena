@@ -280,8 +280,13 @@ test('premium reviews display only supplied client testimonials, grouped in page
   assert.equal((section.match(/<blockquote>/g) ?? []).length, source.filter(item => item.kind !== 'summary').length);
   assert.equal((section.match(/class="review-text"/g) ?? []).length, source.filter(item => item.kind === 'summary').length);
   assert.equal((section.match(/Авито · Краткое содержание отзыва/g) ?? []).length, 7);
-  assert.equal(source.length, 9);
-  assert.equal((section.match(/data-review-go="/g) ?? []).length, 3);
+  assert.equal(source.length, 19);
+  assert.deepEqual(source.slice(0,2).map(item=>item.name), ['Юлия','Вера']);
+  assert.equal(source.slice(2,12).filter(item=>item.source==='Яндекс Карты').length,10);
+  assert.deepEqual(source.slice(2,12).map(item=>item.name), ['Марина','Эдуард','Daria','Анастасия','Татьяна','Верочка','Ирина','Светлана','Брамбл','Марина']);
+  assert.ok(source.slice(12).every(item=>item.source==='Авито' && item.kind==='summary'));
+  assert.equal(source.filter(item=>item.excerpt).length,1);
+  assert.equal((section.match(/data-review-go="/g) ?? []).length, 7);
   assert.equal((section.match(/data-review-step="/g) ?? []).length, 2);
   assert.ok(!section.includes('review-invite'));
   assert.equal((section.match(/data-review-page="/g) ?? []).length, Math.ceil(source.length/3));
@@ -383,7 +388,7 @@ test('portfolio and testimonials share a seamless canvas and one crossing ribbon
   assert.match(block,/id="works"/);
   assert.match(block,/id="otzyvy"/);
   assert.equal(records(block,'data-works-page').length,6);
-  assert.equal(records(block,'data-review-page').length,3);
+  assert.equal(records(block,'data-review-page').length,7);
   assert.ok(docs.slice(1).every(html=>!html.includes('works-reviews-unified')));
   const css = await read('dist/assets/css/pages/home.css');
   assert.match(css,/\.works-reviews-unified > \.reviews-premium \{ background:transparent; isolation:auto; overflow:visible;/);
