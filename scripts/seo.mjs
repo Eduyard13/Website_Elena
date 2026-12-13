@@ -13,6 +13,7 @@ export function graph(page, root, salon, services) {
   const business = add('BeautySalon', root + '#salon', {
     name: salon.brand, alternateName: salon.name, url: root,
     telephone: [salon.tel, ...salon.footerPhones.map(p => p.tel).filter(t => t !== salon.tel)],
+    ...(salon.openingHours ? { openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: salon.openingHours.days, opens: salon.openingHours.opens, closes: salon.openingHours.closes } } : {}),
     logo: root + 'assets/images/brand/logo-horizontal.webp',
     image: root + 'assets/images/salon/salon-03.webp',
     address: {

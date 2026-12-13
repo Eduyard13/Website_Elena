@@ -67,8 +67,10 @@ test('graph IDs, NAP, provider, prices, category paths and breadcrumb order', ()
     assert.equal(byType('BeautySalon').length, 1);
     const business = byType('BeautySalon')[0];
     assert.equal(business.telephone[0], data('salon').tel);
+    assert.equal(business.telephone[0], '+79772592295');
+    assert.deepEqual(business.openingHoursSpecification, { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'], opens: '10:00', closes: '22:00' });
     assert.equal('г. ' + business.address.addressLocality + ', ' + business.address.streetAddress, data('salon').address);
-    assert.doesNotMatch(JSON.stringify(nodes), /AggregateRating|Review|Product|priceRange|openingHours|sameAs|GeoCoordinates/);
+    assert.doesNotMatch(JSON.stringify(nodes), /AggregateRating|Review|Product|priceRange|sameAs|GeoCoordinates/);
     const group = groups.find(g => path === '/uslugi/' + g.id + '/');
     if (group) {
       const crumbs = byType('BreadcrumbList')[0].itemListElement;

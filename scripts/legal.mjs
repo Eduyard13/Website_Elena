@@ -1,12 +1,12 @@
 import { chromium } from 'playwright-core';
 
 export function renderDocument(source, prefix, escape) {
-  const links = /https:\/\/[\w./-]+[\w/]|\/privacy\/(?:consent\/|cookies\/)?|«Услуги и цены»|\+7 985 559-19-80/g;
+  const links = /https:\/\/[\w./-]+[\w/]|\/privacy\/(?:consent\/|cookies\/)?|«Услуги и цены»|\+7 \d{3} \d{3}-\d{2}-\d{2}/g;
   return source.trim().split(/\n+/).map(line => {
     const tag = line.startsWith('## ') ? 'h2' : 'p';
     const text = escape(line.replace(/^## /, '').replaceAll('`', '')).replace(links, label => {
       if (label.startsWith('https://')) return `<a href="${label}" target="_blank" rel="noopener noreferrer">${label}</a>`;
-      if (label.startsWith('+')) return `<a href="tel:+79855591980">${label}</a>`;
+      if (label.startsWith('+')) return `<a href="tel:${label.replace(/[^+\d]/g, '')}">${label}</a>`;
       const path = label.startsWith('/') ? label.slice(1) : 'uslugi/';
       return `<a href="${prefix + path}">${label}</a>`;
     });
