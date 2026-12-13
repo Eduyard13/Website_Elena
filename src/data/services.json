@@ -461,7 +461,7 @@
       "status": "requires_confirmation",
       "displayPrice": "Уточнить стоимость",
       "category": "narashchivanie",
-      "cta": "phone",
+      "cta": "inquiry",
       "examples": [
         "services-11"
       ],

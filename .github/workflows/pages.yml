@@ -28,6 +28,9 @@ jobs:
       - run: npm run build && npm test
         env:
           BASE_PATH: /Website_Elena/
+      - run: node scripts/consent.test.mjs
+        env:
+          BASE_PATH: /Website_Elena/
       - uses: actions/upload-artifact@v4
         with:
           name: elenium-preview

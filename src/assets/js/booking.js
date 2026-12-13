@@ -1,5 +1,3 @@
-import { openDialog } from './navigation.js';
-
 async function copyPhone(panel) {
   const number = panel.querySelector('span').textContent;
   try {
@@ -62,15 +60,4 @@ function initPhone(widget) {
 
 export function initBooking() {
   document.querySelectorAll('.phone-widget').forEach(initPhone);
-  const dialog = document.getElementById('booking-dialog');
-  if (!dialog) return;
-  document.querySelectorAll('[data-booking]').forEach(trigger => {
-    trigger.addEventListener('click', event => {
-      event.preventDefault();
-      openDialog(dialog, trigger);
-    });
-  });
-  dialog.addEventListener('click', event => {
-    if (event.target === dialog || event.target.closest('[data-close]')) dialog.close();
-  });
 }

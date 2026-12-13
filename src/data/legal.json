@@ -1,0 +1,42 @@
+[
+  {
+    "id": "privacy",
+    "path": "privacy/",
+    "label": "Политика конфиденциальности",
+    "heading": "Политика обработки персональных данных",
+    "description": "Как студия обрабатывает данные при посещении сайта и обращении к специалисту.",
+    "version": "ELENIUM-PRIVACY-1.0",
+    "approved": false,
+    "effectiveDate": null
+  },
+  {
+    "id": "consent",
+    "path": "privacy/consent/",
+    "label": "Согласие на обработку данных",
+    "heading": "Согласие на обработку персональных данных при обращении",
+    "description": "Когда и как оформляется отдельное согласие при обращении в студию через мессенджер.",
+    "version": "ELENIUM-PD-1.0",
+    "approved": false,
+    "effectiveDate": null
+  },
+  {
+    "id": "cookies",
+    "path": "privacy/cookies/",
+    "label": "Политика cookies",
+    "heading": "Политика использования cookies и технологий браузера",
+    "description": "Как разрешить или отключить встроенные Яндекс Карты и изменить выбор в браузере.",
+    "version": "ELENIUM-COOKIES-1.0",
+    "approved": false,
+    "effectiveDate": null
+  },
+  {
+    "id": "booking_rules",
+    "path": "booking-rules/",
+    "label": "Правила записи",
+    "heading": "Правила записи и оказания услуг",
+    "description": "Как договориться о визите к Елене Крупской в Химках, уточнить цену или перенести запись.",
+    "version": "ELENIUM-BOOKING-1.0",
+    "approved": false,
+    "effectiveDate": null
+  }
+]
