@@ -58,9 +58,13 @@ const footerPhones = salon.footerPhones.map((contact, index) => {
   if (!/^\+\d+$/.test(contact.tel)) throw new Error('Invalid footer telephone');
   return phoneWidget('footer-phone-' + (index + 1), contact);
 }).join('');
-const headerContacts = salon.footerPhones.slice(0, 2);
+const headerContacts = ['+79772592295', '+79855591980'].map(tel => {
+  const contact = salon.footerPhones.find(item => item.tel === tel);
+  if (!contact) throw new Error('Missing header telephone: ' + tel);
+  return contact;
+});
 const headerPhones = headerContacts.map((contact,index) => phoneWidget('header-phone-' + (index + 1), contact)).join('');
-const messengerAssets = { telegram: 'messenger-telegram.svg', whatsapp: 'messenger-whatsapp.svg', max: 'messenger-max.svg' };
+const messengerAssets = { telegram: 'messenger-telegram.svg', whatsapp: 'messenger-whatsapp-outline-eb2c2be.svg', max: 'messenger-max-gradient-a19c057.svg' };
 function messengerGroup(place) {
   return `<div class="${place}-messengers" aria-label="Мессенджеры">` + salon.footerMessengers.map(item => {
     const asset = messengerAssets[item.id];

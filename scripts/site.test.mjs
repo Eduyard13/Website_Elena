@@ -582,9 +582,9 @@ test('shared header displays two primary phone widgets and the same three brand 
     const header = html.match(/<header[^>]*>[\s\S]*?<\/header>/)?.[0];
     const footer = html.match(/<footer[^>]*>[\s\S]*?<\/footer>/)?.[0];
     assert.ok(header && footer);
-    assert.deepEqual([...header.matchAll(/<a class="phone-link" href="tel:([^"]+)"/g)].map(m=>m[1]),['+79772592295','+79773242272']);
-    assert.doesNotMatch(header,/559-19-80|79855591980|button-header|Записаться/);
-    const icons = ['telegram','whatsapp','max'].map(id=>prefix+'assets/images/brand/messenger-'+id+'.svg');
+    assert.deepEqual([...header.matchAll(/<a class="phone-link" href="tel:([^"]+)"/g)].map(m=>m[1]),['+79772592295','+79855591980']);
+    assert.doesNotMatch(header,/324-22-72|79773242272|button-header|Записаться/);
+    const icons = ['telegram.svg','whatsapp-outline-eb2c2be.svg','max-gradient-a19c057.svg'].map(name=>prefix+'assets/images/brand/messenger-'+name);
     for (const [part,place] of [[header,'header'],[footer,'footer']]) {
       assert.equal((part.match(new RegExp('class="'+place+'-messenger"','g'))??[]).length,3);
       assert.deepEqual(records(part,'src').filter(src=>src.includes('/messenger-')),icons);
@@ -593,15 +593,21 @@ test('shared header displays two primary phone widgets and the same three brand 
     }
     assert.match(footer,/button-footer/);
   }
-  for(const name of ['telegram','whatsapp','max']) assert.match(await read('dist/assets/images/brand/messenger-'+name+'.svg'),/<svg\b/);
+  for(const name of ['telegram','whatsapp-outline-eb2c2be','max-gradient-a19c057']) assert.match(await read('dist/assets/images/brand/messenger-'+name+'.svg'),/<svg\b/);
 });
 
 test('header phones are horizontal and messenger SVGs match EcoStar originals', async () => {
   const css = await read('dist/assets/css/components.css');
   assert.match(css,/\.header-phone\s*\{[^}]*display:flex;[^}]*flex-wrap:nowrap/);
   assert.match(css,/\.header-phone \.phone-link\s*\{[^}]*font-size:clamp\(16px,1\.22vw,23px\)/);
-  for (const [name,sha] of [['whatsapp','eb2c2be82ed77040e5e65abe3d35c5157673eaa5'],['max','a19c0577708a9dd615881b9fb07dddaa38638931']]) {
+  for (const [name,sha] of [['whatsapp-outline-eb2c2be','eb2c2be82ed77040e5e65abe3d35c5157673eaa5'],['max-gradient-a19c057','a19c0577708a9dd615881b9fb07dddaa38638931']]) {
     const bytes=await readFile(file('dist/assets/images/brand/messenger-'+name+'.svg'));
     assert.equal(createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'),sha);
   }
+});
+
+test('desktop header evenly distributes logo, navigation and contact group', async () => {
+  const css = await read('dist/assets/css/components.css');
+  assert.match(css,/\.site-header \.header-inner\s*\{[^}]*grid-template-columns:max-content max-content max-content; justify-content:space-between/);
+  assert.match(css,/\.header-actions\s*\{[^}]*display: flex;[^}]*align-items: center/);
 });
