@@ -34,13 +34,13 @@
 .contacts-photo { margin:0; padding:clamp(5px,.55cqw,10px); border:1px solid #fff9ee; background:#fff9ef; border-radius:clamp(17px,1.6cqw,29px); box-shadow:0 15px 32px #99734728; overflow:hidden; }
 .contacts-photo img { width:100%; aspect-ratio:1.25; object-fit:cover; object-position:center 45%; border-radius:clamp(12px,1.15cqw,21px); }
 .contacts-map { position:relative; margin-top:clamp(24px,2.35cqw,43px); overflow:hidden; border:1px solid #c49a58; border-radius:clamp(13px,1.25cqw,23px); box-shadow:0 10px 24px #99734724; background:#ece3d5; }
-.contacts-map iframe { display:block; width:100%; height:clamp(255px,18cqw,360px); border:0; }
+.contacts-map iframe { display:block; width:100%; height:clamp(510px,36cqw,720px); border:0; }
 .contacts-map-label { position:absolute; top:clamp(9px,1.5cqw,26px); left:clamp(9px,1.8cqw,32px); display:flex; align-items:center; gap:12px; max-width:calc(100% - 95px); padding:clamp(10px,1.15cqw,21px) clamp(12px,1.5cqw,27px); border:1px solid #fffaf1; border-radius:16px; background:#fffbf3f5; color:#4a2d1f; box-shadow:0 6px 18px #6a51342c; text-decoration:none; font-size:clamp(12px,1.25cqw,22px); line-height:1.35; }
 .contacts-map-label > svg { flex:none; width:24px; height:24px; }
 .contacts-map-label small { display:block; margin-top:5px; font-size:.86em; color:#826b56; }
 .contacts-map-label:hover { background:#fff8eb; text-decoration:none; }
 @media (max-width:1000px) { .contacts-telephone { grid-template-columns:auto minmax(0,1fr); align-items:start; gap:8px 14px; } .contacts-telephone .contacts-icon { grid-row:1/3; } .contacts-numbers { grid-column:2; padding-left:0; border-left:0; } }
-@media (max-width:800px) { .contacts-layout { grid-template-columns:minmax(0,1fr); gap:24px; } .contacts-premium::before { top:0; left:auto; right:-8%; width:65%; opacity:.65; } .contacts-heading h1 { font-size:clamp(52px,10vw,78px); } .contacts-photo img { aspect-ratio:1.25; } .contacts-map iframe { height:340px; } }
+@media (max-width:800px) { .contacts-layout { grid-template-columns:minmax(0,1fr); gap:24px; } .contacts-premium::before { top:0; left:auto; right:-8%; width:65%; opacity:.65; } .contacts-heading h1 { font-size:clamp(52px,10vw,78px); } .contacts-photo img { aspect-ratio:1.25; } .contacts-map iframe { height:680px; } }
 @media (max-width:420px) { .contacts-actions { grid-template-columns:1fr; } .contacts-numbers .phone-panel { left:auto; right:0; } .contacts-map-label { gap:8px; max-width:calc(100% - 70px); } .contacts-map-label small { font-size:11px; } }
 .map-placeholder { display:grid; justify-items:center; align-content:center; text-align:center; gap:10px; min-height:255px; padding:28px 18px 12px; background:linear-gradient(115deg,#fcf2e9,#ece3d5); }
 .map-placeholder h2 { font-size:clamp(28px,3vw,42px); line-height:1.08; }
