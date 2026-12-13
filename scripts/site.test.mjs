@@ -614,3 +614,16 @@ test('desktop header evenly distributes logo, navigation and contact group', asy
   assert.match(css,/\.site-header \.header-inner\s*\{[^}]*grid-template-columns:max-content max-content max-content; justify-content:space-between/);
   assert.match(css,/\.header-actions\s*\{[^}]*display: flex;[^}]*align-items: center/);
 });
+
+test('all header and footer messenger links open safely in a separate tab', async () => {
+  for (const html of docs) {
+    for (const place of ['header','footer']) {
+      const links = [...html.matchAll(new RegExp('<a class="'+place+'-messenger"[^>]*>','g'))].map(m=>m[0]);
+      assert.equal(links.length,3);
+      for (const link of links) {
+        assert.match(link,/target="_blank"/);
+        assert.match(link,/rel="noopener noreferrer"/);
+      }
+    }
+  }
+});

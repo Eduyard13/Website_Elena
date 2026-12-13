@@ -72,7 +72,7 @@ function messengerGroup(place) {
     const label = escape(item.label);
     const icon = `<img src="${local('assets/images/brand/' + asset)}" width="44" height="44" alt="" aria-hidden="true">`;
     return item.url
-      ? `<a class="${place}-messenger" href="${external(item.url)}" aria-label="${label}" title="${label}">${icon}</a>`
+      ? `<a class="${place}-messenger" href="${external(item.url)}" aria-label="${label}" title="${label}" target="_blank" rel="noopener noreferrer">${icon}</a>`
       : `<span class="${place}-messenger" role="img" aria-label="${label} — ссылка появится позже" title="${label}">${icon}</span>`;
   }).join('') + '</div>';
 }
