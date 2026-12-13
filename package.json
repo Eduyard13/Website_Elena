@@ -7,9 +7,10 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "node scripts/build.mjs && node scripts/price.mjs",
     "preview": "node scripts/build.mjs --preview",
-    "test": "node --test scripts/site.test.mjs"
+    "test": "node --test scripts/site.test.mjs scripts/seo.test.mjs",
+    "release": "bash scripts/release.sh"
   },
   "devDependencies": {
     "playwright-core": "^1.66.0"

@@ -1,10 +1,10 @@
 # ELENIUM BEAUTY STUDIO
 
-Официальный сайт студии красоты Елены Крупской. Девять статических страниц с общими компонентами и локальными ресурсами.
+Официальный сайт студии красоты Елены Крупской. Домен https://elenium-beauty.ru/. Девять коммерческих страниц, четыре юридических проекта и 404 с общими компонентами и локальными ресурсами.
 
 ## Разработка
 
-Нужен Node.js 24 LTS. Пакеты приложения и внешние сервисы сборки не требуются.
+Нужен Node.js 24 LTS. Для тестов установите Chrome или задайте CHROME_PATH. Для упаковки в Linux нужны zip, unzip, diff и sha256sum.
 
 ```sh
 npm ci
@@ -35,7 +35,13 @@ Workflow проверяет оба префикса и прикладывает 
 2. В **Settings → Secrets and variables → Actions → Variables** добавьте `ENABLE_PAGES=true`.
 3. В **Actions → Build and verify ELENIUM** запустите workflow для `main`. Публичный адрес появится в результате шага деплоя.
 
-Публикация GitHub Pages генерирует canonical и sitemap для всех девяти страниц. Локальный предпросмотр использует `noindex`. Для согласованного переноса на действующий домен выполните отдельную сборку `SITE_MODE=production SITE_ORIGIN=https://ekrupskaya.ru BASE_PATH=/ npm run build` и проверьте её с теми же переменными через `npm test`. Этот режим генерирует canonical и sitemap с боевым доменом. Workflow не включает перенос домена.
+Локальный режим и Pages (SITE_MODE=preview, BASE_PATH=/Website_Elena/) используют noindex, пустой sitemap и разрешают обход. Только REG.RU получает индексируемые страницы. Публикация на REG.RU ручная.
+
+## Кандидат для REG.RU
+
+После npm ci запустите `npm run release`. Команда собирает корень https://elenium-beauty.ru/, запускает проверки и формирует в release/ ZIP, SHA256 и отдельный прайс Яндекс Бизнеса. В GitHub Actions это артефакт elenium-reg-ru. Загрузке подлежит только содержимое внутреннего ELENIUM_REG_RU_PRODUCTION.zip после согласования. Перед запуском пройдите [инструкцию](docs/seo/DEPLOY_REG_RU.md) и [контрольный список](docs/seo/SEO_LAUNCH_CHECKLIST.md).
+
+Метаданные девяти страниц находятся в src/data/seo.json, 27 тарифов и шесть групп в src/data/services.json. Генератор схемы и параметров верификации находится в scripts/seo.mjs. При замене фотографии категории обновите также варианты 480 и 800 px в responsive/ и обложку share/ (1200×630). Указания по Метрике и юридическим редакциям приведены в инструкции.
 
 Карта медиаматериалов находится в [docs/media-coverage.json](docs/media-coverage.json).
 

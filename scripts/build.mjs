@@ -1,3 +1,4 @@
+import { domain, categoryPath, graph, integrations } from './seo.mjs';
 import { renderDocument, exportPdf } from './legal.mjs';
 import { createServer } from 'node:http';
 import { createHash } from 'node:crypto';
@@ -17,19 +18,21 @@ const origin = process.env.SITE_ORIGIN ? new URL(process.env.SITE_ORIGIN) : null
 if (origin && (origin.protocol !== 'https:' || origin.href !== origin.origin + '/')) {
   throw new Error('SITE_ORIGIN must be an HTTPS origin without a path');
 }
-if (production && !origin) throw new Error('Production requires SITE_ORIGIN');
-
+if (production && (origin?.origin !== domain || prefix !== '/')) {
+  throw Error('Production requires SITE_ORIGIN=' + domain + ' and BASE_PATH=/');
+}
+const siteRoot = (origin?.origin ?? '') + prefix;
 const read = path => readFile(resolve(root, 'src', path), 'utf8');
 const readJson = async path => JSON.parse(await read('data/' + path + '.json'));
 const [salon, services, media, reviews] = await Promise.all(
   ['salon', 'services', 'portfolio', 'reviews'].map(readJson)
 );
 const menuPages = [
-  { path: '', css: 'home', label: 'О салоне', title: 'ELENIUM BEAUTY STUDIO — студия Елены Крупской в Химках', description: 'Студия красоты Елены Крупской в Химках. Индивидуальные стрижки, сложное окрашивание и уход за волосами.' },
-  { path: 'uslugi/', css: 'services', label: 'Услуги', title: 'Услуги и цены — ELENIUM BEAUTY STUDIO', description: 'Прайс студии Елены Крупской: стрижки, окрашивание, тонирование, укладки и наращивание волос.' },
-  { path: 'kontakty/', css: 'contacts', label: 'Контакты', title: 'Контакты и маршрут — ELENIUM BEAUTY STUDIO', description: 'Адрес, часы работы, телефон и запись в студию Елены Крупской в Химках.' },
+  { path: '', css: 'home', label: 'О салоне' },
+  { path: 'uslugi/', css: 'services', label: 'Услуги' },
+  { path: 'kontakty/', css: 'contacts', label: 'Контакты' },
 ];
-const categoryPath = group => 'uslugi/' + group.id + '/';
+const metadata = await readJson('seo');
 const documents = await readJson('legal');
 const legalPages = documents.map(document => ({
   document, path: document.path, css: 'legal',
@@ -37,9 +40,14 @@ const legalPages = documents.map(document => ({
 }));
 const pages = [...menuPages, ...services.groups.map(group => ({
   group, path: categoryPath(group), css: 'category',
-  title: group.title + ' в Химках — цены и запись | ELENIUM BEAUTY STUDIO',
-  description: group.intro + ' Цены и запись в студию Елены Крупской в Химках.',
-})), ...legalPages];
+})), ...legalPages, {
+  error: true, path: '404.html', css: 'legal', title: 'Страница не найдена | ELENIUM BEAUTY STUDIO',
+  description: 'Ошибка 404. Перейдите на главную страницу, к услугам или контактам студии.',
+}];
+for (const page of pages) {
+  if (!page.document && !page.error) Object.assign(page, metadata['/' + page.path]);
+  if (!page.title || !page.description) throw Error('Missing metadata for ' + page.path);
+}
 const templates = Object.fromEntries(await Promise.all(
   ['head', 'header', 'footer', 'cookies'].map(async name => [name, await read('components/' + name + '.html')])
 ));
@@ -78,7 +86,7 @@ const headerContacts = ['+79772592295', '+79855591980'].map(tel => {
 const headerPhones = headerContacts.map((contact,index) => phoneWidget('header-phone-' + (index + 1), contact)).join('');
 const messengerAssets = { telegram: 'messenger-telegram.svg', whatsapp: 'messenger-whatsapp-outline-eb2c2be.svg', max: 'messenger-max-gradient-a19c057.svg' };
 function messengerGroup(place) {
-  return `<div class="${place}-messengers" aria-label="Мессенджеры">` + salon.footerMessengers.map(item => {
+  return `<div class="${place}-messengers" role="group" aria-label="Мессенджеры">` + salon.footerMessengers.map(item => {
     const asset = messengerAssets[item.id];
     if (!asset) throw new Error('Unknown messenger');
     const label = escape(item.label);
@@ -163,16 +171,19 @@ const directions = [
   ['slozhnoe-okrashivanie', 'Сложное окрашивание', 'stories-06'],
   ['ukladki', 'Укладки и уход', 'portfolio-07'],
   ['narashchivanie', 'Наращивание', 'services-11'],
-].map(([slug, label, image]) => `<a class="direction" href="${prefix}uslugi/#${slug}">${directionPhoto(slug, image)}<span class="direction-caption"><span class="direction-title">${escape(label)}</span><svg class="direction-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a>`).join('');
+].map(([slug, label, image]) => `<a class="direction" href="${prefix}uslugi/${slug}/">${directionPhoto(slug, image)}<span class="direction-caption"><span class="direction-title">${escape(label)}</span><svg class="direction-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a>`).join('');
 
 function formatPrice(price) {
   if (price.priceRub === null) return escape(price.displayPrice);
   return price.priceRub.toLocaleString('ru-RU').replaceAll('\u00a0', ' ') + ' ₽';
 }
 
-function categoryPhoto({ photo }, eager = false) {
+function categoryPhoto({ photo, id }, eager = false) {
   const loading = eager ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"';
-  return `<img src="${local(photo.src)}" width="${photo.width}" height="${photo.height}" alt="${escape(photo.alt)}" decoding="async" ${loading}>`;
+  const variants = [480, 800].map(w => local('assets/images/responsive/' + id + '-' + w + '.webp') + ' ' + w + 'w');
+  variants.push(local(photo.src) + ' ' + photo.width + 'w');
+  const sizes = eager ? '(max-width: 680px) 90vw, min(43vw, 680px)' : '(max-width: 900px) 90vw, 32vw';
+  return `<img src="${local(photo.src)}" width="${photo.width}" height="${photo.height}" alt="${escape(photo.alt)}" srcset="${variants.join(', ')}" sizes="${sizes}" decoding="async" ${loading}>`;
 }
 
 function categoryContent(group) {
@@ -220,11 +231,11 @@ const lightbox = `<dialog id="lightbox" class="lightbox" aria-label="Просм�
   <button type="button" class="icon-button lightbox-close" data-close aria-label="Закрыть фотографию">×</button>
   <div class="lightbox-layout">
     <button type="button" class="icon-button" data-previous aria-label="Предыдущая фотография">←</button>
-    <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
+    <figure><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="><figcaption aria-live="polite"></figcaption></figure>
     <button type="button" class="icon-button" data-next aria-label="Следующая фотография">→</button>
   </div>
 </dialog>`;
-const ogPath = local(images.get('salon-03').src);
+
 const reviewPerson = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2Z"/></svg>';
 const reviewPages = Array.from({length: Math.ceil(reviews.length / 3)}, (_, index) => reviews.slice(index * 3, index * 3 + 3));
 const reviewMarkup = reviewPages.map((group, index) => {
@@ -267,6 +278,7 @@ async function build() {
   await rm(dist, { recursive: true, force: true });
   await mkdir(dist, { recursive: true });
   await cp(resolve(root, 'src/assets'), resolve(dist, 'assets'), { recursive: true });
+  await cp(resolve(root, 'src/icons'), dist, { recursive: true });
   // Fingerprint styles so cached CSS can never be paired with new HTML.
   // Keep the hashed copy beside its source so relative font/image URLs stay valid.
   const stylesheetPaths = new Map();
@@ -280,40 +292,33 @@ async function build() {
   }
   const urls = [];
   for (const page of pages) {
-    const canonical = origin ? origin.origin + prefix + page.path : null;
+    const canonical = production && !page.error ? origin.origin + prefix + page.path : null;
     if (canonical && (!page.document || page.document.approved)) urls.push(canonical);
     const active = page.group ? menuPages[1] : page;
     const nav = menuPages.map(link =>
       `<a href="${prefix + link.path}"${link === active ? ' aria-current="page"' : ''}>${link.label}</a>`).join('');
     const styles = ['tokens', 'base', 'layout', 'components', 'pages/' + page.css].map(name =>
       `<link rel="stylesheet" href="${local(stylesheetPaths.get(name))}">`).join('\n');
-    const salonSchema = {
-      '@context': 'https://schema.org', '@type': 'BeautySalon', name: salon.brand,
-      alternateName: salon.name, telephone: salon.tel, ...(page.css === 'contacts' ? {} : { email: salon.email }),
-      address: salon.address, ...(production ? { url: origin.origin + prefix } : {}),
-    };
-    const structuredData = JSON.stringify(page.group ? {
-      '@context': 'https://schema.org', '@type': 'Service', name: page.group.title,
-      description: page.group.intro, areaServed: 'Химки', provider: salonSchema,
-      ...(production ? { url: canonical } : {}),
-      offers: services.prices.filter(price => price.category === page.group.id).map(price => ({
-        '@type': 'Offer', name: price.name, description: price.description,
-        ...(price.priceRub == null ? {} : { price: price.priceRub, priceCurrency: 'RUB' }),
-      })),
-    } : salonSchema).replaceAll('<', '\\u003c');
+    const structuredData = page.error ? '' : '<script type="application/ld+json">' +
+      graph(page, siteRoot, salon, services) + '</script>';
     const data = {
       legalLinks: documents.map(doc => `<a href="${prefix + doc.path}">${escape(doc.label)}</a>`).join(''),
       ...(page.document ? await documentContent(page.document) : {}),
       ...common, ...(page.group ? categoryContent(page.group) : {}), nav, footerNav: nav.replace('>О салоне</a>', '>Главная</a>'), styles, structuredData, title: escape(page.title), description: escape(page.description),
-      ogImage: escape((origin?.origin ?? '') + (page.group ? local(page.group.photo.src) : ogPath)),
-      seo: production
+      ogImage: escape(siteRoot + 'assets/images/share/' + (page.group?.id ?? 'site') + '.jpg'),
+      ogAlt: escape(salon.brand + ' — ' + (page.group?.photo.alt ?? images.get('salon-03').alt)),
+      integrations: integrations(production),
+      analyticsSettings: integrations(production).includes('name="metrika-id"')
+        ? '<label hidden><input type="checkbox" id="analytics-permission"> Яндекс Метрика — разрешить передачу технических данных и статистики кликов Яндексу</label>'
+        : '',
+      seo: canonical
         ? `<link rel="canonical" href="${escape(canonical)}"><meta property="og:url" content="${escape(canonical)}">`
         : '<meta name="robots" content="noindex, nofollow">',
     };
     if (production && page.document && !page.document.approved) {
       data.seo += '<meta name="robots" content="noindex, nofollow">';
     }
-    const template = page.document ? 'pages/legal.html'
+    const template = page.error ? 'pages/404.html' : page.document ? 'pages/legal.html'
       : page.group ? 'pages/uslugi/category.html' : 'pages/' + page.path + 'index.html';
     const body = render(await read(template), data);
     const mobileHeaderDetails = `<address><p>${escape(salon.address)}</p><p>${escape(salon.hours)}</p>${headerContacts.map(c => `<p><a href="tel:${c.tel}">${escape(c.phone)}</a></p>`).join('')}${page.css === 'contacts' ? '' : '<p>' + email + '</p>'}</address>`;
@@ -331,7 +336,7 @@ ${render(templates.footer, data)}
 ${lightbox}
 </body>
 </html>`;
-    const target = resolve(dist, page.path, 'index.html');
+    const target = page.error ? resolve(dist, page.path) : resolve(dist, page.path, 'index.html');
     await mkdir(dirname(target), { recursive: true });
     await writeFile(target, output);
     if (page.document?.approved) {
@@ -339,14 +344,15 @@ ${lightbox}
     }
     console.log('Built ' + prefix + page.path);
   }
-  await writeFile(resolve(dist, '.nojekyll'), '');
+  if (production) await cp(resolve(root, 'server/.htaccess'), resolve(dist, '.htaccess'));
+  else await writeFile(resolve(dist, '.nojekyll'), '');
   await writeFile(resolve(dist, 'robots.txt'), production
     ? `User-agent: *\nAllow: /\nSitemap: ${origin.origin + prefix}sitemap.xml\n`
     : 'User-agent: *\nAllow: /\n');
   await writeFile(resolve(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${production ? urls.map(url => '<url><loc>' + escape(url) + '</loc></url>').join('') : ''}</urlset>\n`);
 }
 
-const mime = { '.pdf': 'application/pdf', '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8' };
+const mime = { '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.pdf': 'application/pdf', '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8' };
 async function preview(req, res) {
   try {
     const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
@@ -365,12 +371,12 @@ async function preview(req, res) {
       target = resolve(target, 'index.html');
     }
     const content = await readFile(target);
-    res.writeHead(200, {
+    res.writeHead(target === resolve(dist, '404.html') ? 404 : 200, {
       'Content-Type': mime[extname(target)] ?? 'application/octet-stream',
       ...(!production ? { 'X-Robots-Tag': 'noindex, nofollow' } : {}),
     }).end(req.method === 'HEAD' ? undefined : content);
   } catch {
-    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Страница не найдена');
+    res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' }).end(await readFile(resolve(dist, '404.html')));
   }
 }
 await build();

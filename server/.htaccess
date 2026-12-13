@@ -1,0 +1,48 @@
+DirectoryIndex index.html
+Options -Indexes
+ErrorDocument 404 /404.html
+
+<FilesMatch "^\.ht">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^\.well-known/acme-challenge/ - [END]
+
+  # Enable only AFTER TLS for both names and confirmation of direct SSL termination.
+  # RewriteCond %{HTTP_HOST} ^www\.elenium-beauty\.ru$ [NC,OR]
+  # RewriteCond %{HTTPS} !=on
+  # RewriteRule ^ https://elenium-beauty.ru%{REQUEST_URI} [R=301,L,NE]
+
+  RewriteCond %{ENV:REDIRECT_STATUS} !^404$
+  RewriteCond %{THE_REQUEST} "\s/+404\.html[?\s]"
+  RewriteRule ^404\.html$ - [R=404,L]
+  RewriteCond %{THE_REQUEST} "\s/+[^?\s]*index\.html[?\s]"
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^([a-z0-9/-]*/)?index\.html$ /$1 [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^([a-z0-9/-]*[a-z0-9-])$ /$1/ [R=301,L]
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options nosniff
+  Header always set Referrer-Policy strict-origin-when-cross-origin
+  Header set Cache-Control "no-cache"
+  <FilesMatch "\.(webp|jpg|ico|png|woff2|svg)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+  <FilesMatch "-[0-9a-f]{16}\.css$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_filter.c>
+  <IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/xml text/plain image/svg+xml application/manifest+json
+  </IfModule>
+</IfModule>

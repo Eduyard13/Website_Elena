@@ -1,0 +1,20 @@
+# HTTPS server block for elenium-beauty.ru. Set root and certificates in the panel.
+index index.html;
+autoindex off;
+error_page 404 /404.html;
+location = /404.html { internal; }
+location ~ /\.ht { deny all; }
+location / {
+    if ($request_uri ~ "^(/[a-z0-9/-]*/)index\.html(?:\?|$)") { return 301 $1$is_args$args; }
+    if ($request_uri ~ "^/index\.html(?:\?|$)") { return 301 /$is_args$args; }
+    try_files $uri $uri/ =404;
+}
+location ~* -[0-9a-f]{16}\.css$ { expires 1y; }
+expires -1;
+add_header X-Content-Type-Options nosniff always;
+add_header Referrer-Policy strict-origin-when-cross-origin always;
+gzip on;
+gzip_types text/css application/javascript text/javascript application/xml image/svg+xml;
+# After checking both certificates, use a separate HTTP/www server with:
+# location / { return 301 https://elenium-beauty.ru$request_uri; }
+# Keep /.well-known/acme-challenge/ handled by the provider.

@@ -19,12 +19,37 @@ function initCookies() {
   const permission = dialog.querySelector('input');
   const warning = document.querySelector('.storage-warning');
   const placeholder = document.querySelector('[data-map-url]');
+  const counter = document.querySelector('meta[name="metrika-id"]')?.content;
+  const analytics = dialog.querySelector('#analytics-permission');
+  let active = false;
   let frame;
+
+  function syncAnalytics(choice) {
+    if (!counter) return;
+    analytics.parentElement.hidden = false;
+    let allowed = false;
+    try {
+      allowed = ['allow', 'deny'].includes(choice) &&
+        JSON.parse(localStorage.getItem(key))?.analytics === true;
+    } catch { /* No persistent choice, no analytics. */ }
+    analytics.checked = allowed;
+    if (active && !allowed) {
+      active = false;
+      window.ym?.(Number(counter), 'destruct');
+      location.reload();
+    } else if (allowed && !active) {
+      active = true;
+      import('./analytics.js').then(({ start }) => {
+        if (active) start(Number(counter));
+      });
+    }
+  }
 
   function update(choice) {
     notice.hidden = choice !== 'pending';
     warning.hidden = choice !== 'unavailable';
     permission.checked = choice === 'allow';
+    syncAnalytics(choice);
     if (!placeholder) return;
     if (choice !== 'allow') {
       frame?.remove();
@@ -43,9 +68,9 @@ function initCookies() {
     }
   }
 
-  function save(choice) {
+  function save(choice, measure = false) {
     try {
-      localStorage.setItem(key, JSON.stringify({ version, choice }));
+      localStorage.setItem(key, JSON.stringify({ version, choice, ...(counter ? { analytics: measure } : {}) }));
       update(readChoice());
     } catch {
       update('unavailable');
@@ -56,7 +81,7 @@ function initCookies() {
     button.hidden = false;
     button.setAttribute('aria-haspopup', 'dialog');
     button.addEventListener('click', () => {
-      permission.checked = readChoice() === 'allow';
+      update(readChoice());
       openDialog(dialog, button);
     });
   }
@@ -65,7 +90,7 @@ function initCookies() {
   }
   dialog.querySelector('[data-save]').addEventListener('click', () => {
     dialog.close();
-    save(permission.checked ? 'allow' : 'deny');
+    save(permission.checked ? 'allow' : 'deny', analytics?.checked);
     if (document.activeElement === document.body || !document.activeElement.getClientRects().length) {
       document.querySelector('main').focus({ preventScroll: true });
     }
