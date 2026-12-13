@@ -118,11 +118,11 @@
     {
       "id": "price-01",
       "name": "Стрижка женская",
-      "priceRub": 3500,
+      "priceRub": 3490,
       "sourceServicePriceRub": 3500,
       "sourceHomePrice": "3500 ₽",
-      "status": "source_price",
-      "displayPrice": "3 500 ₽",
+      "status": "approved_price",
+      "displayPrice": "3 490 ₽",
       "category": "strizhki",
       "cta": "booking",
       "examples": [
@@ -133,11 +133,11 @@
     {
       "id": "price-02",
       "name": "Стрижка мужская",
-      "priceRub": 3000,
+      "priceRub": 3490,
       "sourceServicePriceRub": 3000,
       "sourceHomePrice": "3000 ₽",
-      "status": "source_price",
-      "displayPrice": "3 000 ₽",
+      "status": "approved_price",
+      "displayPrice": "3 490 ₽",
       "category": "strizhki",
       "cta": "booking",
       "examples": [
@@ -148,11 +148,11 @@
     {
       "id": "price-03",
       "name": "Стрижка детская",
-      "priceRub": 2000,
+      "priceRub": 1990,
       "sourceServicePriceRub": 2000,
       "sourceHomePrice": "2000 ₽",
-      "status": "source_price",
-      "displayPrice": "2 000 ₽",
+      "status": "approved_price",
+      "displayPrice": "1 990 ₽",
       "category": "strizhki",
       "cta": "booking",
       "examples": [
@@ -163,11 +163,11 @@
     {
       "id": "price-04",
       "name": "Стрижка по контуру",
-      "priceRub": 2000,
+      "priceRub": 1990,
       "sourceServicePriceRub": 2000,
       "sourceHomePrice": "2000 ₽",
-      "status": "source_price",
-      "displayPrice": "2 000 ₽",
+      "status": "approved_price",
+      "displayPrice": "1 990 ₽",
       "category": "strizhki",
       "cta": "booking",
       "description": "Освежаем линию стрижки по краю, сохраняя основную форму."
@@ -175,11 +175,11 @@
     {
       "id": "price-05",
       "name": "Стрижка кончиков",
-      "priceRub": 1000,
+      "priceRub": 1245,
       "sourceServicePriceRub": 1000,
       "sourceHomePrice": "1000 ₽",
-      "status": "source_price",
-      "displayPrice": "1 000 ₽",
+      "status": "approved_price",
+      "displayPrice": "1 245 ₽",
       "category": "strizhki",
       "cta": "booking",
       "examples": [
@@ -190,11 +190,11 @@
     {
       "id": "price-06",
       "name": "Стрижка чёлки",
-      "priceRub": 800,
+      "priceRub": 545,
       "sourceServicePriceRub": 800,
       "sourceHomePrice": "800 ₽",
-      "status": "source_price",
-      "displayPrice": "800 ₽",
+      "status": "approved_price",
+      "displayPrice": "545 ₽",
       "category": "strizhki",
       "cta": "booking",
       "examples": [
