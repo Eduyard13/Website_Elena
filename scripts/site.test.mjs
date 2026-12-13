@@ -87,11 +87,11 @@ test('all 54 verified images are reachable from the main page', async () => {
   }
 });
 
-test('the 25 prices and source conflict, disclaimer and reviews are preserved', async () => {
+test('the 24 prices and source conflict, disclaimer and reviews are preserved', async () => {
   const data = await readJson('src/data/services.json');
   const reviews = await readJson('src/data/reviews.json');
   const priceIds = records(docs[1], 'data-price-id');
-  assert.equal(priceIds.length, 25);
+  assert.equal(priceIds.length, 24);
   assert.deepEqual(priceIds.sort(), data.prices.map(price => price.id).sort());
   for (const price of data.prices) {
     assert.ok(docs[1].includes(escape(price.name)), price.name);
@@ -459,7 +459,7 @@ test('approved services hero has the original decorative art, six working anchor
   assert.doesNotMatch(docs[1],/Примеры работ|service-examples|service-gallery|data-media-id=/);
   const data = await readJson('src/data/services.json');
   assert.deepEqual(records(section,'href'),data.groups.map(group=>'#'+group.id));
-  assert.equal(records(docs[1],'data-price-id').length,25);
+  assert.equal(records(docs[1],'data-price-id').length,24);
   for(const group of data.groups) assert.ok(docs[1].includes('id="'+group.id+'"'));
   const css = await read('dist/assets/css/pages/services.css');
   assert.match(css,/services-hero-gold-hair\.webp/);
@@ -626,4 +626,14 @@ test('all header and footer messenger links open safely in a separate tab', asyn
       }
     }
   }
+});
+
+test('haircuts retain six approved prices and compensate the removed row symmetrically', async () => {
+  const section = docs[1].match(/<section class="service-section" id="strizhki"[^>]*>[\s\S]*?<\/section>/)?.[0];
+  assert.ok(section);
+  assert.deepEqual(records(section,'data-price-id'),['price-01','price-02','price-03','price-04','price-05','price-06']);
+  assert.doesNotMatch(docs[1],/Барбер мужские стрижки|data-price-id="price-25"/);
+  const css = await read('dist/assets/css/pages/services.css');
+  assert.match(css,/#strizhki \.service-price-panel\s*\{[^}]*align-self:center;[^}]*padding-block:calc\(clamp\(20px,2cqw,36px\) \+ var\(--removed-row-half\)\)/);
+  assert.match(css,/#strizhki \.service-visual-photo\s*\{[^}]*min-height:calc\(26cqw \* 1\.19\)/);
 });

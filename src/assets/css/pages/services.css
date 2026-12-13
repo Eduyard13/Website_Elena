@@ -251,3 +251,22 @@
     mask-image:linear-gradient(to bottom,#000 0%,#000 99%,transparent 100%);
   }
 }
+
+/* Haircuts: compensate for the deleted seventh price row without resizing the card.
+   Equal extra space above and below keeps the six remaining rows centered. */
+#strizhki .service-price-panel {
+  --removed-row-half: calc(clamp(15px,1.28cqw,23px) * .675 + clamp(8px,.72cqw,13px) + .5px);
+  align-self:center;
+  padding-block:calc(clamp(20px,2cqw,36px) + var(--removed-row-half));
+}
+@media (max-width:820px) {
+  #strizhki .service-price-panel {
+    --removed-row-half:calc(15px * .675 + clamp(8px,.72cqw,13px) + .5px);
+    padding-block:calc(12px + var(--removed-row-half)) calc(20px + var(--removed-row-half));
+  }
+}
+@media (max-width:450px) {
+  #strizhki .service-price-panel {
+    --removed-row-half:calc(15px * .675 + 9px + .5px);
+  }
+}

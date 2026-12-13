@@ -401,17 +401,6 @@
       "examples": [
         "services-11"
       ]
-    },
-    {
-      "id": "price-25",
-      "name": "Барбер мужские стрижки",
-      "priceRub": 2000,
-      "sourceServicePriceRub": 2000,
-      "sourceHomePrice": "2000 ₽",
-      "status": "source_price",
-      "displayPrice": "2 000 ₽",
-      "category": "strizhki",
-      "cta": "booking"
     }
   ],
   "extra": {
