@@ -4,6 +4,7 @@
   "phone": "+7 (985) 559-19-80",
   "tel": "+79855591980",
   "address": "г. Химки, Молодёжный проезд, д. 6",
+  "mapCoordinates": { "latitude": 55.899838, "longitude": 37.404911 },
   "hours": "С 10:00 до 22:00",
   "email": "ekrupskaya.ru@gmail.com",
   "socials": [
