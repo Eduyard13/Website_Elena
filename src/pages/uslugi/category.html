@@ -1,0 +1,27 @@
+<div class="category-page" data-category="{{slug}}">
+  <nav class="crumbs" aria-label="Хлебные крошки">
+    <a href="{{base}}">О салоне</a> / <a href="{{base}}uslugi/">Услуги и цены</a> / <span>{{category}}</span>
+  </nav>
+  <section class="category-hero">
+    <div>
+      <p class="eyebrow">{{salonName}}</p>
+      <h1>{{category}}</h1>
+      <p>{{introduction}}</p>
+      <div class="actions">{{appointment}}<a href="{{base}}uslugi/#{{slug}}">← Все услуги</a></div>
+    </div>
+    {{photo}}
+  </section>
+  <section class="category-prices">
+    <h2>Услуги и цены</h2>
+    {{entries}}
+    {{note}}
+    <p class="fineprint">{{offer}}</p>
+  </section>
+  {{showcase}}
+  <nav class="related" aria-label="Другие направления">{{related}}</nav>
+</div>
+<section class="category-farewell">
+  <div class="frame"><h2>До встречи в студии</h2>
+    <div class="actions">{{book}}<a class="button button-outline" href="{{base}}kontakty/">Контакты и маршрут</a></div>
+  </div>
+</section>

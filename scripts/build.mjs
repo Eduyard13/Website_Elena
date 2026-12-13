@@ -23,11 +23,17 @@ const readJson = async path => JSON.parse(await read('data/' + path + '.json'));
 const [salon, services, media, reviews] = await Promise.all(
   ['salon', 'services', 'portfolio', 'reviews'].map(readJson)
 );
-const pages = [
+const menuPages = [
   { path: '', css: 'home', label: 'О салоне', title: 'ELENIUM BEAUTY STUDIO — студия Елены Крупской в Химках', description: 'Студия красоты Елены Крупской в Химках. Индивидуальные стрижки, сложное окрашивание и уход за волосами.' },
   { path: 'uslugi/', css: 'services', label: 'Услуги', title: 'Услуги и цены — ELENIUM BEAUTY STUDIO', description: 'Прайс студии Елены Крупской: стрижки, окрашивание, тонирование, укладки и наращивание волос.' },
   { path: 'kontakty/', css: 'contacts', label: 'Контакты', title: 'Контакты и маршрут — ELENIUM BEAUTY STUDIO', description: 'Адрес, часы работы, телефон и запись в студию Елены Крупской в Химках.' },
 ];
+const categoryPath = group => 'uslugi/' + group.id + '/';
+const pages = [...menuPages, ...services.groups.map(group => ({
+  group, path: categoryPath(group), css: 'category',
+  title: group.title + ' в Химках — цены и запись | ELENIUM BEAUTY STUDIO',
+  description: group.intro + ' Цены и запись в студию Елены Крупской в Химках.',
+}))];
 const templates = Object.fromEntries(await Promise.all(
   ['head', 'header', 'footer', 'booking'].map(async name => [name, await read('components/' + name + '.html')])
 ));
@@ -140,16 +146,50 @@ const directions = [
   ['narashchivanie', 'Наращивание', 'services-11'],
 ].map(([slug, label, image]) => `<a class="direction" href="${prefix}uslugi/#${slug}">${directionPhoto(slug, image)}<span class="direction-caption"><span class="direction-title">${escape(label)}</span><svg class="direction-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></span></a>`).join('');
 
+function formatPrice(price) {
+  if (price.priceRub === null) return escape(price.displayPrice);
+  return price.priceRub.toLocaleString('ru-RU').replaceAll('\u00a0', ' ') + ' ₽';
+}
+
+function categoryPhoto({ photo }, eager = false) {
+  const loading = eager ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"';
+  return `<img src="${local(photo.src)}" width="${photo.width}" height="${photo.height}" alt="${escape(photo.alt)}" decoding="async" ${loading}>`;
+}
+
+function categoryContent(group) {
+  const entries = services.prices.filter(price => price.category === group.id);
+  const related = services.groups.filter(item => item !== group);
+  const examples = group.examples.filter(id => images.has(id));
+  return {
+    category: escape(group.title), slug: group.id, introduction: escape(group.intro),
+    photo: categoryPhoto(group, true), appointment: booking('Записаться'),
+    entries: entries.map(price => `<article data-price-id="${price.id}">
+      <div><h3>${escape(price.name)}</h3><p>${escape(price.description)}</p></div>
+      <strong>${formatPrice(price)}</strong>${booking('Записаться', 'button-outline')}
+    </article>`).join(''),
+    note: group.id === 'okrashivanie' ? `<p>${escape(services.surcharge)}</p>` : '',
+    related: related.map(item => `<a href="${prefix + categoryPath(item)}">${escape(item.title)}</a>`).join(''),
+    showcase: examples.length ? `<section class="showcase" aria-labelledby="gallery-title">
+      <div><h2 id="gallery-title">Мои работы</h2><p>Реальные преображения моих клиентов.</p></div>
+      <div class="gallery-controls" hidden>
+        <button type="button" class="icon-button" aria-label="Предыдущие работы">←</button>
+        <button type="button" class="icon-button" aria-label="Следующие работы">→</button>
+      </div>
+      ${gallery(examples, group.id, 'category-photos', () => ({ sizes: '(max-width: 650px) 78vw, 30vw' }))}
+    </section>` : '',
+  };
+}
+
 const catalog = services.groups.map(group => {
   const rows = services.prices.filter(price => price.category === group.id).map(price => {
     const cost = price.cta === 'phone'
-      ? `<a class="text-link" href="tel:${salon.tel}">${escape(price.displayPrice)}</a>`
-      : escape(price.displayPrice);
+      ? `<a class="text-link" href="tel:${salon.tel}">${formatPrice(price)}</a>`
+      : formatPrice(price);
     return `<tr data-price-id="${price.id}"><th scope="row">${escape(price.name)}</th><td>${cost}</td></tr>`;
   }).join('');
   return `<section class="service-section" id="${group.id}" aria-labelledby="${group.id}-title">
-    ${group.id === 'strizhki' ? `<div class="service-visual service-visual-photo"><img src="${local('assets/images/services/haircut-card-hd.webp')}" width="1580" height="1920" alt="Женская стрижка каре с удлинёнными прядями" decoding="async" loading="lazy"></div>` : group.id === 'okrashivanie' ? `<div class="service-visual service-visual-photo"><img src="${local('assets/images/services/coloring-card-hd.webp')}" width="1478" height="1920" alt="Окрашивание волос в тёплый розово-золотистый оттенок с локонами" decoding="async" loading="lazy"></div>` : group.id === 'tonirovanie' ? `<div class="service-visual service-visual-photo"><img src="${local('assets/images/services/toning-card-hd.webp')}" width="1370" height="1920" alt="Тонирование длинных волос с мягкими переходами оттенков" decoding="async" loading="lazy"></div>` : group.id === 'slozhnoe-okrashivanie' ? `<div class="service-visual service-visual-photo"><img src="${local('assets/images/services/complex-coloring-card-hd.webp')}" width="1365" height="1920" alt="Сложное окрашивание длинных волос в холодный блонд с плетением" decoding="async" loading="lazy"></div>` : group.id === 'ukladki' ? `<div class="service-visual service-visual-photo"><img src="${local('assets/images/services/styling-card-hd.webp')}" width="1803" height="1920" alt="Женская укладка длинных волос мягкими локонами" decoding="async" loading="lazy"></div>` : group.id === 'narashchivanie' ? `<div class="service-visual service-visual-photo"><img src="${local('assets/images/services/extension-card-hd.webp')}" width="1920" height="1920" alt="Наращивание волос: результат до и после процедуры" decoding="async" loading="lazy"></div>` : '<div class="service-visual" aria-hidden="true"></div>'}
-    <div class="service-intro"><h2 id="${group.id}-title">${escape(group.title)}</h2><p>${escape(group.intro)}</p>${booking('Записаться', 'service-book')}</div>
+    <div class="service-visual service-visual-photo">${categoryPhoto(group)}</div>
+    <div class="service-intro"><h2 id="${group.id}-title">${escape(group.title)}</h2><p>${escape(group.intro)}</p><div class="service-actions">${booking('Записаться', 'service-book')}<a class="detail-link" href="${prefix + categoryPath(group)}">Подробнее об услуге <span aria-hidden="true">→</span></a></div></div>
     <div class="service-price-panel"><table aria-label="${escape(group.title)}"><tbody>${rows}</tbody></table>
     ${group.id === 'okrashivanie' ? `<p class="fineprint">${escape(services.surcharge)}</p>` : ''}
     </div>
@@ -211,7 +251,7 @@ async function build() {
   // Fingerprint styles so cached CSS can never be paired with new HTML.
   // Keep the hashed copy beside its source so relative font/image URLs stay valid.
   const stylesheetPaths = new Map();
-  for (const name of ['tokens', 'base', 'layout', 'components', ...pages.map(page => 'pages/' + page.css)]) {
+  for (const name of ['tokens', 'base', 'layout', 'components', ...new Set(pages.map(page => 'pages/' + page.css))]) {
     const sourcePath = 'assets/css/' + name + '.css';
     const content = await readFile(resolve(dist, sourcePath));
     const hash = createHash('sha256').update(content).digest('hex').slice(0, 16);
@@ -223,23 +263,33 @@ async function build() {
   for (const page of pages) {
     const canonical = origin ? origin.origin + prefix + page.path : null;
     if (canonical) urls.push(canonical);
-    const nav = pages.map(link =>
-      `<a href="${prefix + link.path}"${link === page ? ' aria-current="page"' : ''}>${link.label}</a>`).join('');
+    const active = page.group ? menuPages[1] : page;
+    const nav = menuPages.map(link =>
+      `<a href="${prefix + link.path}"${link === active ? ' aria-current="page"' : ''}>${link.label}</a>`).join('');
     const styles = ['tokens', 'base', 'layout', 'components', 'pages/' + page.css].map(name =>
       `<link rel="stylesheet" href="${local(stylesheetPaths.get(name))}">`).join('\n');
-    const structuredData = JSON.stringify({
+    const salonSchema = {
       '@context': 'https://schema.org', '@type': 'BeautySalon', name: salon.brand,
       alternateName: salon.name, telephone: salon.tel, ...(page.css === 'contacts' ? {} : { email: salon.email }),
       address: salon.address, ...(production ? { url: origin.origin + prefix } : {}),
-    }).replaceAll('<', '\\u003c');
+    };
+    const structuredData = JSON.stringify(page.group ? {
+      '@context': 'https://schema.org', '@type': 'Service', name: page.group.title,
+      description: page.group.intro, areaServed: 'Химки', provider: salonSchema,
+      ...(production ? { url: canonical } : {}),
+      offers: services.prices.filter(price => price.category === page.group.id).map(price => ({
+        '@type': 'Offer', name: price.name, description: price.description,
+        ...(price.priceRub == null ? {} : { price: price.priceRub, priceCurrency: 'RUB' }),
+      })),
+    } : salonSchema).replaceAll('<', '\\u003c');
     const data = {
-      ...common, nav, footerNav: nav.replace('>О салоне</a>', '>Главная</a>'), styles, structuredData, title: escape(page.title), description: escape(page.description),
-      ogImage: escape(origin ? origin.origin + ogPath : ogPath),
+      ...common, ...(page.group ? categoryContent(page.group) : {}), nav, footerNav: nav.replace('>О салоне</a>', '>Главная</a>'), styles, structuredData, title: escape(page.title), description: escape(page.description),
+      ogImage: escape((origin?.origin ?? '') + (page.group ? local(page.group.photo.src) : ogPath)),
       seo: production
         ? `<link rel="canonical" href="${escape(canonical)}"><meta property="og:url" content="${escape(canonical)}">`
         : '<meta name="robots" content="noindex, nofollow">',
     };
-    const body = render(await read('pages/' + page.path + 'index.html'), data);
+    const body = render(await read(page.group ? 'pages/uslugi/category.html' : 'pages/' + page.path + 'index.html'), data);
     const mobileHeaderDetails = `<address><p>${escape(salon.address)}</p><p>${escape(salon.hours)}</p>${headerContacts.map(c => `<p><a href="tel:${c.tel}">${escape(c.phone)}</a></p>`).join('')}${page.css === 'contacts' ? '' : '<p>' + email + '</p>'}</address>`;
     const header = render(templates.header, { ...data, mobileHeaderDetails });
     const output = `<!doctype html>

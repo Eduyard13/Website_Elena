@@ -48,6 +48,7 @@ jobs:
       - run: npm run build && npm test
         env:
           BASE_PATH: /Website_Elena/
+          SITE_MODE: production
           SITE_ORIGIN: https://eduyard13.github.io
       - uses: actions/upload-pages-artifact@v3
         with:

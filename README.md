@@ -1,6 +1,6 @@
 # ELENIUM BEAUTY STUDIO
 
-Официальный сайт студии красоты Елены Крупской. Три статические страницы с общими компонентами и локальными ресурсами.
+Официальный сайт студии красоты Елены Крупской. Девять статических страниц с общими компонентами и локальными ресурсами.
 
 ## Разработка
 
@@ -23,6 +23,10 @@ BASE_PATH=/Website_Elena/ npm run preview
 
 Маршруты: `/`, `/uslugi/`, `/kontakty/` относительно `BASE_PATH`. Сборка очищает `dist/`. Контент и каналы записи обновляются в `src/data/`, общая разметка — в `src/components/`.
 
+## Категории услуг
+
+Для `/uslugi/<id>/` используется шаблон `src/pages/uslugi/category.html`. В `src/data/services.json` поле `photo` задаёт общее изображение карточки и страницы, а `examples` содержит упорядоченные ID из `src/data/portfolio.json`. Пустой массив скрывает блок работ. Числовые цены на обеих страницах и в JSON-LD берутся из `priceRub`. Для позиции без цены используется `displayPrice`. При согласованной смене тарифа обновите и контрольную строку `displayPrice`, которую сверяют тесты.
+
 ## GitHub Pages
 
 Workflow проверяет оба префикса и прикладывает архив **elenium-preview** к каждому запуску. Для публикации после согласования и слияния в `main`:
@@ -31,7 +35,7 @@ Workflow проверяет оба префикса и прикладывает 
 2. В **Settings → Secrets and variables → Actions → Variables** добавьте `ENABLE_PAGES=true`.
 3. В **Actions → Build and verify ELENIUM** запустите workflow для `main`. Публичный адрес появится в результате шага деплоя.
 
-Сборка для GitHub Pages остаётся с `noindex`. Для согласованного переноса на действующий домен выполните отдельную сборку `SITE_MODE=production SITE_ORIGIN=https://ekrupskaya.ru BASE_PATH=/ npm run build` и проверьте её с теми же переменными через `npm test`. Этот режим генерирует canonical и sitemap с боевым доменом. Workflow не включает перенос домена.
+Публикация GitHub Pages генерирует canonical и sitemap для всех девяти страниц. Локальный предпросмотр использует `noindex`. Для согласованного переноса на действующий домен выполните отдельную сборку `SITE_MODE=production SITE_ORIGIN=https://ekrupskaya.ru BASE_PATH=/ npm run build` и проверьте её с теми же переменными через `npm test`. Этот режим генерирует canonical и sitemap с боевым доменом. Workflow не включает перенос домена.
 
 Карта медиаматериалов находится в [docs/media-coverage.json](docs/media-coverage.json).
 
