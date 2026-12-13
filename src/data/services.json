@@ -158,11 +158,11 @@
     {
       "id": "price-07",
       "name": "Окрашивание (корни)",
-      "priceRub": 3500,
+      "priceRub": 3490,
       "sourceServicePriceRub": 5000,
       "sourceHomePrice": "5000 ₽",
       "status": "approved_price",
-      "displayPrice": "3 500 ₽",
+      "displayPrice": "3 490 ₽",
       "category": "okrashivanie",
       "cta": "booking",
       "examples": [
@@ -172,11 +172,11 @@
     {
       "id": "price-08",
       "name": "Окрашивание (короткие)",
-      "priceRub": 4000,
+      "priceRub": 4490,
       "sourceServicePriceRub": 6000,
       "sourceHomePrice": "6000 ₽",
       "status": "approved_price",
-      "displayPrice": "4 000 ₽",
+      "displayPrice": "4 490 ₽",
       "category": "okrashivanie",
       "cta": "booking",
       "examples": [
@@ -186,11 +186,11 @@
     {
       "id": "price-09",
       "name": "Окрашивание (средние)",
-      "priceRub": 5000,
+      "priceRub": 5990,
       "sourceServicePriceRub": 7500,
       "sourceHomePrice": "7500 ₽",
       "status": "approved_price",
-      "displayPrice": "5 000 ₽",
+      "displayPrice": "5 990 ₽",
       "category": "okrashivanie",
       "cta": "booking",
       "examples": [
@@ -200,11 +200,11 @@
     {
       "id": "price-10",
       "name": "Окрашивание (длинные) *",
-      "priceRub": 6000,
+      "priceRub": 7490,
       "sourceServicePriceRub": 8500,
       "sourceHomePrice": "8500 ₽",
       "status": "approved_price",
-      "displayPrice": "6 000 ₽",
+      "displayPrice": "7 490 ₽",
       "category": "okrashivanie",
       "cta": "booking",
       "examples": [
