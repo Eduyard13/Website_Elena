@@ -3,10 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "preview": "node scripts/build.mjs --preview",
     "test": "node --test scripts/site.test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
   }
 }

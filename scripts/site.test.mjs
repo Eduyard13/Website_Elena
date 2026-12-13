@@ -7,7 +7,9 @@ const file = path => new URL('../' + path, import.meta.url);
 const read = path => readFile(file(path), 'utf8');
 const readJson = async path => JSON.parse(await read(path));
 const categories = ['strizhki', 'okrashivanie', 'tonirovanie', 'slozhnoe-okrashivanie', 'ukladki', 'narashchivanie'];
-const routes = ['', 'uslugi/', 'kontakty/', ...categories.map(id => 'uslugi/' + id + '/')];
+const legal = await readJson('src/data/legal.json');
+const coreRoutes = ['', 'uslugi/', 'kontakty/', ...categories.map(id => 'uslugi/' + id + '/')];
+const routes = [...coreRoutes, ...legal.map(doc => doc.path)];
 const menuPath = index => index >= 3 ? 'uslugi/' : routes[index];
 const docs = await Promise.all(routes.map(route => read('dist/' + route + 'index.html')));
 const base = '/' + (process.env.BASE_PATH ?? '/').split('/').filter(Boolean).join('/');
@@ -15,7 +17,7 @@ const prefix = base === '/' ? base : base + '/';
 const escape = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const records = (html, attribute) => [...html.matchAll(new RegExp(attribute + '="([^"]+)"', 'g'))].map(match => match[1]);
 
-test('nine assembled Russian pages with unique metadata and correct navigation', async () => {
+test('thirteen assembled Russian pages with unique metadata and correct navigation', async () => {
   const built = (await readdir(file('dist'), { recursive: true })).filter(path => path.endsWith('.html')).sort();
   assert.deepEqual(built, routes.map(route => route + 'index.html').sort());
   const titles = docs.map(html => html.match(/<title>(.+)<\/title>/)?.[1]);
@@ -25,8 +27,8 @@ test('nine assembled Russian pages with unique metadata and correct navigation',
   for (const [index, html] of docs.entries()) {
     assert.match(html, /<html lang="ru">/);
     assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1);
-    assert.equal((html.match(/aria-current="page"/g) ?? []).length, 3);
-    assert.ok(html.includes('href="' + prefix + menuPath(index) + '" aria-current="page"'));
+    assert.equal((html.match(/aria-current="page"/g) ?? []).length, index < coreRoutes.length ? 3 : 0);
+    if (index < coreRoutes.length) assert.ok(html.includes('href="' + prefix + menuPath(index) + '" aria-current="page"'));
     assert.ok(html.includes('+7 985 559-19-80'));
     assert.ok(html.includes('г. Химки, Молодёжный проезд, д. 6'));
     assert.ok(html.includes('С 10:00 до 22:00'));
@@ -62,7 +64,7 @@ test('all local links, anchors, assets and responsive image candidates resolve',
       }
     }
   }
-  const styles = ['tokens', 'base', 'layout', 'components', 'pages/home', 'pages/services', 'pages/contacts', 'pages/category'];
+  const styles = ['tokens', 'base', 'layout', 'components', 'pages/home', 'pages/services', 'pages/contacts', 'pages/category', 'pages/legal'];
   for (const style of styles) {
     const path = file('dist/assets/css/' + style + '.css');
     const css = await readFile(path, 'utf8');
@@ -127,7 +129,7 @@ test('each page loads content-fingerprinted styles and the approved about layout
   for (const [index, html] of docs.entries()) {
     const links = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map(match => match[1]);
     assert.equal(links.length, 5);
-    const expected = ['tokens', 'base', 'layout', 'components', 'pages/' + (['home', 'services', 'contacts'][index] ?? 'category')];
+    const expected = ['tokens', 'base', 'layout', 'components', 'pages/' + (['home', 'services', 'contacts'][index] ?? (index < coreRoutes.length ? 'category' : 'legal'))];
     for (const [i, href] of links.entries()) {
       assert.ok(href.startsWith(prefix + 'assets/css/' + expected[i] + '-'));
       const content = await readFile(file('dist/' + href.slice(prefix.length)));
@@ -259,10 +261,10 @@ test('approved shared footer preserves the header logo and three phone widgets o
     assert.equal((footer.match(/class="phone-widget"/g) ?? []).length, 3);
     assert.equal((footer.match(/class="footer-messenger"/g) ?? []).length, 3);
     assert.doesNotMatch(footer, /mailto:|ВКонтакте|Instagram|ссылка появится позже/);
-    assert.ok(footer.includes('href="' + prefix + menuPath(index) + '" aria-current="page"'));
+    if (index < coreRoutes.length) assert.ok(footer.includes('href="' + prefix + menuPath(index) + '" aria-current="page"'));
     assert.match(footer, /Главная<\/a>/);
     assert.match(footer, /button-footer/);
-    assert.match(footer, /© 2025 ELENIUM/);
+    assert.match(footer, /© 2026 ELENIUM/);
   }
   const css = await read('dist/assets/css/components.css');
   assert.match(css, /\.footer-grid\s*\{[^}]*grid-template-columns/);
@@ -438,9 +440,11 @@ test('approved contacts page displays three shared phone numbers, original photo
     assert.match(link,/target="_blank"/);
     assert.match(link,/rel="noopener noreferrer"/);
   }
-  assert.match(section,/href="https:\/\/dikidi\.ru\//);
+  assert.ok(section.includes('href="' + salon.footerMessengers.find(item => item.id === 'max').url + '"'));
+  assert.doesNotMatch(section, /<iframe/i);
+  assert.match(section, /Показать карту/);
   assert.doesNotMatch(section,/mailto:|ВКонтакте|Telegram/);
-  const src = section.match(/<iframe src="([^"]+)"/)?.[1];
+  const src = section.match(/data-map-url="([^"]+)"/)?.[1];
   assert.ok(src);
   const map = new URL(src.replaceAll('&amp;','&'));
   assert.equal(map.origin,'https://yandex.ru');
@@ -683,6 +687,49 @@ test('each catalog card opens its category with the same prices, artwork and boo
   if (process.env.SITE_MODE === 'production') {
     const sitemap = await read('dist/sitemap.xml');
     assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]),
-      routes.map(route => new URL(prefix + route, process.env.SITE_ORIGIN).href));
+      [...coreRoutes, ...legal.filter(doc => doc.approved).map(doc => doc.path)].map(route => new URL(prefix + route, process.env.SITE_ORIGIN).href));
+  }
+});
+
+test('legal links, consent controls and draft publication on all routes', async () => {
+  assert.deepEqual(legal.map(doc => doc.path), ['privacy/', 'privacy/consent/', 'privacy/cookies/', 'booking-rules/']);
+  for (const html of docs) {
+    const footer = html.match(/<footer[\s\S]*?<\/footer>/)[0];
+    const header = html.match(/<header[\s\S]*?<\/header>/)[0];
+    for (const doc of legal) {
+      const href = 'href="' + prefix + doc.path + '"';
+      assert.ok(footer.includes(href));
+      assert.ok(!header.includes(href));
+    }
+    assert.match(footer, /data-settings hidden>Настройки cookies/);
+    assert.deepEqual(records(html, 'data-choice'), ['allow', 'deny']);
+    assert.doesNotMatch(html, /<iframe|<form\b|preconnect|dns-prefetch|dikidi|booking-dialog|data-booking|era-cycle/i);
+  }
+  for (const doc of legal) {
+    const html = docs[routes.indexOf(doc.path)];
+    assert.ok(html.includes('<h1>' + doc.heading + '</h1>'));
+    assert.ok(html.includes(doc.version));
+    if (doc.approved) {
+      assert.ok(html.includes('download href="' + prefix + doc.path + doc.id + '.pdf"'));
+      assert.equal((await read('dist/' + doc.path + doc.id + '.pdf')).slice(0, 5), '%PDF-');
+    } else {
+      assert.match(html, /Проект · ожидает согласования/);
+      assert.match(html, /noindex/);
+      assert.doesNotMatch(html, /download href=/);
+    }
+  }
+});
+
+test('every booking and price inquiry is a direct MAX link', async () => {
+  const max = (await readJson('src/data/salon.json')).footerMessengers.find(item => item.id === 'max').url;
+  assert.match(max, /^https:\/\/max\.ru\/u\/[\w-]+$/);
+  for (const html of docs) {
+    const links = [...html.matchAll(/<a\b[^>]*>(?:Записаться|Уточнить стоимость)/g)];
+    assert.ok(links.length);
+    for (const [link] of links) {
+      assert.ok(link.includes('href="' + max + '"'));
+      assert.match(link, /target="_blank" rel="noopener noreferrer"/);
+      assert.match(link, /aria-label="[^"]+MAX, новая вкладка"/);
+    }
   }
 });

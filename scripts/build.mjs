@@ -1,3 +1,4 @@
+import { renderDocument, exportPdf } from './legal.mjs';
 import { createServer } from 'node:http';
 import { createHash } from 'node:crypto';
 import { readFile, mkdir, writeFile, rm, cp, stat } from 'node:fs/promises';
@@ -29,13 +30,18 @@ const menuPages = [
   { path: 'kontakty/', css: 'contacts', label: 'Контакты', title: 'Контакты и маршрут — ELENIUM BEAUTY STUDIO', description: 'Адрес, часы работы, телефон и запись в студию Елены Крупской в Химках.' },
 ];
 const categoryPath = group => 'uslugi/' + group.id + '/';
+const documents = await readJson('legal');
+const legalPages = documents.map(document => ({
+  document, path: document.path, css: 'legal',
+  title: document.heading + ' | ELENIUM BEAUTY STUDIO', description: document.description,
+}));
 const pages = [...menuPages, ...services.groups.map(group => ({
   group, path: categoryPath(group), css: 'category',
   title: group.title + ' в Химках — цены и запись | ELENIUM BEAUTY STUDIO',
   description: group.intro + ' Цены и запись в студию Елены Крупской в Химках.',
-}))];
+})), ...legalPages];
 const templates = Object.fromEntries(await Promise.all(
-  ['head', 'header', 'footer', 'booking'].map(async name => [name, await read('components/' + name + '.html')])
+  ['head', 'header', 'footer', 'cookies'].map(async name => [name, await read('components/' + name + '.html')])
 ));
 const escape = value => String(value).replace(/[&<>"']/g, char =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
@@ -84,14 +90,25 @@ function messengerGroup(place) {
 }
 const footerMessengers = messengerGroup('footer');
 const headerMessengers = messengerGroup('header');
-const channels = salon.booking.channels.filter(channel => channel.enabled && channel.verified);
-const bookingFallback = channels.length ? external(channels[0].url) : 'tel:' + salon.tel;
-function booking(label = 'Записаться онлайн', style = '') {
-  return `<a class="button ${style}" href="${bookingFallback}"${channels.length > 1 ? ' data-booking' : ''}>${escape(label)}</a>`;
+const maxUrl = external(salon.footerMessengers.find(item => item.id === 'max').url);
+function booking(label = 'Записаться онлайн', style = '', css = 'button ' + style) {
+  return `<a class="${css}" href="${maxUrl}" target="_blank" rel="noopener noreferrer" aria-label="${escape(label)} — MAX, новая вкладка">${escape(label)}</a>`;
 }
-const bookingDialog = channels.length > 1 ? render(templates.booking, {
-  bookingChannels: channels.map(channel => `<a class="button" href="${external(channel.url)}">${escape(channel.label)}</a>`).join('') + phoneLink,
-}) : '';
+
+async function documentContent(document) {
+  const { approved, effectiveDate, version, heading, id } = document;
+  let edition = `<strong>Проект · ожидает согласования</strong> <span>${escape(version)}</span>`;
+  if (approved) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(effectiveDate) || new Date(effectiveDate).toISOString().slice(0, 10) !== effectiveDate) {
+      throw new Error('Effective date required for ' + id);
+    }
+    const date = effectiveDate.split('-').reverse().join('.');
+    edition = `<strong>${escape(version)} · действует с ${date}</strong> <a class="button" download href="${prefix + document.path + id}.pdf">Скачать PDF</a>`;
+  }
+  const source = await read('data/legal/' + id + '.md');
+  return { heading: escape(heading), edition, documentText: renderDocument(source, prefix, escape) };
+}
+
 const mapAddress = 'Россия, Московская область, ' + salon.address;
 const mapUrl = external('https://yandex.ru/maps/?mode=routes&rtext=~' + encodeURIComponent(mapAddress));
 const mapSearchUrl = external('https://yandex.ru/maps/?text=' + encodeURIComponent(mapAddress));
@@ -182,8 +199,8 @@ function categoryContent(group) {
 
 const catalog = services.groups.map(group => {
   const rows = services.prices.filter(price => price.category === group.id).map(price => {
-    const cost = price.cta === 'phone'
-      ? `<a class="text-link" href="tel:${salon.tel}">${formatPrice(price)}</a>`
+    const cost = price.cta === 'inquiry'
+      ? booking(price.displayPrice, '', 'text-link')
       : formatPrice(price);
     return `<tr data-price-id="${price.id}"><th scope="row">${escape(price.name)}</th><td>${cost}</td></tr>`;
   }).join('');
@@ -262,7 +279,7 @@ async function build() {
   const urls = [];
   for (const page of pages) {
     const canonical = origin ? origin.origin + prefix + page.path : null;
-    if (canonical) urls.push(canonical);
+    if (canonical && (!page.document || page.document.approved)) urls.push(canonical);
     const active = page.group ? menuPages[1] : page;
     const nav = menuPages.map(link =>
       `<a href="${prefix + link.path}"${link === active ? ' aria-current="page"' : ''}>${link.label}</a>`).join('');
@@ -283,13 +300,20 @@ async function build() {
       })),
     } : salonSchema).replaceAll('<', '\\u003c');
     const data = {
+      legalLinks: documents.map(doc => `<a href="${prefix + doc.path}">${escape(doc.label)}</a>`).join(''),
+      ...(page.document ? await documentContent(page.document) : {}),
       ...common, ...(page.group ? categoryContent(page.group) : {}), nav, footerNav: nav.replace('>О салоне</a>', '>Главная</a>'), styles, structuredData, title: escape(page.title), description: escape(page.description),
       ogImage: escape((origin?.origin ?? '') + (page.group ? local(page.group.photo.src) : ogPath)),
       seo: production
         ? `<link rel="canonical" href="${escape(canonical)}"><meta property="og:url" content="${escape(canonical)}">`
         : '<meta name="robots" content="noindex, nofollow">',
     };
-    const body = render(await read(page.group ? 'pages/uslugi/category.html' : 'pages/' + page.path + 'index.html'), data);
+    if (production && page.document && !page.document.approved) {
+      data.seo += '<meta name="robots" content="noindex, nofollow">';
+    }
+    const template = page.document ? 'pages/legal.html'
+      : page.group ? 'pages/uslugi/category.html' : 'pages/' + page.path + 'index.html';
+    const body = render(await read(template), data);
     const mobileHeaderDetails = `<address><p>${escape(salon.address)}</p><p>${escape(salon.hours)}</p>${headerContacts.map(c => `<p><a href="tel:${c.tel}">${escape(c.phone)}</a></p>`).join('')}${page.css === 'contacts' ? '' : '<p>' + email + '</p>'}</address>`;
     const header = render(templates.header, { ...data, mobileHeaderDetails });
     const output = `<!doctype html>
@@ -299,15 +323,18 @@ ${render(templates.head, data)}
 </head>
 <body>
 ${header}
+${render(templates.cookies, data)}
 <main id="main" tabindex="-1">${body}</main>
 ${render(templates.footer, data)}
 ${lightbox}
-${bookingDialog}
 </body>
 </html>`;
     const target = resolve(dist, page.path, 'index.html');
     await mkdir(dirname(target), { recursive: true });
     await writeFile(target, output);
+    if (page.document?.approved) {
+      await exportPdf(body, resolve(dirname(target), page.document.id + '.pdf'), origin?.origin ?? 'http://localhost');
+    }
     console.log('Built ' + prefix + page.path);
   }
   await writeFile(resolve(dist, '.nojekyll'), '');
@@ -317,7 +344,7 @@ ${bookingDialog}
   await writeFile(resolve(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${production ? urls.map(url => '<url><loc>' + escape(url) + '</loc></url>').join('') : ''}</urlset>\n`);
 }
 
-const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8' };
+const mime = { '.pdf': 'application/pdf', '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8' };
 async function preview(req, res) {
   try {
     const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
