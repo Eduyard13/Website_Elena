@@ -24,9 +24,9 @@ function initCookies() {
   function update(choice) {
     notice.hidden = choice !== 'pending';
     warning.hidden = choice !== 'unavailable';
-    permission.checked = choice === 'allow';
+    permission.checked = choice === 'allow' || choice === 'pending';
     if (!placeholder) return;
-    if (choice !== 'allow') {
+    if (choice === 'deny' || choice === 'unavailable') {
       frame?.remove();
       frame = null;
       placeholder.hidden = false;
@@ -56,7 +56,7 @@ function initCookies() {
     button.hidden = false;
     button.setAttribute('aria-haspopup', 'dialog');
     button.addEventListener('click', () => {
-      permission.checked = readChoice() === 'allow';
+      permission.checked = ['allow', 'pending'].includes(readChoice());
       openDialog(dialog, button);
     });
   }
