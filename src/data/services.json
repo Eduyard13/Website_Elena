@@ -10,7 +10,13 @@
         "services-22",
         "services-24",
         "services-26"
-      ]
+      ],
+      "photo": {
+        "src": "assets/images/services/haircut-card-hd.webp",
+        "width": 1580,
+        "height": 1920,
+        "alt": "Женская стрижка каре с удлинёнными прядями"
+      }
     },
     {
       "id": "okrashivanie",
@@ -21,7 +27,13 @@
         "services-14",
         "services-15",
         "services-12"
-      ]
+      ],
+      "photo": {
+        "src": "assets/images/services/coloring-card-hd.webp",
+        "width": 1478,
+        "height": 1920,
+        "alt": "Окрашивание волос в тёплый розово-золотистый оттенок с локонами"
+      }
     },
     {
       "id": "tonirovanie",
@@ -34,7 +46,13 @@
         "services-17",
         "services-18",
         "services-16"
-      ]
+      ],
+      "photo": {
+        "src": "assets/images/services/toning-card-hd.webp",
+        "width": 1370,
+        "height": 1920,
+        "alt": "Тонирование длинных волос с мягкими переходами оттенков"
+      }
     },
     {
       "id": "slozhnoe-okrashivanie",
@@ -51,15 +69,32 @@
         "services-07",
         "services-08",
         "services-09"
-      ]
+      ],
+      "photo": {
+        "src": "assets/images/services/complex-coloring-card-hd.webp",
+        "width": 1365,
+        "height": 1920,
+        "alt": "Сложное окрашивание длинных волос в холодный блонд с плетением"
+      }
     },
     {
       "id": "ukladki",
       "title": "Укладки и уход",
       "intro": "Укладка на брашинг. Наличие ухода «Холодный ботокс» уточняйте в студии.",
       "examples": [
-        "portfolio-04"
-      ]
+        "portfolio-04",
+        "portfolio-06",
+        "portfolio-07",
+        "portfolio-08",
+        "portfolio-09",
+        "stories-10"
+      ],
+      "photo": {
+        "src": "assets/images/services/styling-card-hd.webp",
+        "width": 1803,
+        "height": 1920,
+        "alt": "Женская укладка длинных волос мягкими локонами"
+      }
     },
     {
       "id": "narashchivanie",
@@ -70,7 +105,13 @@
         "services-10",
         "services-19",
         "services-21"
-      ]
+      ],
+      "photo": {
+        "src": "assets/images/services/extension-card-hd.webp",
+        "width": 1920,
+        "height": 1920,
+        "alt": "Наращивание волос: результат до и после процедуры"
+      }
     }
   ],
   "prices": [
@@ -86,7 +127,8 @@
       "cta": "booking",
       "examples": [
         "services-23"
-      ]
+      ],
+      "description": "Подбираем силуэт и длину с учётом черт лица и естественного движения волос."
     },
     {
       "id": "price-02",
@@ -100,7 +142,8 @@
       "cta": "booking",
       "examples": [
         "services-25"
-      ]
+      ],
+      "description": "Выстраиваем форму на висках, затылке и макушке с учётом направления роста волос."
     },
     {
       "id": "price-03",
@@ -114,7 +157,8 @@
       "cta": "booking",
       "examples": [
         "services-22"
-      ]
+      ],
+      "description": "Согласуем длину и форму, которую будет удобно поддерживать дома."
     },
     {
       "id": "price-04",
@@ -125,7 +169,8 @@
       "status": "source_price",
       "displayPrice": "2 000 ₽",
       "category": "strizhki",
-      "cta": "booking"
+      "cta": "booking",
+      "description": "Освежаем линию стрижки по краю, сохраняя основную форму."
     },
     {
       "id": "price-05",
@@ -139,7 +184,8 @@
       "cta": "booking",
       "examples": [
         "services-24"
-      ]
+      ],
+      "description": "Убираем сухие кончики и выравниваем срез на согласованную длину."
     },
     {
       "id": "price-06",
@@ -153,7 +199,8 @@
       "cta": "booking",
       "examples": [
         "services-26"
-      ]
+      ],
+      "description": "Подбираем длину, густоту и линию чёлки под вашу стрижку."
     },
     {
       "id": "price-07",
@@ -167,7 +214,8 @@
       "cta": "booking",
       "examples": [
         "services-13"
-      ]
+      ],
+      "description": "Обновляем цвет отросшей прикорневой зоны в тон основной длине."
     },
     {
       "id": "price-08",
@@ -181,7 +229,8 @@
       "cta": "booking",
       "examples": [
         "services-14"
-      ]
+      ],
+      "description": "Подбираем оттенок, который подчеркнёт форму короткой стрижки."
     },
     {
       "id": "price-09",
@@ -195,7 +244,8 @@
       "cta": "booking",
       "examples": [
         "services-15"
-      ]
+      ],
+      "description": "Выравниваем цвет от корней до кончиков с учётом исходного оттенка."
     },
     {
       "id": "price-10",
@@ -209,7 +259,8 @@
       "cta": "booking",
       "examples": [
         "services-12"
-      ]
+      ],
+      "description": "Согласуем тон по всей длине, уделяя внимание переходу от корней к концам."
     },
     {
       "id": "price-11",
@@ -223,7 +274,8 @@
       "cta": "booking",
       "examples": [
         "services-06"
-      ]
+      ],
+      "description": "Придаём короткой стрижке более тёплый или прохладный оттенок."
     },
     {
       "id": "price-12",
@@ -237,7 +289,8 @@
       "cta": "booking",
       "examples": [
         "services-28"
-      ]
+      ],
+      "description": "Корректируем нюанс цвета на средней длине с учётом текущей базы."
     },
     {
       "id": "price-13",
@@ -251,7 +304,8 @@
       "cta": "booking",
       "examples": [
         "services-27"
-      ]
+      ],
+      "description": "Освежаем оттенок по длине и на концах, сохраняя характер цвета."
     },
     {
       "id": "price-14",
@@ -265,7 +319,8 @@
       "cta": "booking",
       "examples": [
         "services-20"
-      ]
+      ],
+      "description": "Расставляем световые акценты на отдельных прядях короткой стрижки."
     },
     {
       "id": "price-15",
@@ -279,7 +334,8 @@
       "cta": "booking",
       "examples": [
         "services-04"
-      ]
+      ],
+      "description": "Создаём переходы между оттенками, подчёркивая движение прядей."
     },
     {
       "id": "price-16",
@@ -293,7 +349,8 @@
       "cta": "booking",
       "examples": [
         "services-05"
-      ]
+      ],
+      "description": "Распределяем светлые и тёмные участки по длине для плавной растяжки цвета."
     },
     {
       "id": "price-17",
@@ -308,7 +365,8 @@
       "examples": [
         "services-03",
         "services-29"
-      ]
+      ],
+      "description": "Осветляем пряди чёлки и подбираем для них оттенок."
     },
     {
       "id": "price-18",
@@ -319,7 +377,8 @@
       "status": "source_price",
       "displayPrice": "8 500 ₽",
       "category": "slozhnoe-okrashivanie",
-      "cta": "booking"
+      "cta": "booking",
+      "description": "Выделяем пряди у лица и тонируем их в согласованный цвет."
     },
     {
       "id": "price-19",
@@ -333,7 +392,8 @@
       "cta": "booking",
       "examples": [
         "services-17"
-      ]
+      ],
+      "description": "Обновляем основной цвет коротких волос и уточняем оттенок тонированием."
     },
     {
       "id": "price-20",
@@ -347,7 +407,8 @@
       "cta": "booking",
       "examples": [
         "services-18"
-      ]
+      ],
+      "description": "Сочетаем окрашивание с коррекцией оттенка по средней длине."
     },
     {
       "id": "price-21",
@@ -361,7 +422,8 @@
       "cta": "booking",
       "examples": [
         "services-16"
-      ]
+      ],
+      "description": "Создаём основной тон и дорабатываем цвет по длине и на концах."
     },
     {
       "id": "price-22",
@@ -372,7 +434,8 @@
       "status": "source_price",
       "displayPrice": "3 000 ₽",
       "category": "ukladki",
-      "cta": "booking"
+      "cta": "booking",
+      "description": "Укладываем волосы феном и круглой щёткой, задаём объём и направление кончиков."
     },
     {
       "id": "price-23",
@@ -386,7 +449,8 @@
       "cta": "booking",
       "examples": [
         "services-02"
-      ]
+      ],
+      "description": "Работаем с тёмным пигментом. Возможную степень осветления обсуждаем после оценки состояния волос."
     },
     {
       "id": "price-24",
@@ -400,7 +464,8 @@
       "cta": "phone",
       "examples": [
         "services-11"
-      ]
+      ],
+      "description": "Подбираем длину и объём прядей. Стоимость уточняйте в студии."
     }
   ],
   "extra": {

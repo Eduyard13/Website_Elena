@@ -6,25 +6,27 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 const file = path => new URL('../' + path, import.meta.url);
 const read = path => readFile(file(path), 'utf8');
 const readJson = async path => JSON.parse(await read(path));
-const routes = ['', 'uslugi/', 'kontakty/'];
+const categories = ['strizhki', 'okrashivanie', 'tonirovanie', 'slozhnoe-okrashivanie', 'ukladki', 'narashchivanie'];
+const routes = ['', 'uslugi/', 'kontakty/', ...categories.map(id => 'uslugi/' + id + '/')];
+const menuPath = index => index >= 3 ? 'uslugi/' : routes[index];
 const docs = await Promise.all(routes.map(route => read('dist/' + route + 'index.html')));
 const base = '/' + (process.env.BASE_PATH ?? '/').split('/').filter(Boolean).join('/');
 const prefix = base === '/' ? base : base + '/';
 const escape = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const records = (html, attribute) => [...html.matchAll(new RegExp(attribute + '="([^"]+)"', 'g'))].map(match => match[1]);
 
-test('three assembled Russian pages with unique metadata and correct navigation', async () => {
+test('nine assembled Russian pages with unique metadata and correct navigation', async () => {
   const built = (await readdir(file('dist'), { recursive: true })).filter(path => path.endsWith('.html')).sort();
-  assert.deepEqual(built, ['index.html', 'kontakty/index.html', 'uslugi/index.html']);
+  assert.deepEqual(built, routes.map(route => route + 'index.html').sort());
   const titles = docs.map(html => html.match(/<title>(.+)<\/title>/)?.[1]);
   assert.ok(titles.every(Boolean));
-  assert.equal(new Set(titles).size, 3);
-  assert.equal(new Set(docs.map(html => html.match(/name="description" content="([^"]+)"/)?.[1])).size, 3);
+  assert.equal(new Set(titles).size, routes.length);
+  assert.equal(new Set(docs.map(html => html.match(/name="description" content="([^"]+)"/)?.[1])).size, routes.length);
   for (const [index, html] of docs.entries()) {
     assert.match(html, /<html lang="ru">/);
     assert.equal((html.match(/<h1(?:\s|>)/g) ?? []).length, 1);
     assert.equal((html.match(/aria-current="page"/g) ?? []).length, 3);
-    assert.ok(html.includes('href="' + prefix + routes[index] + '" aria-current="page"'));
+    assert.ok(html.includes('href="' + prefix + menuPath(index) + '" aria-current="page"'));
     assert.ok(html.includes('+7 985 559-19-80'));
     assert.ok(html.includes('г. Химки, Молодёжный проезд, д. 6'));
     assert.ok(html.includes('С 10:00 до 22:00'));
@@ -60,7 +62,7 @@ test('all local links, anchors, assets and responsive image candidates resolve',
       }
     }
   }
-  const styles = ['tokens', 'base', 'layout', 'components', 'pages/home', 'pages/services', 'pages/contacts'];
+  const styles = ['tokens', 'base', 'layout', 'components', 'pages/home', 'pages/services', 'pages/contacts', 'pages/category'];
   for (const style of styles) {
     const path = file('dist/assets/css/' + style + '.css');
     const css = await readFile(path, 'utf8');
@@ -125,7 +127,7 @@ test('each page loads content-fingerprinted styles and the approved about layout
   for (const [index, html] of docs.entries()) {
     const links = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map(match => match[1]);
     assert.equal(links.length, 5);
-    const expected = ['tokens', 'base', 'layout', 'components', 'pages/' + ['home', 'services', 'contacts'][index]];
+    const expected = ['tokens', 'base', 'layout', 'components', 'pages/' + (['home', 'services', 'contacts'][index] ?? 'category')];
     for (const [i, href] of links.entries()) {
       assert.ok(href.startsWith(prefix + 'assets/css/' + expected[i] + '-'));
       const content = await readFile(file('dist/' + href.slice(prefix.length)));
@@ -257,7 +259,7 @@ test('approved shared footer preserves the header logo and three phone widgets o
     assert.equal((footer.match(/class="phone-widget"/g) ?? []).length, 3);
     assert.equal((footer.match(/class="footer-messenger"/g) ?? []).length, 3);
     assert.doesNotMatch(footer, /mailto:|ВКонтакте|Instagram|ссылка появится позже/);
-    assert.ok(footer.includes('href="' + prefix + routes[index] + '" aria-current="page"'));
+    assert.ok(footer.includes('href="' + prefix + menuPath(index) + '" aria-current="page"'));
     assert.match(footer, /Главная<\/a>/);
     assert.match(footer, /button-footer/);
     assert.match(footer, /© 2025 ELENIUM/);
@@ -517,7 +519,7 @@ test('haircut photo uses approved processed WebP, with responsive crop and no ot
   assert.match(css,/#strizhki \.service-visual-photo img \{ object-fit:cover; object-position:50% 35%;/);
   assert.match(css,/#strizhki \.service-visual-photo \{[^}]*aspect-ratio:1580\/1920/);
   assert.equal((docs[1].match(/haircut-card-hd\.webp/g) ?? []).length,1);
-  assert.ok(docs.slice(0,1).concat(docs.slice(2)).every(html=>!html.includes('haircut-card-hd.webp')));
+  assert.ok([docs[0], docs[2]].every(html=>!html.includes('haircut-card-hd.webp')));
 });
 
 test('coloring photo is the approved portrait, with full-height responsive framing', async () => {
@@ -528,7 +530,7 @@ test('coloring photo is the approved portrait, with full-height responsive frami
   assert.match(css,/#okrashivanie \.service-visual-photo \{[^}]*min-height:calc\(26cqw \* 1920 \/ 1478\)/);
   assert.match(css,/#okrashivanie \.service-visual-photo \{[^}]*aspect-ratio:1478\/1920/);
   assert.equal((docs[1].match(/\/coloring-card-hd\.webp/g) ?? []).length,1);
-  assert.ok(docs.slice(0,1).concat(docs.slice(2)).every(html=>!html.includes('/coloring-card-hd.webp')));
+  assert.ok([docs[0], docs[2]].every(html=>!html.includes('/coloring-card-hd.webp')));
 });
 
 test('toning portrait uses approved image and responsive full-height proportions', async () => {
@@ -539,7 +541,7 @@ test('toning portrait uses approved image and responsive full-height proportions
   assert.match(css,/#tonirovanie \.service-visual-photo \{[^}]*min-height:calc\(26cqw \* 1920 \/ 1370\)/);
   assert.match(css,/#tonirovanie \.service-visual-photo \{[^}]*aspect-ratio:1370\/1920/);
   assert.equal((docs[1].match(/toning-card-hd\.webp/g) ?? []).length,1);
-  assert.ok(docs.slice(0,1).concat(docs.slice(2)).every(html=>!html.includes('toning-card-hd.webp')));
+  assert.ok([docs[0], docs[2]].every(html=>!html.includes('toning-card-hd.webp')));
 });
 
 test('complex coloring portrait preserves approved photo and responsive proportions', async () => {
@@ -550,7 +552,7 @@ test('complex coloring portrait preserves approved photo and responsive proporti
   assert.match(css,/#slozhnoe-okrashivanie \.service-visual-photo \{[^}]*min-height:calc\(26cqw \* 1920 \/ 1365\)/);
   assert.match(css,/#slozhnoe-okrashivanie \.service-visual-photo \{[^}]*aspect-ratio:1365\/1920/);
   assert.equal((docs[1].match(/complex-coloring-card-hd\.webp/g) ?? []).length,1);
-  assert.ok(docs.slice(0,1).concat(docs.slice(2)).every(html=>!html.includes('complex-coloring-card-hd.webp')));
+  assert.ok([docs[0], docs[2]].every(html=>!html.includes('complex-coloring-card-hd.webp')));
 });
 
 test('styling portrait uses approved WebP with responsive full-height proportions', async () => {
@@ -561,7 +563,7 @@ test('styling portrait uses approved WebP with responsive full-height proportion
   assert.match(css,/#ukladki \.service-visual-photo \{[^}]*min-height:calc\(26cqw \* 1920 \/ 1803\)/);
   assert.match(css,/#ukladki \.service-visual-photo \{[^}]*aspect-ratio:1803\/1920/);
   assert.equal((docs[1].match(/\/styling-card-hd\.webp/g) ?? []).length,1);
-  assert.ok(docs.slice(0,1).concat(docs.slice(2)).every(html=>!html.includes('/styling-card-hd.webp')));
+  assert.ok([docs[0], docs[2]].every(html=>!html.includes('/styling-card-hd.webp')));
 });
 
 test('extension card keeps both halves of the approved square comparison visible', async () => {
@@ -573,7 +575,7 @@ test('extension card keeps both halves of the approved square comparison visible
   assert.match(css,/#narashchivanie \.service-visual-photo img \{ object-fit:contain/);
   assert.match(css,/#narashchivanie \.service-visual-photo \{[^}]*aspect-ratio:1\/1/);
   assert.equal((docs[1].match(/\/extension-card-hd\.webp/g) ?? []).length,1);
-  assert.ok(docs.slice(0,1).concat(docs.slice(2)).every(html=>!html.includes('/extension-card-hd.webp')));
+  assert.ok([docs[0], docs[2]].every(html=>!html.includes('/extension-card-hd.webp')));
 });
 
 test('shared header displays two primary phone widgets and the same three brand icons as footer', async () => {
@@ -647,4 +649,40 @@ test('coloring uses the four updated prices and retains the surcharge', async ()
   assert.deepEqual(records(section,'data-price-id'),expected.map(p=>p[0]));
   for (const [id,,price] of expected) assert.ok(section.match(new RegExp('<tr data-price-id="'+id+'">[^]*?<\/tr>'))?.[0].includes(price));
   assert.ok(section.includes(data.surcharge));
+});
+
+test('each catalog card opens its category with the same prices, artwork and booking', async () => {
+  const { groups, prices, surcharge } = await readJson('src/data/services.json');
+  assert.deepEqual(groups.map(group => group.id), categories);
+  const booking = records(docs[1].match(/class="button service-book"[^>]+/)[0], 'href')[0];
+  const allPrices = [];
+  for (const [index, group] of groups.entries()) {
+    const html = docs[index + 3];
+    const section = docs[1].split('id="' + group.id + '"')[1].split('</section>')[0];
+    assert.deepEqual(records(section, 'class="detail-link" href'), [prefix + routes[index + 3]]);
+    assert.ok(html.includes('<h1>' + escape(group.title) + '</h1>'));
+    assert.equal(html.includes(surcharge), group.id === 'okrashivanie');
+    assert.doesNotMatch(html, /Барбер мужские стрижки|price-25/);
+    const schema = JSON.parse(html.match(/application\/ld\+json">(.+?)<\/script>/)[1]);
+    assert.equal(schema.name, group.title);
+    const entries = prices.filter(price => price.category === group.id);
+    assert.deepEqual(records(html, 'data-price-id'), entries.map(price => price.id));
+    assert.deepEqual(schema.offers.map(offer => offer.price ?? null), entries.map(price => price.priceRub));
+    for (const entry of entries) {
+      const row = html.split('data-price-id="' + entry.id + '"')[1].split('</article>')[0];
+      for (const value of [entry.name, entry.description, entry.displayPrice, booking]) assert.ok(row.includes(escape(value)));
+      allPrices.push(entry.id);
+    }
+    assert.deepEqual(records(html, 'data-media-id'), group.examples);
+    for (const other of groups) {
+      assert.equal(html.includes('src="' + prefix + other.photo.src + '"'), other === group);
+      if (other !== group) assert.ok(html.includes('href="' + prefix + 'uslugi/' + other.id + '/"'));
+    }
+  }
+  assert.deepEqual(allPrices.sort(), prices.map(price => price.id).sort());
+  if (process.env.SITE_MODE === 'production') {
+    const sitemap = await read('dist/sitemap.xml');
+    assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]),
+      routes.map(route => new URL(prefix + route, process.env.SITE_ORIGIN).href));
+  }
 });

@@ -270,3 +270,20 @@
     --removed-row-half:calc(15px * .675 + 9px + .5px);
   }
 }
+
+.service-actions { display:flex; align-items:center; gap:12px; position:relative; }
+.detail-link {
+  min-height:44px; text-align:center;
+  display:flex; align-items:center; justify-content:center; gap:4px;
+  color:#664529; font-size:clamp(12px,1.04cqw,18px); line-height:1.2;
+  text-decoration:none; transition:color .2s,text-shadow .2s;
+}
+.detail-link span { transition:transform .2s; }
+.detail-link:is(:hover,:focus-visible) { color:#805115; text-shadow:0 0 10px #dca85488; }
+.detail-link:is(:hover,:focus-visible) span { transform:translateX(3px); }
+@media (min-width:821px) and (max-width:980px) {
+  .detail-link { position:absolute; top:100%; min-height:23px; left:8px; }
+}
+@media (max-width:345px), (min-width:451px) and (max-width:485px) {
+  .service-actions { gap:6px; }
+}
