@@ -265,11 +265,11 @@
     {
       "id": "price-11",
       "name": "Тонирование (короткие)",
-      "priceRub": 4500,
+      "priceRub": 3990,
       "sourceServicePriceRub": 4500,
       "sourceHomePrice": "4500 ₽",
-      "status": "source_price",
-      "displayPrice": "4 500 ₽",
+      "status": "approved_price",
+      "displayPrice": "3 990 ₽",
       "category": "tonirovanie",
       "cta": "booking",
       "examples": [
@@ -280,11 +280,11 @@
     {
       "id": "price-12",
       "name": "Тонирование (средние)",
-      "priceRub": 5500,
+      "priceRub": 4990,
       "sourceServicePriceRub": 5500,
       "sourceHomePrice": "5500 ₽",
-      "status": "source_price",
-      "displayPrice": "5 500 ₽",
+      "status": "approved_price",
+      "displayPrice": "4 990 ₽",
       "category": "tonirovanie",
       "cta": "booking",
       "examples": [
@@ -295,11 +295,11 @@
     {
       "id": "price-13",
       "name": "Тонирование (длинные)",
-      "priceRub": 7000,
+      "priceRub": 6490,
       "sourceServicePriceRub": 7000,
       "sourceHomePrice": "7000 ₽",
-      "status": "source_price",
-      "displayPrice": "7 000 ₽",
+      "status": "approved_price",
+      "displayPrice": "6 490 ₽",
       "category": "tonirovanie",
       "cta": "booking",
       "examples": [
@@ -383,11 +383,11 @@
     {
       "id": "price-19",
       "name": "Окрашивание + тонирование (короткие)",
-      "priceRub": 8000,
+      "priceRub": 7290,
       "sourceServicePriceRub": 8000,
       "sourceHomePrice": "8000 ₽",
-      "status": "source_price",
-      "displayPrice": "8 000 ₽",
+      "status": "approved_price",
+      "displayPrice": "7 290 ₽",
       "category": "tonirovanie",
       "cta": "booking",
       "examples": [
@@ -398,11 +398,11 @@
     {
       "id": "price-20",
       "name": "Окрашивание + тонирование (средние)",
-      "priceRub": 12000,
+      "priceRub": 7990,
       "sourceServicePriceRub": 12000,
       "sourceHomePrice": "12000 ₽",
-      "status": "source_price",
-      "displayPrice": "12 000 ₽",
+      "status": "approved_price",
+      "displayPrice": "7 990 ₽",
       "category": "tonirovanie",
       "cta": "booking",
       "examples": [
@@ -413,11 +413,11 @@
     {
       "id": "price-21",
       "name": "Окрашивание + тонирование (длинные)",
-      "priceRub": 14000,
+      "priceRub": 8990,
       "sourceServicePriceRub": 14000,
       "sourceHomePrice": "14000 ₽",
-      "status": "source_price",
-      "displayPrice": "14 000 ₽",
+      "status": "approved_price",
+      "displayPrice": "8 990 ₽",
       "category": "tonirovanie",
       "cta": "booking",
       "examples": [
