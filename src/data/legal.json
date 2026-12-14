@@ -8,7 +8,8 @@
     "version": "ELENIUM-PRIVACY-1.2",
     "approved": false,
     "effectiveDate": null,
-    "review": true
+    "review": true,
+    "proposedDate": "14.12.2026"
   },
   {
     "id": "consent",
@@ -29,7 +30,8 @@
     "version": "ELENIUM-COOKIES-1.2",
     "approved": false,
     "effectiveDate": null,
-    "review": true
+    "review": true,
+    "proposedDate": "14.12.2026"
   },
   {
     "id": "booking_rules",

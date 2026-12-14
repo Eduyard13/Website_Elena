@@ -127,7 +127,18 @@ test('branded noindex error and transparent site icons on every route', () => {
   }
   assert.equal(integrations(false), '');
   for (const page of [error, ...paths.map(html)]) {
-    if (production) assert.equal(page.split('name="metrika-id" content="115060305"').length, 2);
+    const id = process.env.METRIKA_ID ?? '115060305';
+    const on = production && !!id && (process.env.METRIKA_APPROVED ?? 'true') === 'true';
+    assert.equal(page.includes('Яндекс Метрика автоматически использует'), on);
+    if (on) assert.equal(page.split('name="metrika-id" content="' + id + '"').length, 2);
     else assert.doesNotMatch(page, /metrika-id|analytics-permission|mc\.yandex/);
   }
+});
+
+test('counter defaults, explicit opt-out, alternate ID and preview isolation', () => {
+  assert.match(integrations(true, {}), /content="115060305"/);
+  assert.equal(integrations(true, { METRIKA_APPROVED: 'false' }), '');
+  assert.match(integrations(true, { METRIKA_ID: '123' }), /content="123"/);
+  assert.throws(() => integrations(true, { METRIKA_ID: 'invalid' }));
+  assert.equal(integrations(false, { METRIKA_APPROVED: 'true', METRIKA_ID: '123' }), '');
 });

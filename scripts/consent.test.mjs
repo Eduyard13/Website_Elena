@@ -25,7 +25,9 @@ const contacts = root + 'kontakty/';
 const key = 'elenium-cookie-consent-v1';
 const shots = process.env.SCREENSHOTS;
 const failures = [];
-const production = process.env.SITE_MODE === 'production';
+const counter = Number(process.env.METRIKA_ID ?? '115060305');
+const production = process.env.SITE_MODE === 'production' && !!counter &&
+  (process.env.METRIKA_APPROVED ?? 'true') === 'true';
 const tag = 'https://mc.yandex.ru/metrika/tag.js';
 const requests = [];
 try {
@@ -183,7 +185,7 @@ try {
           }
           return window.ym.a;
         });
-        assert.ok(calls.every(c => c[0] === 115060305));
+        assert.ok(calls.every(c => c[0] === counter));
         assert.deepEqual(calls.slice(0,2).map(c=>c[1]),['init','hit']);
         assert.equal(calls[1][2], 'https://elenium-beauty.ru/' + path);
         assert.equal(calls[1][3].referer,'https://ya.ru/');
@@ -213,6 +215,36 @@ try {
       await disabled.goto(contacts);
       await disabled.waitForSelector('.storage-warning');
       assert.deepEqual(outgoing.filter(url=>!url.startsWith('https://yandex.ru/map-widget/')), Array(4).fill(tag));
+      const peer = await metrics.newPage();
+      await peer.goto(root);
+      assert.equal(await peer.evaluate(() => typeof window.ym), 'undefined');
+      await tab.locator('footer [data-settings]').click();
+      await tab.locator('#analytics-permission').check();
+      await tab.locator('[data-save]').click();
+      for (const view of [tab, peer]) {
+        await view.waitForFunction(() => window.ym?.a.length === 2);
+        await view.evaluate(() => {
+          document.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); });
+          document.querySelector('footer a[href^="https://max.ru/"]').click();
+        });
+        assert.equal(await view.evaluate(() => window.ym.a[2][2]), 'max_booking');
+      }
+      await tab.locator('footer [data-settings]').click();
+      await tab.locator('#analytics-permission').uncheck();
+      await Promise.all([tab.waitForEvent('load'), peer.waitForEvent('load'), tab.locator('[data-save]').click()]);
+      for (const view of [tab, peer]) {
+        assert.equal(await view.evaluate(() => typeof window.ym), 'undefined');
+        assert.equal(await view.evaluate(key => JSON.parse(localStorage.getItem(key)).analytics, key), false);
+      }
+      await peer.locator('footer [data-settings]').click();
+      await peer.locator('#analytics-permission').check();
+      await peer.locator('[data-save]').click();
+      await peer.waitForFunction(() => window.ym?.a.length === 2);
+      await peer.evaluate(() => Object.defineProperty(window, 'localStorage', {
+        get() { throw new DOMException('Blocked', 'SecurityError'); },
+      }));
+      await peer.waitForSelector('.storage-warning');
+      assert.deepEqual(await peer.evaluate(() => window.ym.a.map(call => call[1])), ['init','hit','destruct']);
       await metrics.close();
     }
   }

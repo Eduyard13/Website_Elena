@@ -114,7 +114,7 @@ async function documentContent(document) {
     edition = `<strong>${escape(version)} · действует с ${date}</strong> <a class="button" download href="${prefix + document.path + id}.pdf">Скачать PDF</a>`;
   }
   if (document.review) {
-    edition += ` <a class="button" download href="${prefix + document.path + id}.pdf">Скачать проект PDF</a>`;
+    edition += ` <span>Предлагаемая дата вступления в силу — ${document.proposedDate} при публикации в этот день</span> <a class="button" download href="${prefix + document.path + id}.pdf">Скачать проект PDF</a>`;
   }
   const source = await read('data/legal/' + id + '.md');
   return { heading: escape(heading), edition, documentText: renderDocument(source, prefix, escape) };
@@ -293,6 +293,8 @@ async function build() {
     await writeFile(resolve(dist, versionedPath), content);
     stylesheetPaths.set(name, versionedPath);
   }
+  const tags = integrations(production);
+  const analyticsEnabled = tags.includes('name="metrika-id"');
   const urls = [];
   for (const page of pages) {
     const canonical = production && !page.error ? origin.origin + prefix + page.path : null;
@@ -310,11 +312,11 @@ async function build() {
       ...common, ...(page.group ? categoryContent(page.group) : {}), nav, footerNav: nav.replace('>О салоне</a>', '>Главная</a>'), styles, structuredData, title: escape(page.title), description: escape(page.description),
       ogImage: escape(siteRoot + 'assets/images/share/' + (page.group?.id ?? 'site') + '.jpg'),
       ogAlt: escape(salon.brand + ' — ' + (page.group?.photo.alt ?? images.get('salon-03').alt)),
-      integrations: integrations(production),
-      notice: production
+      integrations: tags,
+      notice: analyticsEnabled
         ? 'Яндекс Метрика автоматически использует cookies для статистики посещений и кликов. Карта загружается с вашего разрешения. «Отклонить» отключит обе функции. Изменить выбор можно в настройках cookies.'
         : 'Мы сохраняем необходимые технические настройки. С вашего разрешения загружаем встроенные Яндекс Карты, которым могут передаваться технические сведения. Вы можете изменить выбор в любое время.',
-      analyticsSettings: integrations(production).includes('name="metrika-id"')
+      analyticsSettings: analyticsEnabled
         ? '<label hidden><input type="checkbox" id="analytics-permission"> Яндекс Метрика включена автоматически. Снимите отметку для отказа от аналитики.</label>'
         : '',
       seo: canonical
