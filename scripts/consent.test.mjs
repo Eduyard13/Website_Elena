@@ -25,6 +25,8 @@ const contacts = root + 'kontakty/';
 const key = 'elenium-cookie-consent-v1';
 const shots = process.env.SCREENSHOTS;
 const failures = [];
+const production = process.env.SITE_MODE === 'production';
+const tag = 'https://mc.yandex.ru/metrika/tag.js';
 const requests = [];
 try {
   const context = await browser.newContext({ reducedMotion:'reduce' });
@@ -35,6 +37,7 @@ try {
   await context.route('**/*', route => {
     const url = route.request().url();
     if (url.startsWith(root)) return route.continue();
+    if (production && url === tag) return route.fulfill({contentType:'application/javascript', body:'/* intercepted */'});
     requests.push(url);
     return route.fulfill({ contentType:'text/html', body:'<p>External request intercepted</p>' });
   });
@@ -62,7 +65,8 @@ try {
   assert.deepEqual(await page.evaluate(() => [localStorage.length, sessionStorage.length]), [0,0]);
   await page.setViewportSize({width:390,height:844});
   await page.goto(contacts);
-  await page.locator('[data-choice="deny"]').click();
+  if (production) await page.waitForFunction(() => window.ym?.a.length === 2);
+  await Promise.all([production && page.waitForEvent('load'), page.locator('[data-choice="deny"]').click()]);
   await page.reload();
   await page.locator('.cookie-notice').waitFor({state:'hidden'});
   if (shots) {
@@ -155,53 +159,63 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
 
-  // Isolated browser fixture. No counter is configured in the release or contacted here.
-  const metrics = await browser.newContext();
-  const outgoing = [];
-  await metrics.route('**/*', async route => {
-    const url = route.request().url();
-    if (!url.startsWith(root)) {
-      outgoing.push(url);
-      return route.fulfill({ contentType: 'application/javascript', body: '/* intercepted */' });
+  if (production) {
+    for (const width of [390,1440]) {
+      const metrics = await browser.newContext({ viewport:{width,height:900} });
+      const outgoing = [];
+      await metrics.route('**/*', route => {
+        const url = route.request().url();
+        if (url.startsWith(root)) return route.continue();
+        outgoing.push(url);
+        return route.fulfill({ contentType:'application/javascript', body:'/* intercepted */' });
+      });
+      const tab = await metrics.newPage();
+      tab.setDefaultTimeout(5000);
+      for (const path of ['', 'kontakty/', 'uslugi/', '']) {
+        await tab.goto(root + path + '?phone=secret', { referer:'https://ya.ru/private?name=secret' });
+        await tab.waitForFunction(() => window.ym?.a.length === 2);
+        await tab.waitForLoadState('networkidle');
+        const calls = await tab.evaluate(() => {
+          window.dispatchEvent(new Event('pageshow'));
+          document.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); });
+          for (const a of document.querySelectorAll('a[href]')) {
+            if (a.matches('[href^="tel:"], [href*="max.ru/u/"], [href*="t.me/"], [href*="wa.me/"], .contacts-actions a, .direction, .category-nav a, .detail-link')) a.click();
+          }
+          return window.ym.a;
+        });
+        assert.ok(calls.every(c => c[0] === 115060305));
+        assert.deepEqual(calls.slice(0,2).map(c=>c[1]),['init','hit']);
+        assert.equal(calls[1][2], 'https://elenium-beauty.ru/' + path);
+        assert.equal(calls[1][3].referer,'https://ya.ru/');
+        assert.doesNotMatch(JSON.stringify(calls), /secret|private|max\.ru|\+7/);
+        const goals = calls.slice(2);
+        assert.ok(goals.every(c => c[1] === 'reachGoal'));
+        for (const [goal, selector] of Object.entries({
+          phone:'a[href^="tel:"]', max_booking:'a[href*="max.ru/u/"]', telegram:'a[href*="t.me/"]',
+          whatsapp:'a[href*="wa.me/"]', route:'.contacts-actions a[href*="yandex.ru"]',
+          category:'.direction, .category-nav a, .detail-link',
+        })) assert.equal(goals.filter(c=>c[2]===goal).length, await tab.locator(selector).count(), goal);
+        if (!path) assert.deepEqual(goals.filter(c=>c[2]==='category').map(c=>c[3].category),
+          ['strizhki','okrashivanie','tonirovanie','slozhnoe-okrashivanie','ukladki','narashchivanie']);
+      }
+      await tab.locator('footer [data-settings]').click();
+      await tab.locator('#analytics-permission').uncheck();
+      await tab.locator('#maps-permission').check();
+      await Promise.all([tab.waitForEvent('load'), tab.locator('[data-save]').click()]);
+      await tab.goto(contacts);
+      await tab.waitForSelector('iframe');
+      await tab.reload();
+      assert.equal(await tab.evaluate(() => typeof window.ym), 'undefined');
+      const disabled = await metrics.newPage();
+      await disabled.addInitScript(() => Object.defineProperty(window, 'localStorage', {
+        get() { throw new DOMException('Blocked','SecurityError'); },
+      }));
+      await disabled.goto(contacts);
+      await disabled.waitForSelector('.storage-warning');
+      assert.deepEqual(outgoing.filter(url=>!url.startsWith('https://yandex.ru/map-widget/')), Array(4).fill(tag));
+      await metrics.close();
     }
-    if (!url.startsWith(contacts)) return route.continue();
-    const response = await route.fetch();
-    const body = (await response.text())
-      .replace('</head>', '<meta name="metrika-id" content="1"></head>')
-      .replace('</label>', '</label><label hidden><input type="checkbox" id="analytics-permission">Analytics</label>');
-    return route.fulfill({response, body});
-  });
-  const testPage = await metrics.newPage();
-  testPage.setDefaultTimeout(5000);
-  await testPage.goto(contacts + '?private=secret');
-  await testPage.locator('[data-choice="deny"]').click();
-  await testPage.reload();
-  await testPage.locator('footer [data-settings]').click();
-  assert.equal(await testPage.locator('#analytics-permission').isChecked(),false);
-  assert.deepEqual(outgoing, []);
-  await testPage.locator('#analytics-permission').check();
-  await testPage.locator('[data-save]').click();
-  await testPage.waitForFunction(() => window.ym?.a.length === 2);
-  assert.equal(await testPage.locator('iframe').count(),0);
-  const calls = await testPage.evaluate(() => {
-    document.addEventListener('click', e => e.preventDefault(), { once:true });
-    document.querySelector('.contact-book').click();
-    return window.ym.a;
-  });
-  assert.equal(calls[2][2],'max_booking');
-  assert.doesNotMatch(JSON.stringify(calls), /secret|max\.ru/);
-  await testPage.locator('footer [data-settings]').click();
-  await testPage.locator('#analytics-permission').uncheck();
-  await Promise.all([testPage.waitForEvent('load'), testPage.locator('[data-save]').click()]);
-  assert.equal(await testPage.evaluate(() => typeof window.ym), 'undefined');
-  const disabled = await metrics.newPage();
-  await disabled.addInitScript(() => Object.defineProperty(window, 'localStorage', {
-    get() { throw new DOMException('Blocked','SecurityError'); },
-  }));
-  await disabled.goto(contacts);
-  await disabled.waitForSelector('.storage-warning');
-  assert.deepEqual(outgoing, ['https://mc.yandex.ru/metrika/tag.js']);
-  await metrics.close();
+  }
   assert.deepEqual(failures, []);
   console.log('13 routes + 404, 70 viewport checks, menu, gallery, reviews, isolated analytics, network, denial, permission, revocation, storage sync, invalid and blocked storage, no JS passed');
 } finally {

@@ -22,25 +22,30 @@ function initCookies() {
   const counter = document.querySelector('meta[name="metrika-id"]')?.content;
   const analytics = dialog.querySelector('#analytics-permission');
   let active = false;
+  let stop;
   let frame;
+
+  function enabled() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key));
+      return saved === null || (saved.version === version &&
+        ['allow', 'deny'].includes(saved.choice) && saved.analytics !== false);
+    } catch { return false; }
+  }
 
   function syncAnalytics(choice) {
     if (!counter) return;
     analytics.parentElement.hidden = false;
-    let allowed = false;
-    try {
-      allowed = ['allow', 'deny'].includes(choice) &&
-        JSON.parse(localStorage.getItem(key))?.analytics === true;
-    } catch { /* No persistent choice, no analytics. */ }
+    const allowed = choice !== 'unavailable' && enabled();
     analytics.checked = allowed;
     if (active && !allowed) {
       active = false;
-      window.ym?.(Number(counter), 'destruct');
-      location.reload();
+      stop?.();
+      if (choice !== 'unavailable' && stop) location.reload();
     } else if (allowed && !active) {
       active = true;
       import('./analytics.js').then(({ start }) => {
-        if (active) start(Number(counter));
+        if (active) stop = start(Number(counter), () => active && enabled());
       });
     }
   }
@@ -86,7 +91,7 @@ function initCookies() {
     });
   }
   for (const button of notice.querySelectorAll('[data-choice]')) {
-    button.addEventListener('click', () => save(button.dataset.choice));
+    button.addEventListener('click', () => save(button.dataset.choice, button.dataset.choice === 'allow'));
   }
   dialog.querySelector('[data-save]').addEventListener('click', () => {
     dialog.close();

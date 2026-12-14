@@ -5,9 +5,10 @@
     "label": "Политика конфиденциальности",
     "heading": "Политика обработки персональных данных",
     "description": "Как студия обрабатывает данные при посещении сайта и обращении к специалисту.",
-    "version": "ELENIUM-PRIVACY-1.1",
-    "approved": true,
-    "effectiveDate": "2026-12-13"
+    "version": "ELENIUM-PRIVACY-1.2",
+    "approved": false,
+    "effectiveDate": null,
+    "review": true
   },
   {
     "id": "consent",
@@ -25,9 +26,10 @@
     "label": "Политика cookies",
     "heading": "Политика использования cookies и технологий браузера",
     "description": "Как разрешить или отключить встроенные Яндекс Карты и изменить выбор в браузере.",
-    "version": "ELENIUM-COOKIES-1.1",
-    "approved": true,
-    "effectiveDate": "2026-12-13"
+    "version": "ELENIUM-COOKIES-1.2",
+    "approved": false,
+    "effectiveDate": null,
+    "review": true
   },
   {
     "id": "booking_rules",

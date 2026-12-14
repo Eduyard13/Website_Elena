@@ -726,7 +726,7 @@ test('each catalog card opens its category with the same prices, artwork and boo
   if (process.env.SITE_MODE === 'production') {
     const sitemap = await read('dist/sitemap.xml');
     assert.deepEqual([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]),
-      [...coreRoutes, ...legal.filter(doc => doc.approved).map(doc => doc.path)].map(route => new URL(prefix + route, process.env.SITE_ORIGIN).href));
+      [...coreRoutes, ...legal.filter(doc => doc.approved || doc.review).map(doc => doc.path)].map(route => new URL(prefix + route, process.env.SITE_ORIGIN).href));
   }
 });
 
@@ -748,7 +748,7 @@ test('legal links, consent controls and draft publication on all routes', async 
     const html = docs[routes.indexOf(doc.path)];
     assert.ok(html.includes('<h1>' + doc.heading + '</h1>'));
     assert.ok(html.includes(doc.version));
-    if (doc.approved) {
+    if (doc.approved || doc.review) {
       assert.ok(html.includes('download href="' + prefix + doc.path + doc.id + '.pdf"'));
       assert.equal((await read('dist/' + doc.path + doc.id + '.pdf')).slice(0, 5), '%PDF-');
     } else {
