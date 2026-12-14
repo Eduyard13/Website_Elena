@@ -64,9 +64,9 @@ export function graph(page, root, salon, services) {
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': nodes }).replaceAll('<', '\\u003c');
 }
 
-export function integrations(production) {
+export function integrations(production, overrides = process.env) {
   if (!production) return '';
-  const env = process.env;
+  const env = { METRIKA_ID: '115060305', METRIKA_APPROVED: 'true', ...overrides };
   const tags = [];
   for (const [name, value] of [['yandex-verification', env.YANDEX_VERIFICATION],
     ['google-site-verification', env.GOOGLE_SITE_VERIFICATION]]) {

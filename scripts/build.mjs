@@ -113,6 +113,9 @@ async function documentContent(document) {
     const date = effectiveDate.split('-').reverse().join('.');
     edition = `<strong>${escape(version)} · действует с ${date}</strong> <a class="button" download href="${prefix + document.path + id}.pdf">Скачать PDF</a>`;
   }
+  if (document.review) {
+    edition += ` <span>Предлагаемая дата вступления в силу — ${document.proposedDate} при публикации в этот день</span> <a class="button" download href="${prefix + document.path + id}.pdf">Скачать проект PDF</a>`;
+  }
   const source = await read('data/legal/' + id + '.md');
   return { heading: escape(heading), edition, documentText: renderDocument(source, prefix, escape) };
 }
@@ -290,10 +293,12 @@ async function build() {
     await writeFile(resolve(dist, versionedPath), content);
     stylesheetPaths.set(name, versionedPath);
   }
+  const tags = integrations(production);
+  const analyticsEnabled = tags.includes('name="metrika-id"');
   const urls = [];
   for (const page of pages) {
     const canonical = production && !page.error ? origin.origin + prefix + page.path : null;
-    if (canonical && (!page.document || page.document.approved)) urls.push(canonical);
+    if (canonical && (!page.document || page.document.approved || page.document.review)) urls.push(canonical);
     const active = page.group ? menuPages[1] : page;
     const nav = menuPages.map(link =>
       `<a href="${prefix + link.path}"${link === active ? ' aria-current="page"' : ''}>${link.label}</a>`).join('');
@@ -307,15 +312,18 @@ async function build() {
       ...common, ...(page.group ? categoryContent(page.group) : {}), nav, footerNav: nav.replace('>О салоне</a>', '>Главная</a>'), styles, structuredData, title: escape(page.title), description: escape(page.description),
       ogImage: escape(siteRoot + 'assets/images/share/' + (page.group?.id ?? 'site') + '.jpg'),
       ogAlt: escape(salon.brand + ' — ' + (page.group?.photo.alt ?? images.get('salon-03').alt)),
-      integrations: integrations(production),
-      analyticsSettings: integrations(production).includes('name="metrika-id"')
-        ? '<label hidden><input type="checkbox" id="analytics-permission"> Яндекс Метрика — разрешить передачу технических данных и статистики кликов Яндексу</label>'
+      integrations: tags,
+      notice: analyticsEnabled
+        ? 'Яндекс Метрика автоматически использует cookies для статистики посещений и кликов. Карта загружается с вашего разрешения. «Отклонить» отключит обе функции. Изменить выбор можно в настройках cookies.'
+        : 'Мы сохраняем необходимые технические настройки. С вашего разрешения загружаем встроенные Яндекс Карты, которым могут передаваться технические сведения. Вы можете изменить выбор в любое время.',
+      analyticsSettings: analyticsEnabled
+        ? '<label hidden><input type="checkbox" id="analytics-permission"> Яндекс Метрика включена автоматически. Снимите отметку для отказа от аналитики.</label>'
         : '',
       seo: canonical
         ? `<link rel="canonical" href="${escape(canonical)}"><meta property="og:url" content="${escape(canonical)}">`
         : '<meta name="robots" content="noindex, nofollow">',
     };
-    if (production && page.document && !page.document.approved) {
+    if (production && page.document && !page.document.approved && !page.document.review) {
       data.seo += '<meta name="robots" content="noindex, nofollow">';
     }
     const template = page.error ? 'pages/404.html' : page.document ? 'pages/legal.html'
@@ -339,7 +347,7 @@ ${lightbox}
     const target = page.error ? resolve(dist, page.path) : resolve(dist, page.path, 'index.html');
     await mkdir(dirname(target), { recursive: true });
     await writeFile(target, output);
-    if (page.document?.approved) {
+    if (page.document?.approved || page.document?.review) {
       await exportPdf(body, resolve(dirname(target), page.document.id + '.pdf'), origin?.origin ?? 'http://localhost');
     }
     console.log('Built ' + prefix + page.path);

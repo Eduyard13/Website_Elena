@@ -22,25 +22,37 @@ function initCookies() {
   const counter = document.querySelector('meta[name="metrika-id"]')?.content;
   const analytics = dialog.querySelector('#analytics-permission');
   let active = false;
+  let stop;
+  let monitor;
   let frame;
+
+  function enabled() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key));
+      return saved === null || (saved.version === version &&
+        ['allow', 'deny'].includes(saved.choice) && saved.analytics !== false);
+    } catch { return false; }
+  }
 
   function syncAnalytics(choice) {
     if (!counter) return;
     analytics.parentElement.hidden = false;
-    let allowed = false;
-    try {
-      allowed = ['allow', 'deny'].includes(choice) &&
-        JSON.parse(localStorage.getItem(key))?.analytics === true;
-    } catch { /* No persistent choice, no analytics. */ }
+    const allowed = choice !== 'unavailable' && enabled();
     analytics.checked = allowed;
     if (active && !allowed) {
       active = false;
-      window.ym?.(Number(counter), 'destruct');
-      location.reload();
+      clearInterval(monitor);
+      stop?.();
+      if (choice !== 'unavailable' && stop) location.reload();
     } else if (allowed && !active) {
+      if (stop) return location.reload();
       active = true;
+      // Changing browser storage permissions does not fire a storage event.
+      monitor = setInterval(() => {
+        if (!enabled()) update(readChoice());
+      }, 1000);
       import('./analytics.js').then(({ start }) => {
-        if (active) start(Number(counter));
+        if (active) stop = start(Number(counter), () => active && enabled());
       });
     }
   }
@@ -70,7 +82,13 @@ function initCookies() {
 
   function save(choice, measure = false) {
     try {
-      localStorage.setItem(key, JSON.stringify({ version, choice, ...(counter ? { analytics: measure } : {}) }));
+      // A map-only build must not erase a previous analytics opt-out.
+      let previous;
+      try { previous = JSON.parse(localStorage.getItem(key)); } catch { /* malformed preference */ }
+      const preference = counter ? measure : previous?.analytics;
+      const saved = { version, choice };
+      if (typeof preference === 'boolean') saved.analytics = preference;
+      localStorage.setItem(key, JSON.stringify(saved));
       update(readChoice());
     } catch {
       update('unavailable');
@@ -86,7 +104,7 @@ function initCookies() {
     });
   }
   for (const button of notice.querySelectorAll('[data-choice]')) {
-    button.addEventListener('click', () => save(button.dataset.choice));
+    button.addEventListener('click', () => save(button.dataset.choice, button.dataset.choice === 'allow'));
   }
   dialog.querySelector('[data-save]').addEventListener('click', () => {
     dialog.close();
@@ -99,6 +117,9 @@ function initCookies() {
   warning.querySelector('button').addEventListener('click', () => { warning.hidden = true; });
   window.addEventListener('storage', event => {
     if (event.key === key || event.key === null) update(readChoice());
+  });
+  window.addEventListener('focus', () => {
+    if (active && !enabled()) update(readChoice());
   });
   window.addEventListener('pageshow', () => update(readChoice()));
   update(readChoice());

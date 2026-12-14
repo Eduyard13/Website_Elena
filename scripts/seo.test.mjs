@@ -27,7 +27,7 @@ test('matrix, social previews and indexing for the selected environment', () => 
   for (const path of paths) {
     const source = html(path);
     const head = source.split('</head>')[0];
-    const draft = data('legal').some(d => '/' + d.path === path && !d.approved);
+    const draft = data('legal').some(d => '/' + d.path === path && !d.approved && !d.review);
     assert.equal(head.includes('noindex'), !production || draft);
     assert.equal(sitemap.includes('<loc>' + domain + path + '</loc>'), production && !draft);
     if (production) {
@@ -126,5 +126,19 @@ test('branded noindex error and transparent site icons on every route', () => {
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20), png[25]], [size, size, 6]);
   }
   assert.equal(integrations(false), '');
-  if (!process.env.METRIKA_ID || process.env.METRIKA_APPROVED !== 'true') assert.doesNotMatch(error, /metrika-id/);
+  for (const page of [error, ...paths.map(html)]) {
+    const id = process.env.METRIKA_ID ?? '115060305';
+    const on = production && !!id && (process.env.METRIKA_APPROVED ?? 'true') === 'true';
+    assert.equal(page.includes('Яндекс Метрика автоматически использует'), on);
+    if (on) assert.equal(page.split('name="metrika-id" content="' + id + '"').length, 2);
+    else assert.doesNotMatch(page, /metrika-id|analytics-permission|mc\.yandex/);
+  }
+});
+
+test('counter defaults, explicit opt-out, alternate ID and preview isolation', () => {
+  assert.match(integrations(true, {}), /content="115060305"/);
+  assert.equal(integrations(true, { METRIKA_APPROVED: 'false' }), '');
+  assert.match(integrations(true, { METRIKA_ID: '123' }), /content="123"/);
+  assert.throws(() => integrations(true, { METRIKA_ID: 'invalid' }));
+  assert.equal(integrations(false, { METRIKA_APPROVED: 'true', METRIKA_ID: '123' }), '');
 });
